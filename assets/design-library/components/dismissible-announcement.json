@@ -1,0 +1,20 @@
+{
+  "context": "et_builder",
+  "data": {
+    "1": "<!-- wp:divi/placeholder -->\n<!-- wp:divi/section {\"module\":{\"meta\":{\"adminLabel\":{\"desktop\":{\"value\":\"DP Interaction — Dismissible Announcement\"}}},\"decoration\":{\"layout\":{\"desktop\":{\"value\":{\"display\":\"block\"}}},\"background\":{\"desktop\":{\"value\":{\"color\":\"#fff8dd\",\"enableColor\":\"on\"}}},\"spacing\":{\"desktop\":{\"value\":{\"padding\":{\"top\":\"72px\",\"right\":\"5%\",\"bottom\":\"72px\",\"left\":\"5%\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}},\"tablet\":{\"value\":{\"padding\":{\"top\":\"56px\",\"right\":\"5%\",\"bottom\":\"56px\",\"left\":\"5%\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}},\"phone\":{\"value\":{\"padding\":{\"top\":\"40px\",\"right\":\"6%\",\"bottom\":\"40px\",\"left\":\"6%\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}}}}},\"builderVersion\":\"5.11.0\",\"modulePreset\":[\"default\"],\"diviPowersDismissible\":{\"innerContent\":{\"desktop\":{\"value\":{\"enabled\":\"on\",\"persistence\":\"session\",\"position\":\"top-right\",\"label\":\"Dismiss announcement\",\"id\":0}}}}} -->\n<!-- wp:divi/row {\"module\":{\"meta\":{\"adminLabel\":{\"desktop\":{\"value\":\"Announcement Bar\"}}},\"advanced\":{\"columnStructure\":{\"desktop\":{\"value\":\"4_4\"}}},\"decoration\":{\"layout\":{\"desktop\":{\"value\":{\"display\":\"flex\",\"columnGap\":\"24px\",\"rowGap\":\"24px\",\"flexWrap\":\"wrap\"}}},\"background\":{\"desktop\":{\"value\":{\"color\":\"#fff8dd\",\"enableColor\":\"on\"}}},\"spacing\":{\"desktop\":{\"value\":{\"padding\":{\"top\":\"26px\",\"right\":\"26px\",\"bottom\":\"26px\",\"left\":\"26px\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}},\"tablet\":{\"value\":{\"padding\":{\"top\":\"56px\",\"right\":\"5%\",\"bottom\":\"56px\",\"left\":\"5%\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}},\"phone\":{\"value\":{\"padding\":{\"top\":\"40px\",\"right\":\"6%\",\"bottom\":\"40px\",\"left\":\"6%\",\"syncVertical\":\"off\",\"syncHorizontal\":\"off\"}}}},\"border\":{\"desktop\":{\"value\":{\"radius\":{\"sync\":\"on\",\"topLeft\":\"18px\",\"topRight\":\"18px\",\"bottomRight\":\"18px\",\"bottomLeft\":\"18px\"},\"styles\":{\"all\":{\"width\":\"1px\",\"color\":\"#e2dced\"}}}}},\"boxShadow\":{\"desktop\":{\"value\":{\"style\":\"preset1\",\"horizontal\":\"0px\",\"vertical\":\"12px\",\"blur\":\"34px\",\"spread\":\"-22px\",\"color\":\"rgba(38,23,77,0.22)\"}}}}},\"builderVersion\":\"5.11.0\",\"modulePreset\":[\"default\"]} -->\n<!-- wp:divi/column {\"module\":{\"meta\":{\"adminLabel\":{\"desktop\":{\"value\":\"Announcement Content\"}}},\"advanced\":{\"type\":{\"desktop\":{\"value\":\"4_4\"}}},\"decoration\":{\"layout\":{\"desktop\":{\"value\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"rowGap\":\"16px\"}}}}},\"builderVersion\":\"5.11.0\",\"modulePreset\":[\"default\"]} -->\n<!-- wp:divi/heading {\"title\":{\"innerContent\":{\"desktop\":{\"value\":\"A small update worth knowing\"}},\"decoration\":{\"font\":{\"font\":{\"desktop\":{\"value\":{\"weight\":\"700\",\"size\":\"38px\",\"lineHeight\":\"1.18em\"}}}}}},\"module\":{\"meta\":{\"adminLabel\":{\"desktop\":{\"value\":\"A small update worth knowing Heading\"}}}},\"builderVersion\":\"5.11.0\",\"modulePreset\":[\"default\"]} /-->\n<!-- wp:divi/text {\"content\":{\"innerContent\":{\"desktop\":{\"value\":\"<p>Replace this copy with a concise announcement and link visitors to the relevant next step.</p>\"}},\"decoration\":{\"bodyFont\":{\"body\":{\"font\":{\"desktop\":{\"value\":{\"size\":\"16px\",\"lineHeight\":\"1.7em\"}}}}}}},\"module\":{\"meta\":{\"adminLabel\":{\"desktop\":{\"value\":\"A small update worth knowing Introduction\"}}}},\"builderVersion\":\"5.11.0\",\"modulePreset\":[\"default\"]} /-->\n<!-- /wp:divi/column -->\n<!-- /wp:divi/row -->\n<!-- /wp:divi/section -->\n<!-- /wp:divi/placeholder -->"
+  },
+  "presets": null,
+  "global_colors": [],
+  "global_variables": [],
+  "page_settings_meta": {
+    "_et_pb_custom_css": [
+      ""
+    ]
+  },
+  "canvases": {
+    "local": [],
+    "global": []
+  },
+  "images": [],
+  "thumbnails": []
+}

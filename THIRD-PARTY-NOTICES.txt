@@ -1,0 +1,12 @@
+# Third-party source and notices
+
+## html2canvas 1.4.1
+
+Bundled file: `assets/vendor/html2canvas/html2canvas.min.js`.
+License: MIT; the complete notice is included at `assets/vendor/html2canvas/LICENSE`.
+Copyright: Niklas von Hertzen (the distributed bundle identifies 2022; its license file identifies 2012).
+
+Source and upstream build instructions: https://github.com/niklasvh/html2canvas/tree/v1.4.1
+The tagged source includes the package scripts and dependency lockfile used to build the distribution.
+
+Divi Powers PHP, JavaScript, CSS and JSON sources are included in this package. The plugin declares GPL-2.0-or-later; the GNU GPL version 2 text is in `LICENSE`. Third-party notices retain their original licenses.

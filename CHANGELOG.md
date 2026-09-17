@@ -1,0 +1,66 @@
+# 5D Powers for Divi changelog
+
+## 0.23.7 — 2026-09-14
+
+- Sanitized legacy WooCommerce return paths before comparison and kept request data out of filtered home URLs.
+- Fixed the Free funnel install and rebuild nonce used by Getting Started and included the target funnel ID when rebuilding.
+- Resolved bundled starter-page admin links through WordPress so subdirectory installations retain their path prefix.
+- Kept the prompt-only input hidden in confirmation mode.
+
+## 0.23.6 — 2026-09-14
+
+- Replaced blocking browser-native confirmations and prompts with an accessible, focus-managed plugin dialog.
+- Prevented rebuild, funnel recovery, Design Library bulk-add, Builder layout replacement, and Power Map rename actions from freezing browser-extension sessions.
+
+## 0.23.5 — 2026-09-14
+
+- Updated the bundled starter-funnel copy to use current Design Library terminology.
+- Ensured tooltip and popover width settings override Divi's generated row sizing.
+- Clarified that live support chat appears only when it has been configured.
+
+## 0.23.4 — 2026-09-14
+
+- Updated the bundled starter tour to link directly to the Design Library with current wording.
+
+## 0.23.3 — 2026-09-14
+
+- Rewrote the customer-facing admin pages with clearer, consistent Free terminology and action labels.
+- Replaced the upgrade tier summaries with an accessible Free-versus-Pro feature comparison.
+- Clarified Builder AI privacy, OpenAI billing, support-data handling, checkout setup, and Design Library bulk actions.
+- Updated the included starter page and example funnel copy to match the current Free feature set.
+
+## 0.23.2 — 2026-09-14
+
+- Prepared the assigned WooCommerce product and checkout-profile cart behavior before a starter-funnel route redirects to checkout.
+
+## 0.23.1 — 2026-09-14
+
+- Stored long-running Builder AI jobs in secret-derived physical directories and added Apache/IIS access guards plus bounded cleanup of prior raw-ID paths.
+- Restricted online design content and previews to approved HTTPS hosts, capped remote response sizes and catalog entries, and expanded active-content rejection.
+- Added bounded, no-redirect OpenAI and Mailchimp requests and complete dialog semantics for modal presentations.
+- Limited automatic repairs and historical record migration to authorized administration requests.
+- Required a published page, live funnel, and saved analytics opt-in before accepting local funnel events.
+- Carried forward Pro fixes for journey cart isolation, connector-aware funnel reordering, copy fallback, and drawer focus.
+
+## 0.23.0 — 2026-09-13
+
+- Removed the remotely callable MCP/OAuth administration layer from the WordPress.org package. Optional remote connectivity now belongs only to the separately distributed Pro add-on.
+- Replaced the custom checkout wrapper with WooCommerce's native `[woocommerce_checkout]` renderer and added a bounded migration for generated pages.
+- Escaped or allow-listed every remaining user-facing shortcode callback according to its final output context.
+- Added categorized admin navigation, a searchable Feature Manager, and independently dismissible page overviews from the newer Pro interface.
+- Preserved administrator-selected page templates while repairing or migrating generated starter and funnel pages.
+- Updated package and dependency metadata for the `5d-powers-for-divi` WordPress.org slug.
+
+## 0.22.8
+
+- Aligned interface branding with 5D Powers for Divi and 5D Powers for Divi Pro.
+- Removed obsolete beta product labels while preserving the optional Beta update channel.
+
+## 0.22.7
+
+- Renamed the display name to 5D Powers for Divi with a safe handoff from prior plugin directories.
+- Added checkout-step duplication and multiple checkout steps with separate profiles.
+- Moved Builder configuration and consent-screen styling to WordPress asset APIs.
+- Filtered private preview HTML and block attributes before rendering.
+- Migrated owned funnel and checkout profile types without changing record IDs.
+- Removed bundled-design license gates; paid remote catalogs remain part of the separate Pro add-on.

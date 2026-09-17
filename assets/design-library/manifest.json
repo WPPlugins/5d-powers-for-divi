@@ -1,0 +1,937 @@
+{
+  "schema": 3,
+  "collections": [
+    {
+      "id": "interactions-navigation",
+      "title": "Interactions & Navigation",
+      "description": "Prewired native Divi announcements, presentations, switchers, tabs, tooltips, and page-navigation patterns.",
+      "tier": "lite",
+      "requirement": "Keep the matching Divi Powers features enabled. Each insertion receives a fresh coordinated set of Power IDs.",
+      "asset_ids": [
+        "dp-interactions/dismissible-announcement",
+        "dp-interactions/timed-promotional-modal",
+        "dp-leads/exit-intent-offer",
+        "dp-interactions/slide-in-offer-drawer",
+        "dp-interactions/accessible-help-tooltip",
+        "dp-interactions/pricing-switcher",
+        "dp-interactions/custom-native-tabs",
+        "dp-interactions/sticky-documentation-sidebar",
+        "dp-interactions/one-page-section-navigation",
+        "dp-interactions/welcome-once-per-session"
+      ]
+    },
+    {
+      "id": "conversion-essentials",
+      "title": "Conversion Essentials",
+      "description": "Flexible benefits, objection-handling, and call-to-action sections for any business site.",
+      "tier": "lite",
+      "requirement": "No additional runtime requirement.",
+      "asset_ids": [
+        "dp-conversion/feature-grid",
+        "dp-conversion/faq-section",
+        "dp-conversion/final-cta"
+      ]
+    },
+    {
+      "id": "lead-capture",
+      "title": "Lead Capture",
+      "description": "Native Divi signup sections and a complete lead-generation page with an automatic exit offer.",
+      "tier": "lite",
+      "requirement": "Signup modules must be connected to the site's email provider and audience before publishing.",
+      "asset_ids": [
+        "dp-leads/inline-optin",
+        "dp-leads/split-screen-optin",
+        "dp-leads/lead-magnet-hero",
+        "dp-leads/exit-intent-offer",
+        "dp-leads/thank-you-confirmation",
+        "dp-leads/complete-lead-capture-page"
+      ]
+    },
+    {
+      "id": "sales-page-essentials",
+      "title": "Sales Page Essentials",
+      "description": "Proof, benefits, pricing, guarantees, urgency, and a complete conversion-ready sales page.",
+      "tier": "lite",
+      "requirement": "No additional runtime requirement. Replace all sample offer copy, prices, links, and proof before publishing.",
+      "asset_ids": [
+        "dp-sales/logo-strip",
+        "dp-sales/benefits",
+        "dp-sales/testimonials",
+        "dp-sales/pricing",
+        "dp-sales/guarantee",
+        "dp-sales/urgency-cta",
+        "dp-sales/complete-sales-page"
+      ]
+    },
+    {
+      "id": "funnel-commerce",
+      "title": "Funnel & Commerce",
+      "description": "Editable checkout trust and next-offer sections.",
+      "tier": "lite",
+      "requirement": "Replace demonstration content and links before publishing.",
+      "asset_ids": [
+        "dp-funnel/checkout-trust-header",
+        "dp-funnel/thank-you-next-offer"
+      ]
+    },
+    {
+      "id": "conversion-expansion",
+      "title": "Conversion Expansion",
+      "description": "Comparison, proof, video, process, objections, offer stacks, webinars, and application experiences.",
+      "tier": "lite",
+      "requirement": "Connect Signup modules to the correct email provider and replace all demonstration claims, results, prices, dates, and links.",
+      "asset_ids": [
+        "dp-conversion/comparison-table",
+        "dp-conversion/case-study",
+        "dp-conversion/video-sales",
+        "dp-conversion/process-timeline",
+        "dp-conversion/objection-handling",
+        "dp-conversion/offer-stack",
+        "dp-conversion/webinar-registration",
+        "dp-conversion/application-form",
+        "dp-conversion/complete-webinar-page",
+        "dp-conversion/complete-application-page"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "dp-conversion/feature-grid",
+      "version": "1.0.0",
+      "title": "DP — Feature Grid",
+      "description": "A clear, responsive feature section built from native Divi elements and ready for benefits, services, or product capabilities.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion",
+      "preview_label": "Feature Grid",
+      "source": "components/feature-grid.json",
+      "tags": [
+        "conversion",
+        "features",
+        "benefits"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/faq-section",
+      "version": "1.0.0",
+      "title": "DP — FAQ Section",
+      "description": "A native Divi FAQ section for handling objections and answering the final questions before a visitor converts.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion",
+      "preview_label": "FAQ & Objections",
+      "source": "components/faq-section.json",
+      "tags": [
+        "conversion",
+        "faq",
+        "objections"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/final-cta",
+      "version": "1.0.0",
+      "title": "DP — Final Call to Action",
+      "description": "A focused closing call-to-action section for landing pages, offers, lead magnets, and service pages.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion",
+      "preview_label": "Final CTA",
+      "source": "components/final-cta.json",
+      "tags": [
+        "conversion",
+        "cta",
+        "landing-page"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/inline-optin",
+      "version": "1.0.0",
+      "title": "DP — Inline Opt-in",
+      "description": "A compact native Divi signup section for newsletters, checklists, updates, and content upgrades.",
+      "type": "section",
+      "category": "lead-capture",
+      "category_label": "Lead Capture",
+      "preview_label": "Inline Opt-in",
+      "source": "components/inline-optin.json",
+      "tags": [
+        "lead-capture",
+        "optin",
+        "signup"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/split-screen-optin",
+      "version": "1.0.0",
+      "title": "DP — Split-screen Opt-in",
+      "description": "A high-clarity split layout pairing lead-magnet benefits with a native Divi signup form.",
+      "type": "section",
+      "category": "lead-capture",
+      "category_label": "Lead Capture",
+      "preview_label": "Split Opt-in",
+      "source": "components/split-screen-optin.json",
+      "tags": [
+        "lead-capture",
+        "optin",
+        "split-layout"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/lead-magnet-hero",
+      "version": "1.0.0",
+      "title": "DP — Lead Magnet Hero",
+      "description": "A complete above-the-fold lead magnet offer with responsive copy, trust text, and signup form.",
+      "type": "section",
+      "category": "lead-capture",
+      "category_label": "Lead Capture",
+      "preview_label": "Lead Magnet Hero",
+      "source": "components/lead-magnet-hero.json",
+      "tags": [
+        "lead-capture",
+        "hero",
+        "lead-magnet"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/exit-intent-offer",
+      "version": "1.1.0",
+      "title": "DP — Exit-intent Offer",
+      "description": "A native signup offer preconfigured as a Divi Powers desktop exit-intent modal, once per session.",
+      "type": "section",
+      "category": "lead-capture",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Exit Offer",
+      "source": "components/exit-intent-offer.json",
+      "tags": [
+        "lead-capture",
+        "exit-intent",
+        "modal",
+        "interaction",
+        "automatic-trigger"
+      ],
+      "setup": [
+        "Connect the native Signup module to the site's email provider and replace the sample offer copy.",
+        "Desktop exit intent is already configured once per session; provide a visible mobile CTA or a separate mobile automatic trigger.",
+        "Test the modal close controls, frequency, signup success state, and every responsive breakpoint."
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/thank-you-confirmation",
+      "version": "1.0.0",
+      "title": "DP — Thank-you Confirmation",
+      "description": "A polished confirmation section that reassures new leads and directs them to the next valuable action.",
+      "type": "section",
+      "category": "lead-capture",
+      "category_label": "Lead Capture",
+      "preview_label": "Thank-you",
+      "source": "components/thank-you-confirmation.json",
+      "tags": [
+        "lead-capture",
+        "thank-you",
+        "confirmation"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-leads/complete-lead-capture-page",
+      "version": "1.0.0",
+      "title": "DP — Complete Lead Capture Page",
+      "description": "A complete native Divi lead-generation page with hero, benefits, inline signup, FAQ, and exit-intent offer.",
+      "type": "layout",
+      "category": "lead-capture",
+      "category_label": "Lead Capture",
+      "preview_label": "Complete Lead Page",
+      "source": "packs/lead-capture-starter/lead-capture-page.json",
+      "tags": [
+        "lead-capture",
+        "landing-page",
+        "funnel"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/logo-strip",
+      "version": "1.1.0",
+      "title": "DP — Logo / Trust Strip",
+      "description": "A motion-ready native Divi trust strip with five editable logo positions and responsive spacing.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Logo Strip",
+      "source": "components/sales-logo-strip.json",
+      "tags": [
+        "sales",
+        "logos",
+        "trust",
+        "social-proof"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/benefits",
+      "version": "1.0.0",
+      "title": "DP — Benefits & Outcomes",
+      "description": "A three-card native Divi section that translates product capabilities into clear customer outcomes.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Benefits",
+      "source": "components/sales-benefits.json",
+      "tags": [
+        "sales",
+        "benefits",
+        "features",
+        "outcomes"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/testimonials",
+      "version": "1.0.0",
+      "title": "DP — Testimonials",
+      "description": "A flexible native Divi proof section with three fully editable customer story cards.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Testimonials",
+      "source": "components/sales-testimonials.json",
+      "tags": [
+        "sales",
+        "testimonials",
+        "proof",
+        "reviews"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/pricing",
+      "version": "1.0.0",
+      "title": "DP — Pricing Comparison",
+      "description": "A native three-plan pricing section with a highlighted recommendation and editable action buttons.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Pricing",
+      "source": "components/sales-pricing.json",
+      "tags": [
+        "sales",
+        "pricing",
+        "plans",
+        "comparison"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/guarantee",
+      "version": "1.0.0",
+      "title": "DP — Guarantee Block",
+      "description": "A confidence-building native Divi guarantee section with an editable term, promise, and supporting copy.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Guarantee",
+      "source": "components/sales-guarantee.json",
+      "tags": [
+        "sales",
+        "guarantee",
+        "risk-reversal",
+        "trust"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/urgency-cta",
+      "version": "1.0.0",
+      "title": "DP — Urgency Call to Action",
+      "description": "A focused closing offer section with ethical urgency, purchase reassurance, and a native Divi button.",
+      "type": "section",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Urgency CTA",
+      "source": "components/sales-urgency-cta.json",
+      "tags": [
+        "sales",
+        "urgency",
+        "cta",
+        "closing"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-sales/complete-sales-page",
+      "version": "1.1.0",
+      "title": "DP — Complete Sales Page",
+      "description": "A complete native Divi sales page with hero, trust, benefits, testimonials, pricing, guarantee, and closing call to action.",
+      "type": "layout",
+      "category": "sales",
+      "category_label": "Sales Page",
+      "preview_label": "Complete Sales Page",
+      "source": "packs/sales-page-essentials/complete-sales-page.json",
+      "tags": [
+        "sales",
+        "landing-page",
+        "offer",
+        "funnel"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-funnel/checkout-trust-header",
+      "version": "1.0.0",
+      "title": "DP — Checkout Trust Header",
+      "description": "A compact checkout introduction with an editable purchase promise and security assurances.",
+      "type": "section",
+      "category": "funnel",
+      "category_label": "Funnel & Commerce",
+      "preview_label": "Checkout Trust",
+      "source": "components/checkout-trust-header.json",
+      "tags": [
+        "funnel",
+        "checkout",
+        "trust",
+        "woocommerce"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-funnel/thank-you-next-offer",
+      "version": "1.0.0",
+      "title": "DP — Thank-you Next Offer",
+      "description": "A native post-purchase next-step section for a service, upgrade, onboarding action, or complementary offer.",
+      "type": "section",
+      "category": "funnel",
+      "category_label": "Funnel & Commerce",
+      "preview_label": "Next Offer",
+      "source": "components/thank-you-next-offer.json",
+      "tags": [
+        "funnel",
+        "thank-you",
+        "upsell",
+        "next-step"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/comparison-table",
+      "version": "1.0.0",
+      "title": "DP — Comparison Table",
+      "description": "A responsive native Divi comparison section with labels, standard option, highlighted recommendation, and actions.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Comparison",
+      "source": "components/comparison-table.json",
+      "tags": [
+        "conversion",
+        "comparison",
+        "pricing",
+        "decision"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/case-study",
+      "version": "1.0.0",
+      "title": "DP — Case Study",
+      "description": "An editable result summary and customer-story section with a clear evidence disclaimer.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Case Study",
+      "source": "components/case-study.json",
+      "tags": [
+        "conversion",
+        "case-study",
+        "proof",
+        "results"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/video-sales",
+      "version": "1.0.0",
+      "title": "DP — Video Sales Section",
+      "description": "A native video-sales layout with an explicit replacement stage for a normal Divi Video module.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Video Sales",
+      "source": "components/video-sales-section.json",
+      "tags": [
+        "conversion",
+        "video",
+        "sales",
+        "demo"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/process-timeline",
+      "version": "1.0.0",
+      "title": "DP — Process Timeline",
+      "description": "A four-stage native Divi process section for explaining delivery, onboarding, or implementation.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Process",
+      "source": "components/process-timeline.json",
+      "tags": [
+        "conversion",
+        "process",
+        "timeline",
+        "steps"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/objection-handling",
+      "version": "1.0.0",
+      "title": "DP — Objection Handling",
+      "description": "A focused native section for resolving the highest-risk purchase questions with specific answers.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Objections",
+      "source": "components/objection-handling.json",
+      "tags": [
+        "conversion",
+        "objections",
+        "faq",
+        "trust"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/offer-stack",
+      "version": "1.0.0",
+      "title": "DP — Offer Stack",
+      "description": "A complete offer-summary section with editable inclusions, values, price, reassurance, and action.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Offer Stack",
+      "source": "components/offer-stack.json",
+      "tags": [
+        "conversion",
+        "offer",
+        "value-stack",
+        "cta"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/webinar-registration",
+      "version": "1.0.0",
+      "title": "DP — Webinar Registration",
+      "description": "A live-workshop hero and native Divi Signup form with responsive registration-card settings.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Webinar Registration",
+      "source": "components/webinar-registration.json",
+      "tags": [
+        "conversion",
+        "webinar",
+        "registration",
+        "signup"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/application-form",
+      "version": "1.0.0",
+      "title": "DP — Application Capture",
+      "description": "An application-introduction section with next-step expectations and a native Divi Signup form.",
+      "type": "section",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Application",
+      "source": "components/application-form.json",
+      "tags": [
+        "conversion",
+        "application",
+        "qualification",
+        "signup"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/complete-webinar-page",
+      "version": "1.0.0",
+      "title": "DP — Complete Webinar Registration Page",
+      "description": "A complete webinar registration page with signup, process, proof, objections, and offer sections.",
+      "type": "layout",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Webinar Page",
+      "source": "packs/conversion-expansion/webinar-registration-page.json",
+      "tags": [
+        "conversion",
+        "webinar",
+        "landing-page",
+        "funnel"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-conversion/complete-application-page",
+      "version": "1.0.0",
+      "title": "DP — Complete Application Page",
+      "description": "A complete application funnel page with capture form, process, customer proof, and objection handling.",
+      "type": "layout",
+      "category": "conversion",
+      "category_label": "Conversion Expansion",
+      "preview_label": "Application Page",
+      "source": "packs/conversion-expansion/application-page.json",
+      "tags": [
+        "conversion",
+        "application",
+        "landing-page",
+        "funnel"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/dismissible-announcement",
+      "version": "1.0.0",
+      "title": "DP — Dismissible Announcement Bar",
+      "description": "A polished native announcement bar with an accessible close control and browser-session memory.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Dismissible Announcement",
+      "source": "components/dismissible-announcement.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the sample announcement copy and link.",
+        "Publish and dismiss the bar once, then refresh to verify session memory.",
+        "Test the close control at desktop, tablet, and phone widths."
+      ],
+      "tags": [
+        "interaction",
+        "announcement",
+        "dismissible",
+        "promotion"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/timed-promotional-modal",
+      "version": "1.0.0",
+      "title": "DP — Timed Promotional Modal",
+      "description": "A native offer modal that opens after eight seconds, once per session, with an accessible manual trigger.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Timed Modal",
+      "source": "components/timed-promo-modal.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the modal copy and action, then adjust the eight-second delay if needed.",
+        "Confirm Escape, backdrop click, close button, and the manual trigger all close or reopen the modal correctly.",
+        "Verify the frequency in a new browser session before publishing."
+      ],
+      "tags": [
+        "interaction",
+        "modal",
+        "automatic-trigger",
+        "promotion"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/slide-in-offer-drawer",
+      "version": "1.0.0",
+      "title": "DP — Slide-In Offer Drawer",
+      "description": "A compact right-side promotional drawer with backdrop, close controls, and a connected native trigger.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Offer Drawer",
+      "source": "components/slide-in-offer-drawer.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the sample drawer content and trigger label.",
+        "Choose Left Drawer in Advanced → Divi Powers if it better suits the page composition.",
+        "Test Escape, backdrop click, focus behavior, and phone sizing."
+      ],
+      "tags": [
+        "interaction",
+        "drawer",
+        "promotion",
+        "trigger"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/accessible-help-tooltip",
+      "version": "1.0.0",
+      "title": "DP — Accessible Help Tooltip",
+      "description": "A concise tooltip target connected to a native control using hover, keyboard focus, and touch fallback.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Help Tooltip",
+      "source": "components/accessible-help-tooltip.json",
+      "section_index": 0,
+      "setup": [
+        "Keep the tooltip copy short and informational.",
+        "Use Popover instead of Tooltip when the target contains links or controls.",
+        "Test pointer hover, keyboard focus, Escape, and touch interaction."
+      ],
+      "tags": [
+        "interaction",
+        "tooltip",
+        "accessibility",
+        "help"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/pricing-switcher",
+      "version": "1.0.0",
+      "title": "DP — Monthly / Annual Pricing Switcher",
+      "description": "Two complete native pricing states with a synchronized A/B control and browser-session memory.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Pricing Switcher",
+      "source": "components/pricing-switcher.json",
+      "section_index": 0,
+      "setup": [
+        "Replace both sample prices, billing terms, links, and included features.",
+        "Duplicate the configured control when the same switcher is needed above and below the pricing tables.",
+        "Test the remembered selection and verify that only one pricing state is visible."
+      ],
+      "tags": [
+        "interaction",
+        "pricing",
+        "content-switcher",
+        "toggle"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/custom-native-tabs",
+      "version": "1.0.0",
+      "title": "DP — Custom Native Divi Tabs",
+      "description": "Three editable native Divi panels with coordinated controls, keyboard behavior, and URL-hash support.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Native Tabs",
+      "source": "components/custom-native-tabs.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the three panel headings, copy, and control labels.",
+        "Duplicate a control and panel together when adding tabs, then give the new panel a unique Power ID.",
+        "Test direct links, keyboard navigation, focus movement, and responsive stacking."
+      ],
+      "tags": [
+        "interaction",
+        "tabs",
+        "content-group",
+        "navigation"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/sticky-documentation-sidebar",
+      "version": "1.0.0",
+      "title": "DP — Sticky Documentation Sidebar",
+      "description": "A two-column documentation section with active scroll navigation and three coordinated destinations.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Documentation Navigation",
+      "source": "components/sticky-documentation-sidebar.json",
+      "section_index": 0,
+      "setup": [
+        "In Divi Design settings, set the navigation column to Stick to Top on desktop; this native setting is intentionally left site-specific.",
+        "Set the sticky top offset and each Scroll Offset to clear the destination site's header.",
+        "Add enough real content for active-section handoffs, then test normal flow on smaller devices."
+      ],
+      "tags": [
+        "interaction",
+        "documentation",
+        "scroll-navigation",
+        "sticky"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/one-page-section-navigation",
+      "version": "1.0.0",
+      "title": "DP — One-Page Section Navigation",
+      "description": "A responsive four-item submenu with smooth scrolling, active states, and synchronized URL hashes.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "One-Page Navigation",
+      "source": "components/one-page-section-navigation.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the four destination sections and navigation labels.",
+        "Set a site-appropriate Scroll Offset; optionally make the navigation row sticky with Divi's native setting.",
+        "Test hash links from a fresh page load and verify active states while scrolling."
+      ],
+      "tags": [
+        "interaction",
+        "one-page",
+        "scroll-navigation",
+        "deep-link"
+      ],
+      "edition": "lite"
+    },
+    {
+      "id": "dp-interactions/welcome-once-per-session",
+      "version": "1.0.0",
+      "title": "DP — Welcome Once Per Session",
+      "description": "A lightweight bottom-sheet welcome message that appears after two seconds and only once per browser session.",
+      "type": "section",
+      "category": "interactions",
+      "category_label": "Interactions & Navigation",
+      "preview_label": "Welcome Message",
+      "source": "components/welcome-once-per-session.json",
+      "section_index": 0,
+      "setup": [
+        "Replace the welcome copy and action with one genuinely useful next step.",
+        "Change Presentation Mode to None for an inline reveal or keep Bottom Sheet for more prominence.",
+        "Test closing, session frequency, and reduced-motion behavior on desktop and phone."
+      ],
+      "tags": [
+        "interaction",
+        "welcome",
+        "automatic-trigger",
+        "bottom-sheet"
+      ],
+      "edition": "lite"
+    }
+  ],
+  "packs": [
+    {
+      "slug": "core-interaction-starter",
+      "version": "1.1.0",
+      "title": "Divi Powers Interaction Starter",
+      "eyebrow": "STARTER PACK",
+      "description": "A native Divi 5 example page with reusable Text, Button, and Signup presets already used by a real Divi Powers workflow.",
+      "file": "packs/core-interaction-starter/core-interaction-page.json",
+      "format": "divi-layout-json",
+      "release_model": "base-once",
+      "minimum_divi": "5.0.0",
+      "includes": [
+        "8 native Divi presets",
+        "Text, Button, and Signup styling",
+        "An inspectable example page",
+        "Referenced Divi design variables"
+      ],
+      "presets": [
+        "Text · DP — H1",
+        "Text · DP — H2",
+        "Text · DP — H4",
+        "Text · DP — H5",
+        "Text · DP — Body",
+        "Text · DP — Body Small",
+        "Button · DP — Button — Primary Outlined",
+        "Signup · DP — Signup — Primary Light"
+      ],
+      "import_notice": "Base pack: import once per site. If you imported an earlier version, do not re-import solely for renamed presets; rename those presets in Divi or use the pack on a clean test site. Future expansion packs contain only new presets.",
+      "import_steps": [
+        "Download the JSON file from this screen.",
+        "Open a page in the Divi 5 Visual Builder.",
+        "Open Portability and import the downloaded layout JSON.",
+        "Allow Divi to import the included presets and variables.",
+        "Save the page, then open Preset Manager and confirm the DP — preset names.",
+        "Do not import this base pack again on the same site. Future expansion packs contain only new presets."
+      ]
+    },
+    {
+      "slug": "lead-capture-starter",
+      "version": "1.0.0",
+      "title": "DP Lead Capture Starter",
+      "eyebrow": "LEAD GENERATION",
+      "description": "A complete native Divi 5 lead-capture page with responsive Signup modules and a Divi Powers exit-intent offer.",
+      "file": "packs/lead-capture-starter/lead-capture-page.json",
+      "format": "divi-layout-json",
+      "release_model": "additive",
+      "minimum_divi": "5.0.0",
+      "runtime_requirement": "Connect each Signup module to your email provider and list before publishing. Exit-intent behavior requires 5D Powers for Divi Free to remain active.",
+      "includes": [
+        "Lead magnet hero with native Signup module",
+        "Benefits and FAQ sections",
+        "Inline opt-in and responsive form settings",
+        "Preconfigured desktop exit-intent offer"
+      ],
+      "presets": [],
+      "import_notice": "Safe expansion pack: it includes no presets or global variables, so importing it cannot duplicate existing DP presets.",
+      "import_steps": [
+        "Download the JSON file from the Design Library.",
+        "Open a new or existing page in the Divi 5 Visual Builder.",
+        "Open Portability and import the JSON to a new canvas.",
+        "Connect every Signup module to the correct email account and audience.",
+        "Customize the copy and styling with the native Divi settings.",
+        "Test the forms, responsive layouts, confirmation flow, and exit-intent offer before publishing."
+      ]
+    },
+    {
+      "slug": "sales-page-essentials",
+      "version": "1.1.0",
+      "title": "DP Sales Page Essentials",
+      "eyebrow": "SALES CONVERSION",
+      "description": "A complete native Divi 5 sales page using the same sections available through the managed component library.",
+      "file": "packs/sales-page-essentials/complete-sales-page.json",
+      "format": "divi-layout-json",
+      "release_model": "additive",
+      "minimum_divi": "5.0.0",
+      "runtime_requirement": "No additional runtime requirement. Replace all demonstration claims, prices, testimonials, links, and guarantee language before publishing.",
+      "includes": [
+        "Offer-focused sales hero",
+        "Logo trust strip and benefits",
+        "Testimonials and pricing comparison",
+        "Guarantee and closing call to action"
+      ],
+      "presets": [],
+      "import_notice": "Safe expansion pack: it includes no presets or global variables, so importing it cannot duplicate existing DP presets.",
+      "import_steps": [
+        "Download the JSON file from the Design Library.",
+        "Import it to a new Divi canvas or install the managed master above.",
+        "Replace every example claim, testimonial, price, deadline, guarantee, and link.",
+        "Connect the purchase buttons to the correct checkout route.",
+        "Review responsive settings, accessibility, and offer accuracy before publishing."
+      ]
+    },
+    {
+      "slug": "conversion-expansion",
+      "version": "1.0.0",
+      "title": "DP Conversion Expansion",
+      "eyebrow": "ADVANCED CONVERSION",
+      "description": "Native Divi webinar and application pages assembled from reusable comparison, proof, process, objection, and offer components.",
+      "file": "packs/conversion-expansion/webinar-registration-page.json",
+      "format": "divi-layout-json",
+      "release_model": "additive",
+      "minimum_divi": "5.0.0",
+      "runtime_requirement": "Connect every Signup module to the correct email provider and audience before publishing.",
+      "includes": [
+        "Complete webinar registration page",
+        "Native Signup form and responsive card",
+        "Process, case study, and objection sections",
+        "Editable offer stack and calls to action"
+      ],
+      "presets": [],
+      "import_notice": "Safe expansion pack: it contains no presets or global variables and does not duplicate the existing DP preset package.",
+      "import_steps": [
+        "Download the JSON file or install the managed collection above.",
+        "Import it to a new Divi canvas.",
+        "Connect the Signup module to the correct provider, audience, and success action.",
+        "Replace every demonstration date, result, testimonial, price, and link.",
+        "Test registration, responsive behavior, and the complete follow-up path before publishing."
+      ]
+    }
+  ]
+}
