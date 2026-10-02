@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.7
+Stable tag: 0.23.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,12 @@ Add native Divi interactions, ready-made layouts, funnels, WooCommerce checkout 
 Build more of your website inside Divi. 5D Powers for Divi adds 19 configurable Powers for interactive design, reusable layouts, basic sales funnels, WooCommerce checkout, site utilities, and optional AI-assisted building.
 
 Your pages remain native WordPress and Divi content. You can continue editing them normally in the Divi 5 Visual Builder.
+
+= See it in action =
+
+[Start with Admin Bar Quick Links](https://divipowers.com/divi-admin-bar-quick-links/) to open the Divi Theme Builder, Theme Options, and Divi Library from the front end. This is included in Free. [Browse the tutorials](https://divipowers.com/tutorials/) for more real Divi workflows.
+
+Pro is a separate add-on that requires Free. [Compare the current Pro plans](https://divipowers.com/pricing/) to see the added tools and choose the site allowance that fits.
 
 = Interactive design controls =
 
@@ -61,7 +67,7 @@ Developed independently by 5D Creations. Divi is a trademark of Elegant Themes; 
 
 == Installation ==
 
-Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate 5D Powers for Divi 0.23.7, then update Pro to 0.34.0. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
+Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate 5D Powers for Divi 0.23.8, then update Pro to 0.34.0. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
 
 
 Upgrading from the former `divi-powers` directory: back up the site, then install and activate 5D Powers for Divi. Activation deactivates the old copy while preserving settings, funnels, and layouts. Keep the inactive files until existing content no longer references their asset URLs. Network-active installations must be migrated by the network administrator.
@@ -121,6 +127,9 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.8 =
+* Keeps Logo & Image Scroller item widths in sync with Divi's desktop, tablet, and phone settings when the browser is resized.
 
 = 0.23.7 =
 * Sanitizes legacy WooCommerce return paths before comparison and keeps request data out of filtered home URLs.

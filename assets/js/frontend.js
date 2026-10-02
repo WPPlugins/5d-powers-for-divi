@@ -2565,8 +2565,9 @@
         root.dataset.diviPowersScrollerLabel || __('Scrolling content', '5d-powers-for-divi')
       );
 
-      const rootWidth = Math.max(1, root.getBoundingClientRect().width);
-      const ratios = items.map((item) => Math.max(1, item.getBoundingClientRect().width) / rootWidth);
+      const initialRootWidth = Math.max(1, root.getBoundingClientRect().width);
+      const initialWidths = items.map((item) => Math.max(1, item.getBoundingClientRect().width));
+      const initialRatios = initialWidths.map((itemWidth) => itemWidth / initialRootWidth);
       const track = document.createElement('div');
       const original = document.createElement('div');
       track.className = 'divi-powers-media-scroller__track';
@@ -2586,11 +2587,55 @@
       root.style.setProperty('--divi-powers-scroller-gap', `${Math.max(0, Math.min(240, Number(root.dataset.diviPowersScrollerGap || 24)))}px`);
 
       const groups = [original, duplicate];
+      let trustedProbes = null;
+      const measureResponsiveWidths = () => {
+        // Probe only the authored top-level module boxes. Cloning entire modules
+        // would duplicate media, embeds and interactive descendants on resize.
+        const probes = items.map((item) => {
+          const probe = item.cloneNode(false);
+          probe.style.removeProperty('flex');
+          probe.removeAttribute('id');
+          probe.setAttribute('aria-hidden', 'true');
+          probe.setAttribute('inert', '');
+          return probe;
+        });
+        const previousDisplay = track.style.display;
+        try {
+          track.style.display = 'none';
+          root.prepend(...probes);
+          return probes.map((probe) => probe.getBoundingClientRect().width);
+        } finally {
+          probes.forEach((probe) => probe.remove());
+          if (previousDisplay) track.style.display = previousDisplay;
+          else track.style.removeProperty('display');
+        }
+      };
       const sizeItems = () => {
         const width = Math.max(1, root.getBoundingClientRect().width);
+        const measuredWidths = measureResponsiveWidths();
+        if (trustedProbes === null) {
+          // Trust a CSS-only box only when it reproduces the original rendered
+          // width. Intrinsic-content widths keep the previous ratio behavior.
+          trustedProbes = measuredWidths.map((measured, index) => (
+            Number.isFinite(measured) && Math.abs(measured - initialWidths[index]) <= 1
+          ));
+        }
+        const bases = items.map((item, index) => {
+          const measured = measuredWidths[index];
+          return trustedProbes[index] && Number.isFinite(measured) && measured > 0
+            ? measured : initialRatios[index] * width;
+        });
         groups.forEach((group) => Array.from(group.children).forEach((item, index) => {
-          item.style.setProperty('flex', `0 0 ${Math.max(1, ratios[index] * width)}px`);
+          item.style.setProperty('flex', `0 0 ${Math.max(1, bases[index])}px`);
         }));
+        // A childless box cannot measure an item's intrinsic content. If using
+        // its width makes real content overflow, allow enough room for that
+        // content without shrinking below the responsive CSS measurement.
+        items.forEach((item, index) => {
+          if (!trustedProbes[index] || item.scrollWidth <= item.clientWidth + 1) return;
+          const expanded = Math.max(1, bases[index], initialRatios[index] * width, item.scrollWidth);
+          groups.forEach((group) => group.children[index].style.setProperty('flex', `0 0 ${expanded}px`));
+        });
         window.requestAnimationFrame(() => {
           const gap = Math.max(0, Math.min(240, Number(root.dataset.diviPowersScrollerGap || 24)));
           root.style.setProperty('--divi-powers-scroller-distance', `${Math.max(1, original.scrollWidth + gap)}px`);
@@ -2598,8 +2643,19 @@
       };
 
       sizeItems();
-      if (window.ResizeObserver) new ResizeObserver(sizeItems).observe(root);
-      else window.addEventListener('resize', sizeItems, { passive: true });
+      let sizeScheduled = false;
+      const scheduleSizeItems = () => {
+        if (sizeScheduled) return;
+        sizeScheduled = true;
+        window.requestAnimationFrame(() => {
+          sizeScheduled = false;
+          sizeItems();
+        });
+      };
+      if (window.ResizeObserver) new ResizeObserver(scheduleSizeItems).observe(root);
+      // Media queries can change an item's percentage while a fixed-width
+      // scroller keeps the same observed box size.
+      window.addEventListener('resize', scheduleSizeItems, { passive: true });
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const updateMotionPreference = () => root.classList.toggle('is-reduced-motion', reducedMotion.matches);

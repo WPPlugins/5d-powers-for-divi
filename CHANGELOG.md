@@ -1,5 +1,9 @@
 # 5D Powers for Divi changelog
 
+## 0.23.8 — 2026-09-29
+
+- Kept Logo & Image Scroller item widths in sync with Divi's desktop, tablet, and phone settings when the browser is resized.
+
 ## 0.23.7 — 2026-09-14
 
 - Sanitized legacy WooCommerce return paths before comparison and kept request data out of filtered home URLs.

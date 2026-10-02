@@ -3,7 +3,7 @@
  * Plugin Name: 5D Powers for Divi
  * Plugin URI:  https://divipowers.com
  * Description: Build richer Divi 5 sites with native interactions, optional on-site AI, checkout tools, and basic funnels.
- * Version:     0.23.7
+ * Version:     0.23.8
  * Author:      5D Creations
  * Text Domain: 5d-powers-for-divi
  * Requires at least: 6.5
@@ -23,7 +23,7 @@ if ( defined( 'DIVI_POWERS_VERSION' ) ) {
 	return;
 }
 
-define( 'DIVI_POWERS_VERSION', '0.23.7' );
+define( 'DIVI_POWERS_VERSION', '0.23.8' );
 define( 'DIVI_POWERS_EDITION', 'lite' );
 define( 'FIVEDP_RECORD_TYPES', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- FIVEDP is the shared Lite/Pro compatibility prefix.
 define( 'DIVI_POWERS_FILE', __FILE__ );
