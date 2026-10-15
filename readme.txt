@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.8
+Stable tag: 0.23.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 * **Design Library** — browse 37 bundled Divi 5 pages, sections, rows, and modules, preview them, and add them directly to the native Divi Library. Coordinated interaction IDs remain connected when a design is inserted.
 * **Visual Builder Hub** — open Divi Powers from the Divi 5 Visual Builder to review element connections, use Power Map, follow the ChatGPT-assisted workflow guide, or start an on-site Builder AI request.
 * **Builder AI** — connect your own OpenAI API key and request a full page, new section, or selected-element revision from written instructions. The proposal is validated and staged for review; applying it requires the exact approval phrase and creates a WordPress revision with rollback protection.
+* **Media uploads for compatible connectors** — Free provides a shared service for uploading JPEG, PNG, and WebP images to the WordPress Media Library. A separately installed compatible Divi Powers AI Connector, or the Pro connector, exposes the tools through an authorized read/write connection. Free does not need Pro for this service and does not expose a remote endpoint by itself. Uploads require WordPress editing and media permissions; placing an image on a page remains a separate review and apply step.
 
 = Funnels and WooCommerce =
 
@@ -67,7 +68,7 @@ Developed independently by 5D Creations. Divi is a trademark of Elegant Themes; 
 
 == Installation ==
 
-Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate 5D Powers for Divi 0.23.8, then update Pro to 0.34.0. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
+Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate 5D Powers for Divi 0.23.9, then update Pro to 0.34.0 or newer. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
 
 
 Upgrading from the former `divi-powers` directory: back up the site, then install and activate 5D Powers for Divi. Activation deactivates the old copy while preserving settings, funnels, and layouts. Keep the inactive files until existing content no longer references their asset URLs. Network-active installations must be migrated by the network administrator.
@@ -79,7 +80,7 @@ Upgrading from the former `divi-powers` directory: back up the site, then instal
 4. Install the Divi starter page, open it in the Visual Builder, or insert a ready-made Design Library pattern.
 5. Open Divi Powers > Help & Support to search the knowledge base, submit a ticket, share feedback, use configured live chat, or copy a local system report.
 
-Open Divi Powers > Builder AI to add your own OpenAI API key for administrator-started written prompts inside the Visual Builder. AI Engine is not required. Every generated layout is staged for review and requires its exact approval phrase; a WordPress revision and protected rollback are created before saving. The Free plugin does not expose a remotely callable site-administration endpoint.
+Open Divi Powers > Builder AI to add your own OpenAI API key for administrator-started written prompts inside the Visual Builder. AI Engine is not required. Every generated layout is staged for review and requires its exact approval phrase; a WordPress revision and protected rollback are created before saving. The Free plugin does not expose a remotely callable site-administration endpoint by itself.
 
 == Frequently Asked Questions ==
 
@@ -90,6 +91,10 @@ Only when you choose to run AI prompts directly inside the Divi Visual Builder. 
 = Does a Divi Powers AI prompt immediately change the page? =
 
 No. Builder AI sends the saved page, request, and optional selected-element details to OpenAI, then stages a validated proposal. The page stays unchanged while you review the summary and diff. Applying requires the job's exact approval phrase, a fresh page-hash check, and a WordPress revision.
+
+= Can I upload images without Pro? =
+
+Yes. Free owns the image-upload service. To use it remotely, install a compatible Divi Powers AI Connector and authorize a read/write connection. The connector exposes the upload tools; Free alone does not open a remote endpoint. Uploads accept JPEG, PNG, and WebP files up to 4 MiB, subject to lower site limits, and create public Media Library attachments. Your WordPress account needs permission to upload files and edit the target page. The image is not placed on a page until you separately review and apply that change.
 
 = Where are long-running Builder AI jobs stored? =
 
@@ -111,7 +116,7 @@ Activation sends no telemetry. Local interactions, bundled designs, local funnel
 
 = How do I build from a mockup? =
 
-Mockup uploads are currently unavailable in Builder AI. Open the copyable workflow guide in the Builder, then use its prompts manually in the AI service of your choice. Create image and icon assets separately, build editable native Divi modules, and complete responsive QA before publishing. No external service can call back into the Free plugin to administer the site.
+Mockup uploads are currently unavailable in Builder AI. Open the copyable workflow guide in the Builder, then use its prompts manually in the AI service of your choice. Create image and icon assets separately, build editable native Divi modules, and complete responsive QA before publishing. A separately installed, authorized connector can use Free's Media Library upload service; Free itself does not expose a remote endpoint.
 
 == Source code ==
 
@@ -127,6 +132,12 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.9 =
+* Adds a shared JPEG, PNG, and WebP Media Library upload service for compatible Divi Powers connectors, including Free sites using the separate AI Connector. Uploads remain permission-gated and do not place images on pages automatically.
+* Fixes configured depth for 3D Layers in a layered scene.
+* Restores 3D depth and glare previews in the Divi Builder, including cleanup when motion is switched off.
+* Matches scene perspective in the Builder when its first child is the moving target.
 
 = 0.23.8 =
 * Keeps Logo & Image Scroller item widths in sync with Divi's desktop, tablet, and phone settings when the browser is resized.

@@ -1,5 +1,12 @@
 # 5D Powers for Divi changelog
 
+## 0.23.9 — 2026-10-15
+
+- Added a shared JPEG, PNG, and WebP Media Library upload service for compatible Divi Powers connectors, including Free sites using the separate AI Connector. Uploads require an authorized read/write connection and WordPress permissions; page placement remains a separate step.
+- Fixed configured depth for 3D Layers in a layered scene.
+- Restored 3D depth and glare previews in the Divi Builder, including cleanup when motion is switched off.
+- Matched scene perspective in the Builder when its first child is the moving target.
+
 ## 0.23.8 — 2026-09-29
 
 - Kept Logo & Image Scroller item widths in sync with Divi's desktop, tablet, and phone settings when the browser is resized.

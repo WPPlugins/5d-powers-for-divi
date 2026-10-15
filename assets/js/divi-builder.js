@@ -1963,7 +1963,28 @@
   });
 
   const motion3dPreviewInstances = new Map();
+  const motion3dPreviewSceneSelector = '[data-divi-powers-motion-3d="scene"]';
+  const motion3dPreviewLayerSelector = '[data-divi-powers-motion-3d="layer"]';
   const motion3dPreviewSelector = '[data-divi-powers-motion-preview-bound="1"][data-divi-powers-motion-3d="scene"]';
+  const isAmbiguousMotion3dPreviewTarget = (scene, target) => target !== scene
+    && ['scene', 'layer'].includes(target.getAttribute('data-divi-powers-motion-3d'));
+  const createMotion3dPreviewStyles = (node) => ({ node, native: new Map(), applied: new Map() });
+  const setMotion3dPreviewStyle = (record, property, value, priority = 'important') => {
+    if (!record.native.has(property)) record.native.set(property, snapshotStyleProperty(record.node, property));
+    const previous = record.applied.get(property);
+    if (previous?.input === value && previous.inputPriority === priority) {
+      if (
+        record.node.style.getPropertyValue(property) !== previous.value
+        || record.node.style.getPropertyPriority(property) !== previous.priority
+      ) restoreStyleProperty(record.node, property, previous);
+      return;
+    }
+    record.node.style.setProperty(property, value, priority);
+    record.applied.set(property, { ...snapshotStyleProperty(record.node, property), input: value, inputPriority: priority });
+  };
+  const restoreMotion3dPreviewStyles = (record) => {
+    record.native.forEach((snapshot, property) => restoreStyleProperty(record.node, property, snapshot));
+  };
   const getMotion3dDomConfig = (scene) => ({
     mode: scene.dataset.diviPowersMotionMode || 'layered',
     target: scene.dataset.diviPowersMotionTarget || 'first-child',
@@ -1974,6 +1995,8 @@
     reverse: scene.dataset.diviPowersMotionReverse || 'on',
     scale: motion3dNumber(scene.dataset.diviPowersMotionScale, 1, 1, 1.2),
     reset: scene.dataset.diviPowersMotionReset || 'on',
+    glare: 'on' === scene.dataset.diviPowersMotionGlare,
+    glareMax: motion3dNumber(scene.dataset.diviPowersMotionGlareMax, 0.1, 0, 0.6),
   });
   const getMotion3dDomSignature = (scene) => [
     scene.dataset.diviPowersMotionMode,
@@ -1985,6 +2008,8 @@
     scene.dataset.diviPowersMotionReverse,
     scene.dataset.diviPowersMotionScale,
     scene.dataset.diviPowersMotionReset,
+    scene.dataset.diviPowersMotionGlare,
+    scene.dataset.diviPowersMotionGlareMax,
   ].join('|');
 
   const releaseMotion3dPreview = (scene) => {
@@ -1994,6 +2019,8 @@
       sourceWindow.removeEventListener('pointermove', listener);
     });
     instance.ownerWindow.removeEventListener('blur', instance.reset);
+    instance.reduceMotion.removeEventListener('change', instance.onPreferenceChange);
+    instance.cleanupPreviewExtras();
     delete scene.dataset.diviPowersMotionPreviewActive;
     restoreStyleProperty(scene, 'perspective', instance.styles.scenePerspective);
     restoreStyleProperty(scene, 'transform-style', instance.styles.sceneTransformStyle);
@@ -2001,6 +2028,7 @@
     restoreStyleProperty(instance.target, 'transform-style', instance.styles.targetTransformStyle);
     restoreStyleProperty(instance.target, 'transition', instance.styles.targetTransition);
     restoreStyleProperty(instance.target, 'will-change', instance.styles.targetWillChange);
+    if (instance.positionOwned) restoreStyleProperty(instance.target, 'position', instance.styles.targetPosition);
     motion3dPreviewInstances.delete(scene);
   };
 
@@ -2010,16 +2038,27 @@
     const config = getMotion3dDomConfig(scene);
     const children = Array.from(scene.children).filter((child) =>
       !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(child.tagName)
+      && !child.classList.contains('divi-powers-motion-3d-glare')
+      && !child.classList.contains('et-vb-ui')
     );
     const target = 'self' === config.target
       ? scene
       : (children.find((child) => child.matches('.et_pb_row, [class*="et_pb_row"]')) || children[0] || scene);
+    // One node cannot be both the driver and an independently owned Scene/Layer.
+    // The supported first-child arrangement uses an ordinary moving container.
+    if (isAmbiguousMotion3dPreviewTarget(scene, target)) {
+      if (current) releaseMotion3dPreview(scene);
+      return;
+    }
     if (
       current?.signature === signature
       && current.target === target
       && current.target.isConnected
       && (current.target === scene || scene.contains(current.target))
-    ) return;
+    ) {
+      current.repairPreviewStyles();
+      return;
+    }
     if (current) releaseMotion3dPreview(scene);
 
     const ownerWindow = scene.ownerDocument.defaultView || window;
@@ -2031,21 +2070,149 @@
       targetTransformStyle: snapshotStyleProperty(target, 'transform-style'),
       targetTransition: snapshotStyleProperty(target, 'transition'),
       targetWillChange: snapshotStyleProperty(target, 'will-change'),
+      targetPosition: snapshotStyleProperty(target, 'position'),
     };
-    const computedTransform = ownerWindow.getComputedStyle(target).transform;
+    const computedTargetStyle = ownerWindow.getComputedStyle(target);
+    const computedTransform = computedTargetStyle.transform;
     const baseTransform = computedTransform && 'none' !== computedTransform ? computedTransform : 'translateZ(0)';
     const reverse = 'off' === config.reverse ? 1 : -1;
     let pointerInside = false;
+    let glarePoint = { x: 0, y: 0 };
 
     scene.style.setProperty('perspective', `${config.perspective}px`, 'important');
     scene.style.setProperty('transform-style', 'preserve-3d', 'important');
     target.style.setProperty('transform-style', 'preserve-3d', 'important');
     target.style.setProperty('will-change', 'transform');
     target.style.setProperty('transition', `transform ${Math.max(40, Math.min(500, config.smoothing))}ms cubic-bezier(.2,.8,.2,1)`, 'important');
+    const positionOwned = config.glare && (!computedTargetStyle.position || 'static' === computedTargetStyle.position);
+    if (positionOwned) target.style.setProperty('position', 'relative', 'important');
+
+    const layers = new Map();
+    const ownsLayer = (layer) => 'layered' === config.mode
+      && layer.getAttribute('data-divi-powers-motion-3d') === 'layer'
+      && layer.closest(motion3dPreviewSceneSelector) === scene;
+    const pruneLayers = () => {
+      layers.forEach((record, layer) => {
+        if (!layer.isConnected || !ownsLayer(layer)) {
+          restoreMotion3dPreviewStyles(record.styles);
+          layers.delete(layer);
+        }
+      });
+    };
+    const syncLayers = () => {
+      pruneLayers();
+      if ('layered' !== config.mode) return;
+      scene.querySelectorAll(motion3dPreviewLayerSelector).forEach((layer) => {
+        if (!ownsLayer(layer)) return;
+        let record = layers.get(layer);
+        if (!record) {
+          // Exclude any pre-existing frontend class's default depth from the base.
+          const hadClass = layer.classList.contains('divi-powers-motion-3d-layer');
+          if (hadClass) layer.classList.remove('divi-powers-motion-3d-layer');
+          let nativeTransform;
+          try { nativeTransform = ownerWindow.getComputedStyle(layer).transform; }
+          finally { if (hadClass) layer.classList.add('divi-powers-motion-3d-layer'); }
+          record = { styles: createMotion3dPreviewStyles(layer), base: nativeTransform && 'none' !== nativeTransform ? nativeTransform : 'translateZ(0)' };
+          layers.set(layer, record);
+        }
+        const depth = motion3dNumber(layer.dataset.diviPowersMotionDepth, 60, -300, 300);
+        setMotion3dPreviewStyle(record.styles, 'transform', reduceMotion.matches ? record.base : `${record.base} translateZ(${depth}px)`);
+        setMotion3dPreviewStyle(record.styles, 'transform-style', 'preserve-3d');
+        setMotion3dPreviewStyle(record.styles, 'will-change', reduceMotion.matches ? 'auto' : 'transform', '');
+      });
+    };
+
+    let glareRecord = null;
+    const releaseGlare = () => {
+      if (!glareRecord) return;
+      if (glareRecord.generated) glareRecord.node.remove();
+      else {
+        restoreMotion3dPreviewStyles(glareRecord.styles);
+        if (null === glareRecord.ariaHidden) glareRecord.node.removeAttribute('aria-hidden');
+        else glareRecord.node.setAttribute('aria-hidden', glareRecord.ariaHidden);
+      }
+      glareRecord = null;
+    };
+    const syncGlare = () => {
+      if (!config.glare) return;
+      if (glareRecord && glareRecord.node.parentElement !== target) releaseGlare();
+      if (!glareRecord) {
+        let node = Array.from(target.children).find((child) => child.classList.contains('divi-powers-motion-3d-glare'));
+        const generated = !node || '1' === node.dataset.diviPowersMotionPreviewGlare;
+        if (!node) {
+          node = scene.ownerDocument.createElement('span');
+          node.className = 'divi-powers-motion-3d-glare';
+          target.appendChild(node);
+        }
+        glareRecord = { node, generated, styles: createMotion3dPreviewStyles(node), ariaHidden: node.getAttribute('aria-hidden') };
+      }
+      const { node, styles: glareStyles, generated } = glareRecord;
+      if (generated) {
+        if (!node.classList.contains('divi-powers-motion-3d-glare')) node.classList.add('divi-powers-motion-3d-glare');
+        if ('1' !== node.dataset.diviPowersMotionPreviewGlare) node.dataset.diviPowersMotionPreviewGlare = '1';
+        if ('1' !== node.dataset.diviPowersMotionGenerated) node.dataset.diviPowersMotionGenerated = '1';
+        Array.from(target.children).forEach((child) => {
+          if (child !== node && '1' === child.dataset.diviPowersMotionPreviewGlare) child.remove();
+        });
+      }
+      if ('true' !== node.getAttribute('aria-hidden')) node.setAttribute('aria-hidden', 'true');
+      Object.entries({
+        position: 'absolute', inset: '0px', 'z-index': '999', display: reduceMotion.matches ? 'none' : 'block',
+        'pointer-events': 'none', 'border-radius': 'inherit', opacity: 'var(--dp-motion-glare-opacity, 0)',
+        background: 'radial-gradient(circle at var(--dp-motion-glare-x, 50%) var(--dp-motion-glare-y, 50%), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14) 26%, transparent 62%)',
+        'mix-blend-mode': 'screen', transition: 'opacity 100ms linear',
+        '--dp-motion-glare-x': `${(glarePoint.x + 1) * 50}%`,
+        '--dp-motion-glare-y': `${(glarePoint.y + 1) * 50}%`,
+        '--dp-motion-glare-opacity': String(reduceMotion.matches ? 0 : Math.min(config.glareMax, Math.hypot(glarePoint.x, glarePoint.y) * config.glareMax)),
+      }).forEach(([property, value]) => setMotion3dPreviewStyle(glareStyles, property, value));
+    };
+    const cleanupPreviewExtras = () => {
+      layers.forEach((record) => restoreMotion3dPreviewStyles(record.styles));
+      layers.clear();
+      releaseGlare();
+    };
+
+    // React can clear imperative styles while retaining the same module node.
+    // Cache normalized preview values so refresh repairs them without rebinding.
+    const previewStyles = [
+      [scene, 'perspective'],
+      [scene, 'transform-style'],
+      [target, 'transform-style'],
+      [target, 'will-change'],
+      [target, 'transition'],
+      ...(positionOwned ? [[target, 'position']] : []),
+    ].map(([node, property]) => ({ node, property, ...snapshotStyleProperty(node, property) }));
+    let previewTransform = null;
+    const repairPreviewStyles = () => {
+      [...previewStyles, { node: target, property: 'transform', ...previewTransform }]
+        .forEach(({ node, property, value, priority }) => {
+          if (
+            node.style.getPropertyValue(property) !== value
+            || node.style.getPropertyPriority(property) !== priority
+          ) {
+            node.style.setProperty(property, value, priority);
+          }
+        });
+      syncLayers();
+      syncGlare();
+    };
 
     const paint = (x, y, active = true) => {
-      const transform = `${baseTransform} perspective(${config.perspective}px) rotateX(${y * -config.maxX * reverse}deg) rotateY(${x * config.maxY * reverse}deg) scale(${active ? config.scale : 1})`;
+      if (reduceMotion.matches) { x = 0; y = 0; active = false; }
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      const perspectiveTransform = target === scene ? `perspective(${config.perspective}px) ` : '';
+      const transform = `${perspectiveTransform}${baseTransform} rotateX(${y * -config.maxX * reverse}deg) rotateY(${x * config.maxY * reverse}deg) scale(${active ? config.scale : 1})`;
       target.style.setProperty('transform', transform, 'important');
+      previewTransform = snapshotStyleProperty(target, 'transform');
+      glarePoint = { x, y };
+      syncGlare();
+    };
+
+    const onPreferenceChange = () => {
+      if (reduceMotion.matches) { pointerInside = false; paint(0, 0, false); }
+      else syncGlare();
+      syncLayers();
     };
     const reset = () => {
       if ('off' !== config.reset && pointerInside) {
@@ -2087,9 +2254,11 @@
       pointerListeners.push({ sourceWindow, listener });
     });
     ownerWindow.addEventListener('blur', reset);
+    reduceMotion.addEventListener('change', onPreferenceChange);
     scene.dataset.diviPowersMotionPreviewActive = '1';
+    syncLayers();
     paint(0, 0, false);
-    motion3dPreviewInstances.set(scene, { signature, target, ownerWindow, pointerListeners, reset, styles });
+    motion3dPreviewInstances.set(scene, { signature, target, ownerWindow, pointerListeners, reset, styles, repairPreviewStyles, reduceMotion, onPreferenceChange, positionOwned, pruneLayers, cleanupPreviewExtras });
   };
 
   const refreshMotion3dPreviews = () => {
@@ -2097,12 +2266,15 @@
     getMotion3dPreviewDocuments().forEach((candidateDocument) => {
       candidateDocument.querySelectorAll(motion3dPreviewSelector).forEach((scene) => {
         activeScenes.add(scene);
-        bindMotion3dPreview(scene);
       });
     });
     motion3dPreviewInstances.forEach((instance, scene) => {
-      if (!scene.isConnected || !activeScenes.has(scene)) releaseMotion3dPreview(scene);
+      if (!scene.isConnected || !activeScenes.has(scene) || !instance.target.isConnected
+        || isAmbiguousMotion3dPreviewTarget(scene, instance.target)) releaseMotion3dPreview(scene);
     });
+    // Release migrated Layer ownership before a different Scene captures its base.
+    motion3dPreviewInstances.forEach((instance) => instance.pruneLayers());
+    activeScenes.forEach(bindMotion3dPreview);
   };
 
   const motion3dPreviewTimer = window.setInterval(refreshMotion3dPreviews, 250);
@@ -2122,7 +2294,7 @@
     if (
       !isMotion3dEnabled(attrs)
       || !moduleWrapper?.props
-      || '1' === moduleWrapper.props['data-divi-powers-motion-preview-bound']
+      || '1' === moduleWrapper.props.htmlAttrs?.['data-divi-powers-motion-preview-bound']
     ) {
       return moduleWrapper;
     }
@@ -2151,7 +2323,12 @@
       });
     }
 
-    return element.cloneElement(moduleWrapper, previewProps);
+    return element.cloneElement(moduleWrapper, {
+      htmlAttrs: {
+        ...moduleWrapper.props.htmlAttrs,
+        ...previewProps,
+      },
+    });
   };
 
   hooks.addFilter(

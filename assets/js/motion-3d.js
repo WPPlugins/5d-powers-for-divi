@@ -50,6 +50,9 @@
         return;
       }
 
+      // The server adds the layer class before initialization. Remove its
+      // default depth while reading the element's original Divi transform.
+      layer.classList.remove('divi-powers-motion-3d-layer');
       captureBaseTransform(layer, '--dp-motion-layer-base');
       const depth = number(layer.dataset.diviPowersMotionDepth, 60, -300, 300);
       layer.style.setProperty('--dp-motion-depth', `${depth}px`);

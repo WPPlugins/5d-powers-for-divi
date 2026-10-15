@@ -3,7 +3,7 @@
  * Plugin Name: 5D Powers for Divi
  * Plugin URI:  https://divipowers.com
  * Description: Build richer Divi 5 sites with native interactions, optional on-site AI, checkout tools, and basic funnels.
- * Version:     0.23.8
+ * Version:     0.23.9
  * Author:      5D Creations
  * Text Domain: 5d-powers-for-divi
  * Requires at least: 6.5
@@ -23,12 +23,22 @@ if ( defined( 'DIVI_POWERS_VERSION' ) ) {
 	return;
 }
 
-define( 'DIVI_POWERS_VERSION', '0.23.8' );
+define( 'DIVI_POWERS_VERSION', '0.23.9' );
 define( 'DIVI_POWERS_EDITION', 'lite' );
 define( 'FIVEDP_RECORD_TYPES', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- FIVEDP is the shared Lite/Pro compatibility prefix.
 define( 'DIVI_POWERS_FILE', __FILE__ );
 define( 'DIVI_POWERS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DIVI_POWERS_URL', plugin_dir_url( __FILE__ ) );
+
+// Shared media belongs to Free, independently of any connector/license or
+// feature flag. Reuse a preloaded legacy service safely during migration.
+if ( ! class_exists( 'Divi_Powers_Media_Upload', false ) ) {
+	require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-media-upload.php';
+}
+if ( defined( 'Divi_Powers_Media_Upload::API_VERSION' ) && Divi_Powers_Media_Upload::API_VERSION >= 1 ) {
+	define( 'DIVI_POWERS_MEDIA_UPLOAD_API_VERSION', Divi_Powers_Media_Upload::API_VERSION );
+	( new Divi_Powers_Media_Upload() )->register();
+}
 
 require_once DIVI_POWERS_PATH . 'includes/class-fivedp-data-migration.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-plugin.php';
