@@ -1,5 +1,10 @@
 # 5D Powers for Divi changelog
 
+## 0.23.10 — 2026-10-16
+
+- Integrated the optional direct ChatGPT site connection into Free, exposing guarded native Divi layout and Media Library upload tools without a separate connector or Pro. Fresh installs leave remote access disabled and read-only access selected until an administrator opts in and approves OAuth.
+- Preserved the standalone AI Connector settings, endpoint and existing approved connections for a controlled migration. Active standalone connectors and Pro retain endpoint ownership. The update does not copy or create OAuth clients or grants.
+
 ## 0.23.9 — 2026-10-15
 
 - Added a shared JPEG, PNG, and WebP Media Library upload service for compatible Divi Powers connectors, including Free sites using the separate AI Connector. Uploads require an authorized read/write connection and WordPress permissions; page placement remains a separate step.

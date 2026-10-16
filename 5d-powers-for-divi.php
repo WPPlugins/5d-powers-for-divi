@@ -3,7 +3,7 @@
  * Plugin Name: 5D Powers for Divi
  * Plugin URI:  https://divipowers.com
  * Description: Build richer Divi 5 sites with native interactions, optional on-site AI, checkout tools, and basic funnels.
- * Version:     0.23.9
+ * Version:     0.23.10
  * Author:      5D Creations
  * Text Domain: 5d-powers-for-divi
  * Requires at least: 6.5
@@ -23,7 +23,7 @@ if ( defined( 'DIVI_POWERS_VERSION' ) ) {
 	return;
 }
 
-define( 'DIVI_POWERS_VERSION', '0.23.9' );
+define( 'DIVI_POWERS_VERSION', '0.23.10' );
 define( 'DIVI_POWERS_EDITION', 'lite' );
 define( 'FIVEDP_RECORD_TYPES', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- FIVEDP is the shared Lite/Pro compatibility prefix.
 define( 'DIVI_POWERS_FILE', __FILE__ );
@@ -60,6 +60,7 @@ require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-funnel-meta.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-free-commerce-utilities.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-free-checkout.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-free-funnel.php';
+require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-free-connection.php';
 
 
 add_action(
@@ -69,3 +70,7 @@ add_action(
 	},
 	5
 );
+
+// Let Pro or the already active standalone AI Connector retain the endpoint.
+add_action( 'plugins_loaded', array( 'Divi_Powers_Free_Connection', 'boot' ), 30 );
+add_action( 'init', array( 'Divi_Powers_Free_Connection', 'authenticate_mcp_before_init' ), -1000 );
