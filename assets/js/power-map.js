@@ -111,7 +111,7 @@
     query: '',
     message: '',
     messageType: 'info',
-    workspace: 'assistant',
+    workspace: 'guide',
     nativeDocked: false,
     selection: null,
     builderAvailable: false,
@@ -650,7 +650,7 @@
     nativeLauncher.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      state.workspace = 'assistant';
+      state.workspace = 'guide';
       render();
       togglePanel(!state.open);
     }, true);
@@ -729,16 +729,16 @@
           <button type="button" class="dp-power-map-close" aria-label="${escapeHtml(__('Close 5D Powers for Divi', '5d-powers-for-divi'))}">×</button>
         </div>
         <div class="dp-power-map-workspaces">
-          <button type="button" class="dp-power-map-workspace is-active" data-builder-workspace="assistant">${escapeHtml(__('AI Builder', '5d-powers-for-divi'))}</button>
+          <button type="button" class="dp-power-map-workspace" data-builder-workspace="assistant">${escapeHtml(__('Builder AI', '5d-powers-for-divi'))}</button>
           <button type="button" class="dp-power-map-workspace" data-builder-workspace="map">${escapeHtml(__('Power Map', '5d-powers-for-divi'))}</button>
-          <button type="button" class="dp-power-map-workspace" data-builder-workspace="guide">${escapeHtml(__('ChatGPT Guide', '5d-powers-for-divi'))}</button>
+          <button type="button" class="dp-power-map-workspace is-active" data-builder-workspace="guide">${escapeHtml(__('AI Connection', '5d-powers-for-divi'))}</button>
         </div>
         <div class="dp-power-map-toolbar" data-power-map-toolbar hidden>
           <button type="button" class="dp-power-map-button" data-power-map-refresh>${escapeHtml(__('Scan latest saved version', '5d-powers-for-divi'))}</button>
         </div>
       </header>
       <div class="dp-power-map-body"></div>
-      <footer class="dp-power-map-footer" data-builder-hub-footer>${escapeHtml(__('Every AI design is staged for review. Nothing reaches the saved page without exact approval.', '5d-powers-for-divi'))}</footer>
+      <footer class="dp-power-map-footer" data-builder-hub-footer>${escapeHtml(__('Use WordPress drafts, pending review, and revisions to manage page changes.', '5d-powers-for-divi'))}</footer>
     `;
 
     const fallbackEnabled = Boolean(state.config?.drawerFallbackEnabled);
@@ -1775,12 +1775,12 @@
     if (refresh) refresh.disabled = state.loading;
 
     if ('guide' === state.workspace) {
-      if (title) title.textContent = __('Build with ChatGPT', '5d-powers-for-divi');
-      if (description) description.textContent = __('Mockup, assets, native Divi build, and quality checks.', '5d-powers-for-divi');
-      if (footer) footer.textContent = __('Use one ChatGPT conversation for planning and visual review. Verify every implementation step directly in WordPress.', '5d-powers-for-divi');
+      if (title) title.textContent = __('AI Connection', '5d-powers-for-divi');
+      if (description) description.textContent = __('Connect an assistant to this Divi 5 site and work with native WordPress drafts.', '5d-powers-for-divi');
+      if (footer) footer.textContent = __('Review drafts in WordPress; restore a revision if a live change needs to be undone.', '5d-powers-for-divi');
       if (!body.querySelector('.dp-chatgpt-guide')) {
         if (window.DiviPowersChatGPTGuide?.mount) window.DiviPowersChatGPTGuide.mount(body, state.config || {});
-        else body.innerHTML = `<p class="dp-power-map-empty">${escapeHtml(__('Reload the Builder to load the ChatGPT guide, or open 5D Powers for Divi → Builder AI.', '5d-powers-for-divi'))}</p>`;
+        else body.innerHTML = `<p class="dp-power-map-empty">${escapeHtml(__('Reload the Builder to load the AI connection guide.', '5d-powers-for-divi'))}</p>`;
       }
       return;
     }
@@ -2264,7 +2264,7 @@
   };
 
   const injectPageSettingsLauncher = (targetDocument) => {
-    if (!targetDocument?.body) return;
+    if (!targetDocument?.body || !state.builderAvailable) return;
     if (!targetDocument.getElementById('divi-powers-page-settings-style')) {
       const style = targetDocument.createElement('style');
       style.id = 'divi-powers-page-settings-style';
@@ -2326,10 +2326,10 @@
     });
     if (!state.config?.enabled && !builderConfig) return false;
 
-    state.builderAvailable = builderConfig;
+    state.builderAvailable = builderConfig && Boolean(state.config?.aiEnabled);
     state.powerMapAvailable = Boolean(state.config?.enabled);
     state.postId = findPostId(state.config);
-    state.workspace = builderConfig ? 'assistant' : 'map';
+    state.workspace = 'guide';
     createUi();
     render();
     observePageSettings();

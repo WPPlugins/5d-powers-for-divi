@@ -2,9 +2,8 @@
 /**
  * Guarded local layout operations for safe Divi 5 page editing.
  *
- * Lite uses this service only from authenticated WordPress screens and AJAX
- * handlers. A separately distributed add-on may adapt the public methods to a
- * remote transport, but Lite itself registers no remotely callable endpoint.
+ * Lite uses this service from authenticated WordPress requests and its
+ * optional OAuth-protected remote MCP connection.
  *
  * @package DiviPowers
  */
@@ -70,6 +69,18 @@ final class Divi_Powers_Layout_Tools {
 			case 'divi_powers_export_layout_json':
 				return $this->export_layout_json( $args );
 
+			case 'divi_powers_create_page_draft':
+				return $this->create_page_draft( $args );
+
+			case 'divi_powers_save_page_layout':
+				return $this->save_page_layout( $args );
+
+			case 'divi_powers_publish_working_copy':
+				return $this->publish_working_copy( $args );
+
+			case 'divi_powers_restore_page_revision':
+				return $this->restore_page_revision( $args );
+
 			case 'divi_powers_stage_page_layout':
 				return $this->stage_page_layout( $args );
 
@@ -102,10 +113,11 @@ final class Divi_Powers_Layout_Tools {
 			'wordpress_version' => get_bloginfo( 'version' ),
 			'builder_bridge'   => $this->plugin->is_power_enabled( 'builder_bridge' ),
 			'power_map'        => $this->plugin->is_power_enabled( 'builder_bridge' ),
-			'layout_contract'  => 'divi5-native-layouts/2026-08-19',
+			'layout_contract'  => 'divi5-native-layouts/2026-10-27',
 			'editing'          => array(
 				'native_divi_5'       => true,
-				'two_step_writes'     => true,
+				'wordpress_workflow'  => true,
+				'legacy_two_step_writes' => true,
 				'hash_race_protection' => true,
 				'wordpress_revisions' => true,
 				'provider_key_on_site' => class_exists( 'Divi_Powers_OpenAI' ) && Divi_Powers_OpenAI::is_configured(),
@@ -120,7 +132,7 @@ final class Divi_Powers_Layout_Tools {
 		}
 
 		return array(
-			'contract'        => 'divi5-native-layouts/2026-08-19',
+			'contract'        => 'divi5-native-layouts/2026-10-27',
 			'builder_version' => '5.11.0',
 			'hierarchy'       => array( 'placeholder', 'section', 'row', 'column', 'native module or confirmed nested container' ),
 			'parent_rules'    => Divi_Powers_Native_Layouts::ai_parent_rules(),
@@ -184,9 +196,10 @@ final class Divi_Powers_Layout_Tools {
 				'read_or_create_target',
 				'generate_native_block_markup',
 				'validate_without_writing',
-				'stage_against_saved_sha256',
-				'review_diff_and_request_approval',
-				'apply_with_wordpress_revision',
+				'save_as_draft_or_pending_review',
+				'create_working_copy_for_published_page',
+				'update_live_with_wordpress_revision_when_requested',
+				'restore_wordpress_revision_if_needed',
 				'export_portability_json_if_requested',
 			),
 			'methodology'     => Divi_Powers_Native_Layouts::ai_methodology(),
@@ -225,6 +238,10 @@ final class Divi_Powers_Layout_Tools {
 		return array(
 			'post_id'        => $post_id,
 			'title'          => get_the_title( $post ),
+			'status'         => (string) $post->post_status,
+			'edit_url'       => get_edit_post_link( $post_id, 'raw' ),
+			'preview_url'    => get_preview_post_link( $post_id ),
+			'source_post_id' => absint( get_post_meta( $post_id, '_divi_powers_source_post_id', true ) ),
 			'content_sha256' => hash( 'sha256', $content ),
 			'content_bytes'  => strlen( $content ),
 			'builder'        => $this->builder_type( $content ),
@@ -243,6 +260,7 @@ final class Divi_Powers_Layout_Tools {
 		return array(
 			'post_id'        => $post_id,
 			'title'          => get_the_title( $post ),
+			'status'         => (string) $post->post_status,
 			'content_sha256' => hash( 'sha256', $content ),
 			'builder'        => $this->builder_type( $content ),
 			'outline'        => $this->layout_outline( $content ),
@@ -290,6 +308,215 @@ final class Divi_Powers_Layout_Tools {
 			'json_sha256'    => hash( 'sha256', $json ),
 			'json'           => $json,
 			'warning'        => 'Direct Builder imports can replace the current page content. Back up existing work before importing.',
+		);
+	}
+
+	/** Create a native Divi 5 page without publishing it. */
+	private function create_page_draft( array $args ) {
+		if ( ! function_exists( 'et_builder_d5_enabled' ) || ! et_builder_d5_enabled() ) {
+			return new WP_Error( 'divi_powers_divi5_required', 'This workflow requires Divi 5.' );
+		}
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return new WP_Error( 'divi_powers_access_denied', 'You cannot create pages.' );
+		}
+		$title   = sanitize_text_field( $this->required_string( $args, 'title' ) );
+		$content = $this->required_string( $args, 'content', true );
+		$status  = isset( $args['status'] ) ? sanitize_key( (string) $args['status'] ) : 'draft';
+		if ( ! in_array( $status, array( 'draft', 'pending' ), true ) || '' === $title ) {
+			return new WP_Error( 'divi_powers_invalid_draft', 'Provide a title and choose draft or pending review.' );
+		}
+		$validation = $this->validate_content( $content, true );
+		if ( empty( $validation['valid'] ) ) {
+			return new WP_Error( 'divi_powers_invalid_layout', implode( ' ', $validation['errors'] ) );
+		}
+		$post_id = wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => $status,
+			'post_title'   => $title,
+			'post_content' => $content,
+			'post_author'  => get_current_user_id(),
+			'meta_input'   => array( '_et_pb_use_builder' => 'on' ),
+		) ), true );
+		if ( is_wp_error( $post_id ) || ! $post_id ) {
+			return is_wp_error( $post_id ) ? $post_id : new WP_Error( 'divi_powers_save_failed', 'WordPress could not create the page.' );
+		}
+		return $this->page_workflow_result( (int) $post_id, $status, 0 );
+	}
+
+	/** Save a validated page with a single write, or prepare a linked working copy. */
+	private function save_page_layout( array $args ) {
+		if ( ! function_exists( 'et_builder_d5_enabled' ) || ! et_builder_d5_enabled() ) {
+			return new WP_Error( 'divi_powers_divi5_required', 'This workflow requires Divi 5.' );
+		}
+		$post_id       = $this->editable_post_id( $args );
+		$post          = get_post( $post_id );
+		if ( 'page' !== $post->post_type ) {
+			return new WP_Error( 'divi_powers_page_required', 'This workflow currently supports WordPress pages.' );
+		}
+		$expected_hash = strtolower( trim( $this->required_string( $args, 'expected_sha256' ) ) );
+		$content       = $this->required_string( $args, 'content', true );
+		$mode          = isset( $args['mode'] ) ? sanitize_key( (string) $args['mode'] ) : 'save_draft';
+		$current_hash  = hash( 'sha256', (string) $post->post_content );
+		if ( ! preg_match( '/^[a-f0-9]{64}$/', $expected_hash ) || ! hash_equals( $current_hash, $expected_hash ) ) {
+			return new WP_Error( 'divi_powers_hash_mismatch', 'The page changed after it was read. Read it again before saving.' );
+		}
+		if ( hash_equals( $current_hash, hash( 'sha256', $content ) ) ) {
+			return new WP_Error( 'divi_powers_no_change', 'The proposed layout is identical to the saved page.' );
+		}
+		$validation = $this->validate_content( $content, true );
+		if ( empty( $validation['valid'] ) ) {
+			return new WP_Error( 'divi_powers_invalid_layout', implode( ' ', $validation['errors'] ) );
+		}
+		$change_issue = $this->proposal_change_issue( (string) $post->post_content, $content, ! empty( $args['whole_page'] ) );
+		if ( is_wp_error( $change_issue ) ) {
+			return $change_issue;
+		}
+		if ( 'working_copy' === $mode && 'publish' === $post->post_status ) {
+			$status = isset( $args['review_status'] ) ? sanitize_key( (string) $args['review_status'] ) : 'draft';
+			if ( ! in_array( $status, array( 'draft', 'pending' ), true ) ) {
+				return new WP_Error( 'divi_powers_invalid_status', 'Choose draft or pending review.' );
+			}
+			return $this->create_working_copy( $post, $content, $current_hash, $status );
+		}
+		if ( 'update_live' === $mode && 'publish' === $post->post_status ) {
+			if ( ! current_user_can( 'publish_pages' ) ) {
+				return new WP_Error( 'divi_powers_access_denied', 'You cannot update a published page.' );
+			}
+			$revision_id = $this->ensure_revision( $post_id, (string) $post->post_content );
+			if ( is_wp_error( $revision_id ) ) {
+				return $revision_id;
+			}
+			$updated = wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_content' => $content ) ), true );
+			if ( is_wp_error( $updated ) || ! $updated ) {
+				return is_wp_error( $updated ) ? $updated : new WP_Error( 'divi_powers_save_failed', 'WordPress could not update the page.' );
+			}
+			return $this->page_workflow_result( $post_id, 'publish', (int) $revision_id );
+		}
+		if ( 'save_draft' === $mode && in_array( $post->post_status, array( 'draft', 'pending' ), true ) ) {
+			$updated = wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_content' => $content ) ), true );
+			if ( is_wp_error( $updated ) || ! $updated ) {
+				return is_wp_error( $updated ) ? $updated : new WP_Error( 'divi_powers_save_failed', 'WordPress could not save the draft.' );
+			}
+			return $this->page_workflow_result( $post_id, (string) $post->post_status, 0 );
+		}
+		return new WP_Error( 'divi_powers_invalid_workflow', 'Use save_draft for an unpublished page, or working_copy or update_live for a published page.' );
+	}
+
+	/** Keep a published URL live while an editor reviews a proposed replacement. */
+	private function create_working_copy( $post, $content, $source_hash, $status ) {
+		$source_id = (int) $post->ID;
+		$draft_id = wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => $status,
+			'post_title'   => sprintf( '%s — Proposed update', get_the_title( $post ) ),
+			'post_content' => $content,
+			'post_author'  => get_current_user_id(),
+			'post_parent'  => (int) $post->post_parent,
+			'meta_input'   => array(
+				'_et_pb_use_builder'             => 'on',
+				'_wp_page_template'              => get_post_meta( $source_id, '_wp_page_template', true ),
+				'_divi_powers_source_post_id'    => $source_id,
+				'_divi_powers_source_sha256'     => $source_hash,
+			),
+		) ), true );
+		if ( is_wp_error( $draft_id ) || ! $draft_id ) {
+			return is_wp_error( $draft_id ) ? $draft_id : new WP_Error( 'divi_powers_save_failed', 'WordPress could not create a working copy.' );
+		}
+		$thumbnail_id = get_post_thumbnail_id( $source_id );
+		if ( $thumbnail_id ) {
+			set_post_thumbnail( $draft_id, $thumbnail_id );
+		}
+		$result = $this->page_workflow_result( (int) $draft_id, $status, 0 );
+		$result['source_post_id'] = $source_id;
+		$result['source_url'] = get_permalink( $source_id );
+		$result['source_unchanged'] = true;
+		return $result;
+	}
+
+	/** Replace the linked live page only after checking both the draft and source. */
+	private function publish_working_copy( array $args ) {
+		if ( ! function_exists( 'et_builder_d5_enabled' ) || ! et_builder_d5_enabled() ) {
+			return new WP_Error( 'divi_powers_divi5_required', 'This workflow requires Divi 5.' );
+		}
+		$draft_id = absint( isset( $args['draft_id'] ) ? $args['draft_id'] : 0 );
+		$draft = $draft_id ? get_post( $draft_id ) : null;
+		if ( ! $draft || 'page' !== $draft->post_type || ! in_array( $draft->post_status, array( 'draft', 'pending' ), true ) || ! current_user_can( 'edit_post', $draft_id ) ) {
+			return new WP_Error( 'divi_powers_draft_missing', 'The linked draft is unavailable or cannot be edited.' );
+		}
+		$source_id = absint( get_post_meta( $draft_id, '_divi_powers_source_post_id', true ) );
+		$source = $source_id ? get_post( $source_id ) : null;
+		$base_hash = (string) get_post_meta( $draft_id, '_divi_powers_source_sha256', true );
+		if ( ! $source || 'page' !== $source->post_type || 'publish' !== $source->post_status || ! current_user_can( 'edit_post', $source_id ) || ! current_user_can( 'publish_pages' ) ) {
+			return new WP_Error( 'divi_powers_source_missing', 'The published source page is unavailable or cannot be updated.' );
+		}
+		if ( ! preg_match( '/^[a-f0-9]{64}$/', $base_hash ) || ! hash_equals( $base_hash, hash( 'sha256', (string) $source->post_content ) ) ) {
+			return new WP_Error( 'divi_powers_live_page_changed', 'The published page changed after this draft was created. Prepare a new working copy.' );
+		}
+		$expected_draft_hash = strtolower( trim( $this->required_string( $args, 'expected_draft_sha256' ) ) );
+		if ( ! preg_match( '/^[a-f0-9]{64}$/', $expected_draft_hash ) || ! hash_equals( $expected_draft_hash, hash( 'sha256', (string) $draft->post_content ) ) ) {
+			return new WP_Error( 'divi_powers_hash_mismatch', 'The working copy changed after it was read. Review it again before publishing.' );
+		}
+		$validation = $this->validate_content( (string) $draft->post_content, true );
+		if ( empty( $validation['valid'] ) ) {
+			return new WP_Error( 'divi_powers_invalid_layout', implode( ' ', $validation['errors'] ) );
+		}
+		$revision_id = $this->ensure_revision( $source_id, (string) $source->post_content );
+		if ( is_wp_error( $revision_id ) ) {
+			return $revision_id;
+		}
+		$updated = wp_update_post( wp_slash( array( 'ID' => $source_id, 'post_content' => (string) $draft->post_content ) ), true );
+		if ( is_wp_error( $updated ) || ! $updated ) {
+			return is_wp_error( $updated ) ? $updated : new WP_Error( 'divi_powers_save_failed', 'WordPress could not publish the working copy.' );
+		}
+		update_post_meta( $draft_id, '_divi_powers_published_revision_id', (int) $revision_id );
+		if ( 'pending' === $draft->post_status ) {
+			wp_update_post( array( 'ID' => $draft_id, 'post_status' => 'draft' ), true );
+		}
+		$result = $this->page_workflow_result( $source_id, 'publish', (int) $revision_id );
+		$result['working_copy_id'] = $draft_id;
+		$result['working_copy_status'] = (string) get_post_field( 'post_status', $draft_id );
+		return $result;
+	}
+
+	/** Restore a WordPress revision without requiring a second typed phrase. */
+	private function restore_page_revision( array $args ) {
+		if ( ! function_exists( 'et_builder_d5_enabled' ) || ! et_builder_d5_enabled() ) {
+			return new WP_Error( 'divi_powers_divi5_required', 'This workflow requires Divi 5.' );
+		}
+		$post_id = $this->editable_post_id( $args );
+		$revision_id = absint( isset( $args['revision_id'] ) ? $args['revision_id'] : 0 );
+		$expected_hash = strtolower( trim( $this->required_string( $args, 'expected_sha256' ) ) );
+		$post = get_post( $post_id );
+		$revision = $revision_id ? wp_get_post_revision( $revision_id ) : null;
+		if ( 'page' !== $post->post_type ) {
+			return new WP_Error( 'divi_powers_page_required', 'This workflow currently supports WordPress pages.' );
+		}
+		if ( 'publish' === $post->post_status && ! current_user_can( 'publish_pages' ) ) {
+			return new WP_Error( 'divi_powers_access_denied', 'You cannot restore a published page.' );
+		}
+		if ( ! $revision || (int) $revision->post_parent !== $post_id ) {
+			return new WP_Error( 'divi_powers_revision_missing', 'That revision does not belong to the requested page.' );
+		}
+		if ( ! preg_match( '/^[a-f0-9]{64}$/', $expected_hash ) || ! hash_equals( $expected_hash, hash( 'sha256', (string) $post->post_content ) ) ) {
+			return new WP_Error( 'divi_powers_hash_mismatch', 'The page changed after it was read. Inspect it again before restoring.' );
+		}
+		if ( ! wp_restore_post_revision( $revision_id ) ) {
+			return new WP_Error( 'divi_powers_rollback_failed', 'WordPress could not restore the requested revision.' );
+		}
+		return $this->page_workflow_result( $post_id, (string) $post->post_status, $revision_id );
+	}
+
+	/** Return useful native WordPress links after one workflow action. */
+	private function page_workflow_result( $post_id, $status, $revision_id ) {
+		$content = (string) get_post_field( 'post_content', $post_id, 'raw' );
+		return array(
+			'post_id'       => (int) $post_id,
+			'status'        => $status,
+			'content_sha256'=> hash( 'sha256', $content ),
+			'edit_url'      => get_edit_post_link( $post_id, 'raw' ),
+			'preview_url'   => get_preview_post_link( $post_id ),
+			'public_url'    => 'publish' === $status ? get_permalink( $post_id ) : null,
+			'revision_id'   => (int) $revision_id,
 		);
 	}
 
@@ -1574,7 +1801,11 @@ final class Divi_Powers_Layout_Tools {
 			$this->tool( 'divi_powers_inspect_layout', 'Inspect the saved native Divi structure and policy warnings without returning the full layout source.', array( 'type' => 'object', 'properties' => $post_id, 'required' => array( 'post_id' ) ), true ),
 			$this->tool( 'divi_powers_validate_layout', 'Validate proposed native Divi 5 block markup without saving, staging, or changing the page.', array( 'type' => 'object', 'properties' => array( 'content' => array( 'type' => 'string' ) ), 'required' => array( 'content' ) ), true ),
 			$this->tool( 'divi_powers_export_layout_json', 'Export a validated saved Divi 5 page through the direct Builder portability envelope as a downloadable JSON payload. This does not modify the page.', array( 'type' => 'object', 'properties' => $post_id, 'required' => array( 'post_id' ) ), true ),
-			$this->tool( 'divi_powers_stage_page_layout', 'Stage a complete native Divi 5 page layout against the SHA-256 returned by get_page_layout. This never changes the live page and returns a bounded diff plus an exact approval phrase.', array( 'type' => 'object', 'properties' => $post_id + array( 'expected_sha256' => array( 'type' => 'string' ), 'content' => array( 'type' => 'string' ), 'summary' => array( 'type' => 'string' ) ), 'required' => array( 'post_id', 'expected_sha256', 'content' ) ), false ),
+			$this->tool( 'divi_powers_create_page_draft', 'Create a new editable Divi 5 page as a WordPress draft or pending review. Nothing is published.', array( 'type' => 'object', 'properties' => array( 'title' => array( 'type' => 'string' ), 'content' => array( 'type' => 'string' ), 'status' => array( 'type' => 'string', 'enum' => array( 'draft', 'pending' ) ) ), 'required' => array( 'title', 'content' ) ), false ),
+			$this->tool( 'divi_powers_save_page_layout', 'Save a validated Divi 5 page in one action. Use save_draft for an unpublished page, working_copy to prepare an update while the published page stays live, or update_live only when the user asked to change the published page now. Requires the current saved hash and creates a revision before a live update.', array( 'type' => 'object', 'properties' => $post_id + array( 'expected_sha256' => array( 'type' => 'string' ), 'content' => array( 'type' => 'string' ), 'mode' => array( 'type' => 'string', 'enum' => array( 'save_draft', 'working_copy', 'update_live' ) ), 'review_status' => array( 'type' => 'string', 'enum' => array( 'draft', 'pending' ) ), 'whole_page' => array( 'type' => 'boolean' ) ), 'required' => array( 'post_id', 'expected_sha256', 'content', 'mode' ) ), false ),
+			$this->tool( 'divi_powers_publish_working_copy', 'Apply a linked working copy layout to its original published page after the user asks to publish that update. Rechecks both pages, keeps the original URL, creates a WordPress revision, and removes a pending working copy from review.', array( 'type' => 'object', 'properties' => array( 'draft_id' => array( 'type' => 'integer' ), 'expected_draft_sha256' => array( 'type' => 'string' ) ), 'required' => array( 'draft_id', 'expected_draft_sha256' ) ), false, true ),
+			$this->tool( 'divi_powers_restore_page_revision', 'Restore a WordPress page revision after the user asks to undo a change. Requires the current page hash; no typed approval phrase.', array( 'type' => 'object', 'properties' => $post_id + array( 'revision_id' => array( 'type' => 'integer' ), 'expected_sha256' => array( 'type' => 'string' ) ), 'required' => array( 'post_id', 'revision_id', 'expected_sha256' ) ), false, true ),
+			$this->tool( 'divi_powers_stage_page_layout', 'Legacy Builder AI workflow: stage a native Divi 5 layout for the older two-step approval flow. For an external assistant, use divi_powers_save_page_layout instead.', array( 'type' => 'object', 'properties' => $post_id + array( 'expected_sha256' => array( 'type' => 'string' ), 'content' => array( 'type' => 'string' ), 'summary' => array( 'type' => 'string' ) ), 'required' => array( 'post_id', 'expected_sha256', 'content' ) ), false ),
 			$this->tool( 'divi_powers_get_job', 'Review a staged Divi layout job, its bounded diff, validation, base hash state, and exact approval phrase without exposing the complete staged source.', array( 'type' => 'object', 'properties' => array( 'job_id' => array( 'type' => 'string' ) ), 'required' => array( 'job_id' ) ), true ),
 			$this->tool( 'divi_powers_apply_staged_layout', 'Apply one reviewed staged Divi layout only after explicit user approval. Rechecks the live hash and creates a WordPress revision for rollback.', array( 'type' => 'object', 'properties' => array( 'job_id' => array( 'type' => 'string' ), 'confirmation' => array( 'type' => 'string' ) ), 'required' => array( 'job_id', 'confirmation' ) ), false, true ),
 			$this->tool( 'divi_powers_rollback_page_layout', 'Restore a specific WordPress revision for a Divi page after an exact confirmation and current-content SHA-256 check.', array( 'type' => 'object', 'properties' => $post_id + array( 'revision_id' => array( 'type' => 'integer' ), 'expected_sha256' => array( 'type' => 'string' ), 'confirmation' => array( 'type' => 'string' ) ), 'required' => array( 'post_id', 'revision_id', 'expected_sha256', 'confirmation' ) ), false, true ),

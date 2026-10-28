@@ -98,7 +98,9 @@ final class Divi_Powers_Power_Map {
 			'aiModel'       => isset( $ai_status['model'] ) ? sanitize_text_field( $ai_status['model'] ) : 'gpt-5.6-sol',
 			'aiModelLabel'  => class_exists( 'Divi_Powers_OpenAI' ) ? Divi_Powers_OpenAI::get_builder_model_label() : 'GPT-5.6 Sol',
 			'aiSettingsUrl' => admin_url( 'admin.php?page=divi-powers-connection' ),
-			'chatgptUrl'    => (string) apply_filters( 'divi_powers_chatgpt_plugin_url', 'https://chatgpt.com/plugins' ),
+			'aiConnectionUrl' => admin_url( 'admin.php?page=divi-powers-ai-connector' ),
+			'aiEnabled' => $this->plugin->is_power_enabled( 'ai_connection' ),
+			'chatgptUrl'    => (string) apply_filters( 'divi_powers_chatgpt_plugin_url', 'https://chatgpt.com/' ),
 			'drawerFallbackEnabled' => $this->plugin->is_power_enabled( 'builder_drawer_fallback' ),
 			'previewCaptureScriptUrl' => DIVI_POWERS_URL . 'assets/vendor/html2canvas/html2canvas.min.js',
 		);

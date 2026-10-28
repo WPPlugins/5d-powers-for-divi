@@ -19,6 +19,9 @@ final class Divi_Powers_Onboarding {
 	private const ASSET_META = '_divi_powers_starter_asset';
 	private const ASSET_VERSION_META = '_divi_powers_starter_version';
 	private const ACTIVATION_REDIRECT = 'divi_powers_activation_redirect';
+	private const AI_REFRESH_NOTICE_OPTION = 'divi_powers_ai_refresh_notice_version';
+	private const AI_REFRESH_NOTICE_VERSION = '0.23.11';
+	private const AI_REFRESH_NOTICE_NONCE = 'divi_powers_ai_refresh_notice';
 
 	/** @var Divi_Powers_Plugin */
 	private $plugin;
@@ -35,18 +38,25 @@ final class Divi_Powers_Onboarding {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ), 100 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_starter_assets' ), 35 );
 		add_action( 'admin_notices', array( $this, 'render_setup_notice' ) );
+		add_action( 'admin_notices', array( $this, 'render_ai_refresh_notice' ) );
 		add_action( 'all_admin_notices', array( $this, 'render_product_navigation' ) );
 		add_action( 'admin_post_divi_powers_starter_install', array( $this, 'handle_starter_install' ) );
 		add_action( 'admin_post_divi_powers_starter_rebuild', array( $this, 'handle_starter_rebuild' ) );
 		add_action( 'admin_post_divi_powers_onboarding_complete', array( $this, 'handle_complete' ) );
 		add_action( 'admin_post_divi_powers_onboarding_reopen', array( $this, 'handle_reopen' ) );
 		add_action( 'admin_post_divi_powers_onboarding_dismiss_notice', array( $this, 'handle_dismiss_notice' ) );
+		add_action( 'admin_post_divi_powers_ai_refresh_notice_dismiss', array( $this, 'handle_dismiss_ai_refresh_notice' ) );
 		add_filter( 'display_post_states', array( $this, 'display_post_states' ), 10, 2 );
 		add_filter( 'template_include', array( $this, 'force_starter_page_template' ), 9999 );
 		add_filter( 'body_class', array( $this, 'starter_page_body_class' ) );
 	}
 
 	public static function activate() {
+		$connection = get_option( 'fived_site_bridge_settings', array() );
+		if ( ! is_array( $connection ) || empty( $connection['customer_connection_enabled'] ) ) {
+			// A new installation has no existing AI client to refresh.
+			update_option( self::AI_REFRESH_NOTICE_OPTION, self::AI_REFRESH_NOTICE_VERSION, false );
+		}
 		$state = self::state();
 		if ( empty( $state['started_at'] ) ) {
 			$state['started_at'] = time();
@@ -326,6 +336,39 @@ final class Divi_Powers_Onboarding {
 			/* translators: %d: setup completion percentage. */
 			__( 'Setup is %d%% complete.', '5d-powers-for-divi' ), $summary['percent'] ) ); ?></p><p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::PAGE_SLUG ) ); ?>"><?php esc_html_e( 'Continue setup', '5d-powers-for-divi' ); ?></a> <a class="button-link" href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss this reminder', '5d-powers-for-divi' ); ?></a></p></div>
 		<?php
+	}
+
+	/** Tell sites with an existing connection how to discover changed tools. */
+	public static function needs_ai_refresh_notice() {
+		if ( self::AI_REFRESH_NOTICE_VERSION === (string) get_option( self::AI_REFRESH_NOTICE_OPTION, '' ) || defined( 'DIVI_POWERS_AI_CONNECTOR_VERSION' ) ) {
+			return false;
+		}
+		$connection = get_option( 'fived_site_bridge_settings', array() );
+		return is_array( $connection ) && ! empty( $connection['customer_connection_enabled'] );
+	}
+
+	public function render_ai_refresh_notice() {
+		if ( ! current_user_can( 'manage_options' ) || ! self::needs_ai_refresh_notice() ) {
+			return;
+		}
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=divi_powers_ai_refresh_notice_dismiss' ), self::AI_REFRESH_NOTICE_NONCE, 'nonce' );
+		?>
+		<div class="notice notice-info dp-ai-refresh-notice">
+			<p><strong><?php esc_html_e( 'Divi Powers AI connection updated', '5d-powers-for-divi' ); ?></strong></p>
+			<p><?php esc_html_e( 'Your existing AI app remains connected. To see the new draft and working-copy tools in ChatGPT, open ChatGPT Plugins, select your Divi Powers app, choose Refresh, then start a new chat. Other MCP clients may call this Reload or Rescan. You do not need to add the app again.', '5d-powers-for-divi' ); ?></p>
+			<p><a class="button button-primary" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open ChatGPT Plugins', '5d-powers-for-divi' ); ?></a> <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=divi-powers-connection' ) ); ?>"><?php esc_html_e( 'Review AI Connection', '5d-powers-for-divi' ); ?></a> <a class="button-link" href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss this reminder', '5d-powers-for-divi' ); ?></a></p>
+		</div>
+		<?php
+	}
+
+	public function handle_dismiss_ai_refresh_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage the AI connection.', '5d-powers-for-divi' ) );
+		}
+		check_admin_referer( self::AI_REFRESH_NOTICE_NONCE, 'nonce' );
+		update_option( self::AI_REFRESH_NOTICE_OPTION, self::AI_REFRESH_NOTICE_VERSION, false );
+		wp_safe_redirect( admin_url( 'admin.php?page=divi-powers-connection' ) );
+		exit;
 	}
 
 	public function render_page() {

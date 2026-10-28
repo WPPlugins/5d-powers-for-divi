@@ -3,7 +3,7 @@
  * Bounded raster uploads for the authenticated Divi Powers connector.
  *
  * This shared implementation is owned by the required Free plugin.
- * It creates Media Library attachments only; page placement still uses stage/apply.
+ * It creates Media Library attachments only; page placement uses a separate page save.
  *
  * @package DiviPowers
  */
@@ -49,7 +49,7 @@ final class Divi_Powers_Media_Upload {
 			),
 			array(
 				'name' => 'divi_powers_upload_media',
-				'description' => 'Upload user-approved JPEG, PNG, or WebP bytes to this site\'s public Media Library. Send strict base64 (no data URL), the source SHA-256, and a unique idempotency key; retry the exact same request/key after a timeout. Keys are scoped to this user/site and retained at least 24 hours. Requires a read/write connection, upload_files, and edit_post for post_id. Images are decoded and re-encoded, so the stored checksum can differ. Returns attachment ID, URL, MIME, dimensions and source/stored SHA-256. Does not change page content; use existing stage/apply tools for placement. No SVG, URL imports, or local file paths.',
+				'description' => 'Upload user-approved JPEG, PNG, or WebP bytes to this site\'s public Media Library. Send strict base64 (no data URL), the source SHA-256, and a unique idempotency key; retry the exact same request/key after a timeout. Keys are scoped to this user/site and retained at least 24 hours. Requires a read/write connection, upload_files, and edit_post for post_id. Images are decoded and re-encoded, so the stored checksum can differ. Returns attachment ID, URL, MIME, dimensions and source/stored SHA-256. Does not change page content; use divi_powers_save_page_layout or divi_powers_create_page_draft for placement. No SVG, URL imports, or local file paths.',
 				'inputSchema' => array(
 					'type' => 'object',
 					'additionalProperties' => false,

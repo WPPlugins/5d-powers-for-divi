@@ -52,12 +52,22 @@ final class Divi_Powers_Free_Remote_Connector {
 			'divi_powers_inspect_layout',
 			'divi_powers_validate_layout',
 			'divi_powers_export_layout_json',
+			'divi_powers_create_page_draft',
+			'divi_powers_save_page_layout',
+			'divi_powers_publish_working_copy',
+			'divi_powers_restore_page_revision',
+		);
+		return self::media_supported() ? array_merge( $names, Divi_Powers_Media_Upload::tool_names() ) : $names;
+	}
+
+	/** Existing clients may finish saved staged jobs, but new catalogs omit them. */
+	public static function legacy_tool_names() {
+		return array(
 			'divi_powers_stage_page_layout',
 			'divi_powers_get_job',
 			'divi_powers_apply_staged_layout',
 			'divi_powers_rollback_page_layout',
 		);
-		return self::media_supported() ? array_merge( $names, Divi_Powers_Media_Upload::tool_names() ) : $names;
 	}
 
 	private static function media_supported() {
@@ -167,7 +177,7 @@ final class Divi_Powers_Free_Remote_Connector {
 		if ( 0 !== strpos( $name, 'divi_powers_' ) ) {
 			return '';
 		}
-		if ( ! in_array( $name, self::public_tool_names(), true ) ) {
+		if ( ! in_array( $name, self::public_tool_names(), true ) && ! in_array( $name, self::legacy_tool_names(), true ) ) {
 			return 'This Divi operation is unavailable through this connector.';
 		}
 

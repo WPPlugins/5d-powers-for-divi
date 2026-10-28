@@ -311,8 +311,8 @@ final class Divi_Powers_Admin {
 				'label'       => __( 'Account', '5d-powers-for-divi' ),
 				'title'       => __( 'Connections & Account', '5d-powers-for-divi' ),
 				'icon'        => '⚙',
-				'description' => __( 'Manage Builder AI, optional online services, support, and your product edition.', '5d-powers-for-divi' ),
-				'items'       => array( 'divi-powers-connection', 'divi-powers-support', 'divi-powers-upgrade' ),
+				'description' => __( 'Connect an AI assistant, manage optional services, support, and your product edition.', '5d-powers-for-divi' ),
+				'items'       => array( 'divi-powers-ai-connector', 'divi-powers-support', 'divi-powers-upgrade' ),
 				'features'    => array( 'ai_connection', 'cloud_catalog', 'model_registry' ),
 			),
 		);
@@ -325,10 +325,10 @@ final class Divi_Powers_Admin {
 	private function feature_routes() {
 		$routes = array(
 			'cloud_catalog'      => admin_url( 'admin.php?page=divi-powers-design-library' ),
-			'model_registry'     => admin_url( 'admin.php?page=divi-powers-connection' ),
-			'ai_connection'      => admin_url( 'admin.php?page=divi-powers-connection' ),
+			'model_registry'     => admin_url( 'admin.php?page=divi-powers-ai-connector' ),
+			'ai_connection'      => admin_url( 'admin.php?page=divi-powers-ai-connector' ),
 			'design_library'     => admin_url( 'admin.php?page=divi-powers-design-library' ),
-			'builder_bridge'     => admin_url( 'admin.php?page=divi-powers-connection' ),
+			'builder_bridge'     => admin_url( 'admin.php?page=divi-powers-ai-connector' ),
 			'commerce_utilities' => admin_url( 'admin.php?page=divi-powers-commerce-utilities' ),
 			'plus_checkout'      => admin_url( 'admin.php?page=divi-powers-plus-checkout' ),
 			'plus_funnel'        => admin_url( 'admin.php?page=divi-powers-plus-funnel' ),
@@ -613,7 +613,7 @@ final class Divi_Powers_Admin {
 					array( 'label' => __( 'Logo and image scrollers', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Divi Design Library', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Premium design templates', '5d-powers-for-divi' ), 'free' => false ),
-					array( 'label' => __( 'Visual Builder AI and prompt tools', '5d-powers-for-divi' ), 'free' => true ),
+					array( 'label' => __( 'AI assistant connection and Divi 5 draft workflow', '5d-powers-for-divi' ), 'free' => true ),
 				),
 			),
 			array(

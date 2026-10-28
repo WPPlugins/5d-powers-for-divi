@@ -34,7 +34,7 @@ final class Divi_Powers_OpenAI {
 		}
 
 		add_submenu_page(
-			'divi-powers',
+			null,
 			__( 'Visual Builder AI', '5d-powers-for-divi' ),
 			__( 'Builder AI', '5d-powers-for-divi' ),
 			'manage_options',
@@ -192,7 +192,7 @@ final class Divi_Powers_OpenAI {
 
 	/** Load the local provider settings style on the Builder AI screen. */
 	public function enqueue_guide_assets( $hook ) {
-		if ( 'divi-powers_page_divi-powers-connection' === $hook && current_user_can( 'manage_options' ) ) {
+		if ( in_array( $hook, array( 'divi-powers_page_divi-powers-connection', 'admin_page_divi-powers-connection' ), true ) && current_user_can( 'manage_options' ) ) {
 			wp_enqueue_style( 'divi-powers-connection', DIVI_POWERS_URL . 'assets/css/connection.css', array(), DIVI_POWERS_VERSION );
 		}
 	}

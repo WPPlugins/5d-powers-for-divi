@@ -4,11 +4,11 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.10
+Stable tag: 0.23.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add native Divi interactions, ready-made layouts, funnels, WooCommerce checkout tools, and optional Builder AI.
+Add native Divi interactions, ready-made layouts, funnels, WooCommerce checkout tools, and an optional AI assistant connection.
 
 == Description ==
 
@@ -33,9 +33,9 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 = Layouts and building tools =
 
 * **Design Library** — browse 37 bundled Divi 5 pages, sections, rows, and modules, preview them, and add them directly to the native Divi Library. Coordinated interaction IDs remain connected when a design is inserted.
-* **Visual Builder Hub** — open Divi Powers from the Divi 5 Visual Builder to review element connections, use Power Map, follow the ChatGPT-assisted workflow guide, or start an on-site Builder AI request.
+* **Visual Builder Hub** — open Divi Powers from the Divi 5 Visual Builder to review element connections, use Power Map, and connect an AI assistant. Optional Builder AI remains available for existing users.
 * **Builder AI** — connect your own OpenAI API key and request a full page, new section, or selected-element revision from written instructions. The proposal is validated and staged for review; applying it requires the exact approval phrase and creates a WordPress revision with rollback protection.
-* **ChatGPT site connection and media uploads** — Free includes an optional direct site connection for approved ChatGPT apps. An administrator must enable it and approve OAuth access; new installs start with remote access off and read-only permission selected. Approved read/write connections can upload JPEG, PNG, and WebP images to the WordPress Media Library when the WordPress account can edit the target page and upload files. Placing an image on a page remains a separate review and apply step. No Pro add-on or separate connector is required.
+* **AI connection and WordPress page workflow** — Free includes an optional remote MCP connection for ChatGPT and other compatible AI clients. Administrators enable the endpoint and approve OAuth access. Read/write clients can create Divi 5 drafts and pending review pages, save a working copy of a published page, update a live page when requested, and restore a WordPress revision. Supported image uploads remain a separate action. The endpoint starts disabled and read-only on new installs.
 
 = Funnels and WooCommerce =
 
@@ -68,7 +68,7 @@ Developed independently by 5D Creations. Divi is a trademark of Elegant Themes; 
 
 == Installation ==
 
-Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate 5D Powers for Divi 0.23.10, then update Pro to a compatible current release. Pro continues to own the connection when active. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
+Upgrading from Powers for Divi: if Pro is installed, make sure it is already 0.22.7 or newer. Install and activate a compatible current Free release, then update Pro to a matching release. Pro continues to own the connection when active. Activation deactivates the former Lite directory and preserves existing settings and content. Keep the old inactive files while checking any legacy asset URLs.
 
 
 Upgrading from the former `divi-powers` directory: back up the site, then install and activate 5D Powers for Divi. Activation deactivates the old copy while preserving settings, funnels, and layouts. Keep the inactive files until existing content no longer references their asset URLs. Network-active installations must be migrated by the network administrator.
@@ -80,13 +80,13 @@ Upgrading from the former `divi-powers` directory: back up the site, then instal
 4. Install the Divi starter page, open it in the Visual Builder, or insert a ready-made Design Library pattern.
 5. Open Divi Powers > Help & Support to search the knowledge base, submit a ticket, share feedback, use configured live chat, or copy a local system report.
 
-Open Divi Powers > Builder AI to add your own OpenAI API key for administrator-started written prompts inside the Visual Builder. AI Engine is not required. Every generated layout is staged for review and requires its exact approval phrase; a WordPress revision and protected rollback are created before saving. To connect ChatGPT, open Divi Powers > ChatGPT Connection and explicitly enable the direct connection. The optional endpoint starts disabled, and OAuth approval is required. Pro and an active separate AI Connector retain endpoint ownership; after deactivating the separate connector, Free reuses its saved settings and approved connections.
+Open Divi Powers > AI Connection to enable the optional endpoint, choose permissions, and connect ChatGPT or another compatible MCP client. New pages can be saved as drafts or Pending Review. Published pages can be updated through a linked working copy or directly when requested; live updates create WordPress revisions. Builder AI remains available through its separate settings link for sites using an on-site OpenAI API key. Pro and an active separate AI Connector retain endpoint ownership; after deactivating the separate connector, Free reuses its saved settings and approved connections.
 
 == Frequently Asked Questions ==
 
 = When is an OpenAI API key needed? =
 
-Only when you choose to run AI prompts directly inside the Divi Visual Builder. The optional key is encrypted before it is stored in WordPress and is used only for administrator-started server-side requests. All other Free features work without it.
+Only when you choose to run AI prompts directly inside the Divi Visual Builder. The optional key is encrypted before it is stored in WordPress and is used only for administrator-started server-side requests. The remote AI Connection uses your AI client's own account and does not need a provider API key in WordPress. All other Free features work without it.
 
 = Does a Divi Powers AI prompt immediately change the page? =
 
@@ -94,7 +94,7 @@ No. Builder AI sends the saved page, request, and optional selected-element deta
 
 = Can I upload images without Pro? =
 
-Yes. Free includes both the image-upload service and an optional direct ChatGPT connection. In Divi Powers > ChatGPT Connection, enable the connection, choose read/write access, and approve the ChatGPT app through OAuth. Uploads accept JPEG, PNG, and WebP files up to 4 MiB, subject to lower site limits, and create public Media Library attachments. Your WordPress account needs permission to upload files and edit the target page. The image is not placed on a page until you separately review and apply that change.
+Yes. Free includes both the image-upload service and an optional direct ChatGPT connection. In Divi Powers > AI Connection, enable the connection, choose read/write access, and approve the ChatGPT app through OAuth. Uploads accept JPEG, PNG, and WebP files up to 4 MiB, subject to lower site limits, and create public Media Library attachments. Your WordPress account needs permission to upload files and edit the target page. The image is not placed on a page until the page layout is saved separately.
 
 = Where are long-running Builder AI jobs stored? =
 
@@ -106,6 +106,7 @@ Activation sends no telemetry. Local interactions, bundled designs, local funnel
 
 == External services ==
 
+* **Connected AI clients** receive site content only when an administrator enables the remote MCP endpoint, approves that client's OAuth request, and the client calls a permitted tool. A read/write grant lets the client act with the authorizing WordPress user's page permissions; it can save drafts, working copies, and revisions. The client may pass retrieved content to its AI provider under that client's terms and settings. Merely enabling the endpoint does not send page content to an AI provider. Revoke access in the AI client's account or its OAuth connection to stop further calls.
 * **DiviPowers.com** supplies disabled-by-default online design and model catalogs plus optional design downloads. Catalog requests send server IP, plugin version, and HTTP metadata; the model catalog receives no key, prompt, or page. Remote previews can send browser IP, referrer, user agent, and HTTP metadata. Downloads send the asset URL; licensed Pro downloads also send the license key, installation ID, site URL, and Pro version. Disabling a catalog stops requests and ignores cached online entries. [Service website](https://divipowers.com/), [Terms of Service](https://divipowers.com/terms/), and [Privacy Policy](https://divipowers.com/privacy-policy/).
 * **OpenAI** supplies optional model discovery and Builder AI proposals at api.openai.com. Testing/listing sends the administrator's key, server IP, and HTTP metadata, but no prompt/page. A prompt also sends model, prompt, page ID/title/hash/content, optional selection, and layout instructions. Both synchronous and background requests set OpenAI's `store` field to false. Long-running full-page and section builds use background mode, which still stores response data temporarily so this site can poll for completion; OpenAI currently documents that temporary polling period as roughly ten minutes. The key is encrypted or supplied by a server constant and is not exposed to the Builder. Provider charges may apply. [Services Agreement](https://openai.com/policies/services-agreement/), [Data controls](https://developers.openai.com/api/docs/guides/your-data/), and [Privacy Policy](https://openai.com/policies/privacy-policy/).
 * **Mailchimp** supplies audience tags, subscription/update, and tagging through the data center configured in Divi. Opening the Builder can send the credential and audience ID to list tags. Submitting a configured Email Optin sends email/form data through Divi; Divi Powers sends credential, audience ID, MD5 subscriber ID, names when updating, selected tags, and a membership-status lookup. The site owner controls the form, notice, and consent. [Terms](https://mailchimp.com/legal/terms/) and [Intuit Privacy Statement](https://www.intuit.com/privacy/statement/).
@@ -128,10 +129,18 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 2. **Start with a working page and funnel.** Verify Divi 5, install editable examples, and see how each Power is configured.
 3. **Add 37 bundled designs directly to Divi.** Insert native pages, sections, rows, and modules with presets and interactions intact.
 4. **Connect native pages into unlimited funnels.** Organize landing, offer, checkout, and thank-you steps without moving them out of Divi.
-5. **Bring your own OpenAI key when you want AI.** Generate staged Divi changes, review the proposal, approve exactly, and keep rollback available.
+5. **Connect your AI assistant.** Save Divi 5 drafts and working copies, and use WordPress revisions for live updates.
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.11 =
+* Adds a WordPress-native Divi 5 page workflow for connected AI assistants: drafts, pending review, linked working copies, live updates with revisions, and revision restore.
+* Makes AI Connection the primary setup screen, with optional on-site Builder AI off by default for new installs. Existing settings remain available.
+* Validates OAuth resource targets and includes the authorization server issuer in redirects.
+* Supports the 2026-07-28 MCP request format alongside existing clients using the 2025 handshake.
+* Requires WordPress publish permission before restoring a revision on a live page.
+* Shows a one-time refresh reminder on upgraded sites with an enabled AI connection; existing apps and OAuth approvals stay in place.
 
 = 0.23.10 =
 * Includes the direct ChatGPT site connection in Free, with layout and Media Library upload tools. New installations leave remote access disabled until an administrator enables it and approves a connection.

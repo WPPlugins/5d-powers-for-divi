@@ -1,5 +1,15 @@
 # 5D Powers for Divi changelog
 
+## 0.23.11
+
+- Added WordPress draft, pending review, working copy, live update, and revision restore actions for Divi 5 MCP clients.
+- Made AI Connection the main setup path and kept Builder AI available as an optional legacy workflow.
+- Updated the Builder hub and connection guide to describe the direct site connection.
+- Bound OAuth grants to this site's MCP endpoint and added authorization issuer redirects.
+- Added the 2026-07-28 MCP request format while retaining the older connection path and existing staged calls.
+- Required WordPress publish permission before restoring a revision on a live page.
+- Added a one-time admin reminder to refresh existing AI clients after the workflow tool list changes, and moved refresh directions out of advanced settings.
+
 ## 0.23.10 — 2026-10-16
 
 - Integrated the optional direct ChatGPT site connection into Free, exposing guarded native Divi layout and Media Library upload tools without a separate connector or Pro. Fresh installs leave remote access disabled and read-only access selected until an administrator opts in and approves OAuth.

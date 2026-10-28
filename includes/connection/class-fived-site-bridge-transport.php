@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class FiveD_Site_Bridge_Transport {
 	const NAMESPACE_PRIMARY = 'mcp/v1';
 	const PROTOCOL_VERSION  = '2025-06-18';
+	const MODERN_PROTOCOL_VERSION = '2026-07-28';
 	const MAX_REQUEST_BYTES = 8388608;
 
 	/** @var FiveD_Site_Bridge_Settings */
@@ -89,7 +90,7 @@ final class FiveD_Site_Bridge_Transport {
 			return $headers;
 		}
 
-		foreach ( array( 'Authorization', 'Accept', 'Mcp-Protocol-Version', 'Mcp-Session-Id' ) as $header ) {
+		foreach ( array( 'Authorization', 'Accept', 'Mcp-Protocol-Version', 'Mcp-Session-Id', 'Mcp-Method', 'Mcp-Name' ) as $header ) {
 			if ( ! in_array( $header, $headers, true ) ) {
 				$headers[] = $header;
 			}
@@ -220,13 +221,26 @@ final class FiveD_Site_Bridge_Transport {
 		$id         = array_key_exists( 'id', $message ) ? $message['id'] : null;
 		$method     = (string) $message['method'];
 		$params     = isset( $message['params'] ) && is_array( $message['params'] ) ? $message['params'] : array();
-		$session_id = sanitize_text_field( (string) $request->get_header( 'mcp-session-id' ) );
-		if ( '' === $session_id ) {
+		$header_version = (string) $request->get_header( 'mcp-protocol-version' );
+		$meta_version = isset( $params['_meta']['io.modelcontextprotocol/protocolVersion'] ) ? (string) $params['_meta']['io.modelcontextprotocol/protocolVersion'] : '';
+		$modern = self::MODERN_PROTOCOL_VERSION === $header_version || self::MODERN_PROTOCOL_VERSION === $meta_version;
+		if ( $modern && ( self::MODERN_PROTOCOL_VERSION !== $header_version || self::MODERN_PROTOCOL_VERSION !== $meta_version || $method !== (string) $request->get_header( 'mcp-method' ) || ( 'tools/call' === $method && (string) ( $params['name'] ?? '' ) !== (string) $request->get_header( 'mcp-name' ) ) ) ) {
+			return $this->json_response( $this->rpc_error( $id, -32020, 'MCP request headers do not match the body.' ), '', 400 );
+		}
+		$session_id = $modern ? '' : sanitize_text_field( (string) $request->get_header( 'mcp-session-id' ) );
+		if ( ! $modern && '' === $session_id ) {
 			$session_id = wp_generate_uuid4();
 		}
 
 		switch ( $method ) {
+			case 'server/discover':
+				$reply = $modern ? array( 'jsonrpc' => '2.0', 'id' => $id, 'result' => array( 'supportedVersions' => array( self::MODERN_PROTOCOL_VERSION, self::PROTOCOL_VERSION ), 'capabilities' => array( 'tools' => new stdClass() ), 'ttlMs' => 0, 'cacheScope' => 'private' ) ) : $this->rpc_error( $id, -32601, 'Method not found: ' . $method );
+				break;
 			case 'initialize':
+				if ( $modern ) {
+					$reply = $this->rpc_error( $id, -32601, 'Method not found: ' . $method );
+					break;
+				}
 				$requested = isset( $params['protocolVersion'] ) ? (string) $params['protocolVersion'] : '';
 				$versions  = array( '2024-11-05', self::PROTOCOL_VERSION );
 				$protocol  = in_array( $requested, $versions, true ) ? $requested : self::PROTOCOL_VERSION;
@@ -268,6 +282,17 @@ final class FiveD_Site_Bridge_Transport {
 				$reply = $this->rpc_error( $id, -32601, 'Method not found: ' . $method );
 		}
 
+		if ( $modern && isset( $reply['result'] ) && is_array( $reply['result'] ) ) {
+			$reply['result']['resultType'] = 'complete';
+			$reply['result']['_meta']['io.modelcontextprotocol/serverInfo'] = array(
+				'name' => 'Divi Powers — ' . get_bloginfo( 'name' ),
+				'version' => FIVED_SITE_BRIDGE_VERSION,
+			);
+			if ( 'tools/list' === $method ) {
+				$reply['result']['ttlMs'] = 0;
+				$reply['result']['cacheScope'] = 'private';
+			}
+		}
 		return $this->json_response( $reply, $session_id );
 	}
 
@@ -329,6 +354,10 @@ final class FiveD_Site_Bridge_Transport {
 				$available = true;
 				break;
 			}
+		}
+		if ( ! $available && class_exists( 'Divi_Powers_Free_Remote_Connector' ) && in_array( $tool, Divi_Powers_Free_Remote_Connector::legacy_tool_names(), true ) ) {
+			$available = true;
+			$this->tool_access_levels[ $tool ] = 'divi_powers_get_job' === $tool ? 'read' : 'write';
 		}
 		if ( ! $available ) {
 			return $this->tool_error( $id, 'Unknown or unavailable tool: ' . $tool );
@@ -404,6 +433,9 @@ final class FiveD_Site_Bridge_Transport {
 			if ( is_array( $registered ) && isset( $registered['name'] ) && $candidate === (string) $registered['name'] ) {
 				return $candidate;
 			}
+		}
+		if ( class_exists( 'Divi_Powers_Free_Remote_Connector' ) && in_array( $candidate, Divi_Powers_Free_Remote_Connector::legacy_tool_names(), true ) ) {
+			return $candidate;
 		}
 
 		return $tool;

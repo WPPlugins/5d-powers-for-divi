@@ -79,7 +79,7 @@ final class FiveD_Site_Bridge {
 		if ( ! $this->transport->is_primary() && ! $this->is_ai_engine_active() ) {
 			echo '<div class="notice notice-warning"><p>';
 			echo esc_html__(
-				'ChatGPT cannot reach this site yet. Open Divi Powers → ChatGPT Connection to check the connection.',
+				'Your AI client cannot reach this site yet. Open Divi Powers → AI Connection to check the connection.',
 				'5d-powers-for-divi'
 			);
 			echo '</p></div>';

@@ -75,8 +75,8 @@ final class FiveD_Site_Bridge_Settings {
 	public function register_admin_page() {
 		add_submenu_page(
 			'divi-powers',
-			__( 'ChatGPT Connection', '5d-powers-for-divi' ),
-			__( 'ChatGPT Connection', '5d-powers-for-divi' ),
+			__( 'AI Connection', '5d-powers-for-divi' ),
+			__( 'AI Connection', '5d-powers-for-divi' ),
 			'manage_options',
 			'divi-powers-ai-connector',
 			array( $this, 'render' )
@@ -147,13 +147,16 @@ final class FiveD_Site_Bridge_Settings {
 		$notice   = isset( $_GET['notice'] ) ? sanitize_key( wp_unslash( $_GET['notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display state.
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Connect this Divi site to ChatGPT', '5d-powers-for-divi' ); ?></h1>
-			<p><?php esc_html_e( 'Each website gets its own connection in ChatGPT. Add as many sites as you need; you never have to replace the connection for another website.', '5d-powers-for-divi' ); ?></p>
+			<h1><?php esc_html_e( 'AI Connection', '5d-powers-for-divi' ); ?></h1>
+			<p><?php esc_html_e( 'Connect an AI assistant that supports remote MCP to this Divi 5 site. Each site has its own endpoint and WordPress permissions.', '5d-powers-for-divi' ); ?></p>
+			<?php if ( $this->enabled() ) : ?>
+				<p><strong><?php esc_html_e( 'Already connected?', '5d-powers-for-divi' ); ?></strong> <?php esc_html_e( 'Your app and OAuth approval stay in place after a plugin update. In ChatGPT Plugins, open this app, choose Refresh, then start a new chat to use the latest tools. Other MCP clients may call this Reload or Rescan.', '5d-powers-for-divi' ); ?> <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open ChatGPT Plugins', '5d-powers-for-divi' ); ?> ↗</a></p>
+			<?php endif; ?>
 
 			<?php if ( 'saved' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Connection permissions saved.', '5d-powers-for-divi' ); ?></p></div>
 			<?php elseif ( 'revoked' === $notice ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'All approved ChatGPT connections for this site were revoked.', '5d-powers-for-divi' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'All approved AI connections for this site were revoked.', '5d-powers-for-divi' ); ?></p></div>
 			<?php endif; ?>
 
 			<div class="card" style="max-width: 900px;">
@@ -169,7 +172,7 @@ final class FiveD_Site_Bridge_Settings {
 					echo esc_html(
 						sprintf(
 							/* translators: %d: number of active OAuth grants */
-							_n( '%d approved ChatGPT connection', '%d approved ChatGPT connections', $status['oauth_grants'], '5d-powers-for-divi' ),
+							_n( '%d approved AI connection', '%d approved AI connections', $status['oauth_grants'], '5d-powers-for-divi' ),
 							$status['oauth_grants']
 						)
 					);
@@ -186,7 +189,7 @@ final class FiveD_Site_Bridge_Settings {
 						<td>
 							<label>
 								<input type="checkbox" name="connection_enabled" value="1" <?php checked( $this->enabled() ); ?>>
-								<?php esc_html_e( 'Allow approved ChatGPT apps to connect to this site', '5d-powers-for-divi' ); ?>
+								<?php esc_html_e( 'Allow approved AI apps to connect to this site', '5d-powers-for-divi' ); ?>
 							</label>
 						</td>
 					</tr>
@@ -197,15 +200,15 @@ final class FiveD_Site_Bridge_Settings {
 								<option value="readonly" <?php selected( 'readonly', $role ); ?>><?php esc_html_e( 'Inspect Divi pages and enabled Operator data', '5d-powers-for-divi' ); ?></option>
 								<option value="readwrite" <?php selected( 'readwrite', $role ); ?>><?php esc_html_e( 'Edit approved Divi layouts and use enabled Operator tools', '5d-powers-for-divi' ); ?></option>
 							</select>
-							<p class="description"><?php esc_html_e( 'Divi layout applies and rollbacks require that job’s exact phrase. Enabled Operator task writes and proposals do not; proposed actions stay pending until dashboard approval.', '5d-powers-for-divi' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Drafts and working copies can be reviewed in WordPress. Live updates create a revision and require the editor’s WordPress permission. Legacy Builder AI jobs still use their existing approval flow.', '5d-powers-for-divi' ); ?></p>
 						</td>
 					</tr>
 					<?php if ( class_exists( 'Divi_Powers_Operator_MCP' ) ) : ?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Operator tools', '5d-powers-for-divi' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="operator_tools_enabled" value="1" <?php checked( $this->get( 'operator_tools_enabled', false ) ); ?>> <?php esc_html_e( 'Allow approved ChatGPT apps for this site to use Operator tools', '5d-powers-for-divi' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Off by default. This applies to existing and future approved clients. Read-only clients may read Operator business information. Read and write clients may create tasks, queue draft workers billed to the site’s API key, and propose actions for separate dashboard approval.', '5d-powers-for-divi' ); ?></p>
+							<label><input type="checkbox" name="operator_tools_enabled" value="1" <?php checked( $this->get( 'operator_tools_enabled', false ) ); ?>> <?php esc_html_e( 'Allow approved AI clients for this site to use Operator tools', '5d-powers-for-divi' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Off by default. Operator business tools have a separate workflow and may still require dashboard approval.', '5d-powers-for-divi' ); ?></p>
 						</td>
 					</tr>
 					<?php endif; ?>
@@ -214,11 +217,10 @@ final class FiveD_Site_Bridge_Settings {
 			</form>
 
 			<div class="card" style="max-width: 900px;">
-				<h2><?php esc_html_e( 'Add this website to ChatGPT', '5d-powers-for-divi' ); ?></h2>
+				<h2><?php esc_html_e( 'Connect ChatGPT or another MCP client', '5d-powers-for-divi' ); ?></h2>
 				<ol>
 					<li><?php esc_html_e( 'Enable the connection above and save.', '5d-powers-for-divi' ); ?></li>
-					<li><?php esc_html_e( 'In ChatGPT, turn on Developer mode under Settings → Apps → Advanced settings.', '5d-powers-for-divi' ); ?></li>
-					<li><?php esc_html_e( 'Create a custom app and paste the MCP endpoint shown above.', '5d-powers-for-divi' ); ?></li>
+					<li><?php esc_html_e( 'In your AI client, add a remote MCP connection and paste the endpoint shown above. In ChatGPT, add a custom MCP server from ChatGPT Plugins.', '5d-powers-for-divi' ); ?></li>
 					<li>
 						<?php
 						echo esc_html(
@@ -230,19 +232,25 @@ final class FiveD_Site_Bridge_Settings {
 						);
 						?>
 					</li>
-					<li><?php esc_html_e( 'Approve the WordPress sign-in and consent screen, then keep this app connected when you add your next website.', '5d-powers-for-divi' ); ?></li>
-					<li><?php esc_html_e( 'Install Divi Powers Designer once in ChatGPT so the same design workflow works across every connected site.', '5d-powers-for-divi' ); ?></li>
+					<li><?php esc_html_e( 'Sign in to WordPress and approve the connection. Your AI client can then read the site and, when enabled, save Divi 5 page drafts or updates.', '5d-powers-for-divi' ); ?></li>
 				</ol>
 				<p><a class="button button-secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open ChatGPT', '5d-powers-for-divi' ); ?> ↗</a></p>
+				<p class="description"><?php esc_html_e( 'Your client must support remote MCP and this site’s OAuth sign-in. Available setup menus vary by client.', '5d-powers-for-divi' ); ?></p>
+			</div>
+
+			<div class="card" style="max-width: 900px;">
+				<h2><?php esc_html_e( 'Page editing workflow', '5d-powers-for-divi' ); ?></h2>
+				<p><?php esc_html_e( 'Start a new page as Draft or Pending Review. For a published page, save a linked working copy while the live page stays unchanged, or update the live page when you ask for that. WordPress revisions let you restore an earlier version.', '5d-powers-for-divi' ); ?></p>
+				<p><?php esc_html_e( 'Builder AI remains available for sites that already use an on-site API key, but it is off by default for new installations.', '5d-powers-for-divi' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=divi-powers-connection' ) ); ?>"><?php esc_html_e( 'Builder AI settings', '5d-powers-for-divi' ); ?></a></p>
 			</div>
 
 			<div class="card" style="max-width: 900px;">
 				<h2><?php esc_html_e( 'Security', '5d-powers-for-divi' ); ?></h2>
-				<p><?php esc_html_e( 'The connection uses OAuth. ChatGPT never receives your WordPress password, and stored access credentials are hashed. 5D Powers for Divi exposes reviewed Divi layout and Media Library upload tools and, only after administrator opt-in, Operator business tools. Read-only Operator tools can read business context, goals, metrics, tasks, discussions, and proposed actions. Read and write can also create tasks, queue draft workers billed to the site’s separate API key, and propose actions. Only a WordPress administrator in the dashboard can approve or execute proposed actions.', '5d-powers-for-divi' ); ?></p>
+				<p><?php esc_html_e( 'The connection uses OAuth, so your AI client does not receive your WordPress password. WordPress permissions still govern every edit. Read/write connections can save Divi 5 pages and upload supported images. Operator business tools are a separate opt-in.', '5d-powers-for-divi' ); ?></p>
 				<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 					<input type="hidden" name="action" value="divi_powers_ai_connector_revoke">
 					<?php wp_nonce_field( 'divi_powers_ai_connector_revoke' ); ?>
-					<?php submit_button( __( 'Revoke all ChatGPT connections for this site', '5d-powers-for-divi' ), 'delete', 'submit', false ); ?>
+					<?php submit_button( __( 'Revoke all AI connections for this site', '5d-powers-for-divi' ), 'delete', 'submit', false ); ?>
 				</form>
 			</div>
 		</div>

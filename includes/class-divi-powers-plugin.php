@@ -34,7 +34,7 @@ final class Divi_Powers_Plugin {
 	/** Core defaults that are always owned by Lite. */
 	public static function core_defaults() {
 		return array(
-			'ai_connection'  => 1,
+			'ai_connection'  => 0,
 			'dismissible'    => 1,
 			'trigger_target' => 1,
 			'content_toggle' => 1,
@@ -91,7 +91,7 @@ final class Divi_Powers_Plugin {
 			'ai_connection' => array(
 				'icon'        => '✦',
 				'title'       => __( 'Visual Builder AI', '5d-powers-for-divi' ),
-				'description' => __( 'Use your own OpenAI API key to create and edit Divi content from written prompts. Review every proposed change before it is applied.', '5d-powers-for-divi' ),
+			'description' => __( 'Optional legacy on-site Builder AI. Connect an external assistant from AI Connection for the current workflow.', '5d-powers-for-divi' ),
 				'edition'     => 'lite',
 			),
 			'dismissible' => array(
@@ -234,7 +234,9 @@ final class Divi_Powers_Plugin {
 		$builder_bridge->register();
 		$this->layout_tools = new Divi_Powers_Layout_Tools( $this, $builder_bridge );
 		$this->layout_tools->register();
-		( new Divi_Powers_Builder_AI( $this, $builder_bridge, $this->layout_tools ) )->register();
+		if ( $this->is_power_enabled( 'ai_connection' ) ) {
+			( new Divi_Powers_Builder_AI( $this, $builder_bridge, $this->layout_tools ) )->register();
+		}
 		( new Divi_Powers_Mailchimp_Tags( $this ) )->register();
 		( new Divi_Powers_Funnel_Meta() )->register();
 

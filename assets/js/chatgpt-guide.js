@@ -27,58 +27,27 @@
 
   const steps = (context) => {
     const site = safeUrl(context.siteUrl) || __('[your site URL]', '5d-powers-for-divi');
-    const page = context.pageUrl
-      ? sprintf(
-        /* translators: 1: page title, 2: page URL. */
-        __('%1$s (%2$s)', '5d-powers-for-divi'),
-        context.pageTitle || __('Current page', '5d-powers-for-divi'),
-        safeUrl(context.pageUrl)
-      )
-      : __('[target page URL, or NEW DRAFT PAGE]', '5d-powers-for-divi');
-    const target = sprintf(
-      /* translators: 1: website URL, 2: target page description. */
-      __('Website: %1$s\nTarget: %2$s', '5d-powers-for-divi'),
-      site,
-      page
-    );
+    const page = context.pageUrl ? safeUrl(context.pageUrl) : __('[new page]', '5d-powers-for-divi');
     return [
       {
-        title: __('Set the brief', '5d-powers-for-divi'),
-		instruction: __('Open ChatGPT or another AI assistant and use this prompt first. Replace the bracketed details and keep the later planning steps in the same conversation. The Free plugin does not connect that conversation back to WordPress.', '5d-powers-for-divi'),
-        prompt: sprintf(
-          /* translators: %s: formatted website and target page details. */
-          __(`Help me plan an editable native Divi 5 page.\n%s\n\nGoal: [what this page should achieve]\nAudience: [who it is for]\nPrimary call to action: [the action visitors should take]\nBrand direction: [colors, fonts, tone, and reference sites]\n\nThis conversation is not connected to WordPress. Do not claim that you inspected or changed the site. Ask me for screenshots, pasted copy, brand references, or saved-layout details when they are needed. We will approve the mockup, prepare separate assets, create a precise Divi build plan, implement it in WordPress, and check the rendered result. Keep page-body content separate from global templates unless I explicitly ask to change them.`, '5d-powers-for-divi'),
-          target
-        )
+        title: __('Connect the site', '5d-powers-for-divi'),
+        instruction: __('Enable AI Connection in WordPress, add this site’s MCP endpoint in an assistant that supports remote MCP, and approve WordPress sign-in.', '5d-powers-for-divi'),
+        prompt: sprintf(__('Check whether Divi Powers is connected to %s. Use divi_powers_get_site_status and tell me which page tools are available. If the site is not connected, ask me to connect it before claiming to inspect or edit WordPress.', '5d-powers-for-divi'), site)
       },
       {
-        title: __('Create the page mockup', '5d-powers-for-divi'),
-        instruction: __('Attach your logo, brand references, and any required photos. If you already have an approved mockup, attach it and skip to the next step. Review the complete design before generating assets.', '5d-powers-for-divi'),
-        prompt: __(`Using the brief and attached references, generate one complete, full-page website mockup image for the target page. Include every section from top to bottom at readable resolution. Use a clear conversion path, varied section layouts, deliberate typography, and a cohesive visual style. Preserve the exact supplied logo and important visual details.\n\nPlan a design that can be built with native Divi 5 modules. Keep headings, body copy, buttons, and forms editable in the eventual build. Distinguish page-body content from the site's global header and footer. Explain the intended tablet and phone layout briefly. Do not change WordPress. Show me the mockup for approval before continuing.`, '5d-powers-for-divi')
+        title: __('Plan the Divi 5 change', '5d-powers-for-divi'),
+        instruction: __('Describe the goal and provide references. The assistant should inspect the saved page when connected and use native editable Divi 5 modules.', '5d-powers-for-divi'),
+        prompt: sprintf(__('Help me plan an editable native Divi 5 page or update. Site: %1$s. Target: %2$s. Goal: [goal]. Audience: [audience]. Brand: [brand]. If connected, inspect the saved page and its layout contract. Show me the proposed structure and copy before editing.', '5d-powers-for-divi'), site, page)
       },
       {
-        title: __('Generate individual images and icons', '5d-powers-for-divi'),
-        instruction: __('Approve the mockup first. Request each asset as its own file. Download the results and keep them with the approved mockup; reattach any files ChatGPT can no longer access.', '5d-powers-for-divi'),
-        prompt: __(`Use the approved mockup as the visual reference. Inventory the images, backgrounds, illustrations, and icons required to reproduce it. Reuse supplied photos and brand assets where possible, preserving their details. Separate native Divi elements from artwork that needs a file.\n\nGenerate each required artwork asset as an individual downloadable file with a descriptive filename, suitable dimensions, and a consistent style. Deliver one asset per file; do not combine assets into a collage or contact sheet. Use transparent backgrounds for isolated icons or subjects when needed. Use consistent icon shapes and stroke weights. Do not bake page headings, buttons, forms, or entire sections into images. Do not invent logos or claim that a raster image is an SVG.\n\nProvide a manifest mapping each filename to its page section, intended size, crop, and alt text. Verify that each asset is actually available before moving on. Do not change WordPress yet.`, '5d-powers-for-divi')
+        title: __('Save a draft or working copy', '5d-powers-for-divi'),
+        instruction: __('For a new page, create a WordPress draft or Pending Review page. For a published page, create a linked working copy while the current URL stays live.', '5d-powers-for-divi'),
+        prompt: __('Build the approved native Divi 5 layout. Validate it, then save a new draft or a linked working copy for this published page. Return the WordPress edit and preview links. Do not update the live page unless I ask.', '5d-powers-for-divi')
       },
       {
-        title: __('Create the editable Divi build plan', '5d-powers-for-divi'),
-        instruction: __('Supply the approved mockup and final assets. Ask for an implementation sheet, then build it manually in Divi or adapt its section brief for the optional on-site Builder AI. Upload final assets to WordPress Media Library yourself.', '5d-powers-for-divi'),
-        prompt: sprintf(
-          /* translators: %s: formatted website and target page details. */
-          __(`Create a precise native Divi 5 implementation sheet for the approved mockup.\n%s\n\nThis conversation cannot read or edit WordPress. Base the plan only on the mockup, assets, screenshots, copy, and site details I supply. Do not invent media URLs or claim that a layout was saved.\n\nFor every section, specify its purpose, native Section/Row/Column/Group/module structure, editable copy, asset filename and alt text, widths, spacing, colors, typography, alignment, image crop, and desktop/tablet/phone behavior. Keep text, buttons, forms, and navigation editable. Do not flatten the page into a screenshot, substitute a generic template, or recommend Code modules or custom scripts when native settings can reproduce the design. Separate page content from the global header and footer.\n\nFinish with an ordered build checklist and a short section-by-section brief that I can paste into 5D Powers for Divi Builder AI if I choose to use my own OpenAI API key. Clearly list every item that still requires a human decision or WordPress verification.`, '5d-powers-for-divi'),
-          target
-        )
-      },
-      {
-        title: __('Compare, test, and refine', '5d-powers-for-divi'),
-        instruction: __('Build on a draft or staging page, then attach desktop, tablet, and phone screenshots for visual comparison. Test links, forms, keyboard behavior, and real responsive behavior directly in a browser.', '5d-powers-for-divi'),
-        prompt: __(`Compare the attached rendered-page screenshots with the approved mockup at desktop (1440px), tablet (768px), and phone (390px). Assess composition, section proportions, typography, spacing, colors, asset presence and crops, text wrapping, stacking, clipping, and horizontal overflow. This conversation cannot inspect WordPress or test live interactions, so do not claim that links, forms, keyboard behavior, hover states, native editability, or saved settings passed unless I provide direct evidence.\n\nReport concrete visual differences and prioritize the smallest targeted corrections. Preserve sections that already match. Distinguish design defects from screenshot-capture problems. Keep separate lists for visual checks passed, issues found, and browser or WordPress checks I still need to perform manually.`, '5d-powers-for-divi')
-      },
-      {
-        title: __('Implement and verify the saved result', '5d-powers-for-divi'),
-        instruction: __('Make the reviewed corrections in Divi, or review and approve a specific staged proposal from the on-site Builder AI. Publish only when your own browser and WordPress checks pass.', '5d-powers-for-divi'),
-        prompt: __(`Create a concise final verification checklist for this Divi page. Include desktop, tablet, and phone layout; expected images and alt text; copy and links; keyboard focus; visible form behavior; native editability; saved draft status; and an available WordPress revision or rollback point. Mark every item as “needs my verification” unless I have supplied evidence that it passed. Do not claim that you read the saved page, applied a change, or published WordPress.`, '5d-powers-for-divi')
+        title: __('Review and publish', '5d-powers-for-divi'),
+        instruction: __('Review the preview on desktop, tablet, and phone. When ready, publish in WordPress or ask the connected assistant to publish the linked working copy. A WordPress revision provides a restore point.', '5d-powers-for-divi'),
+        prompt: __('Compare the saved draft with my goal and list anything still needing my browser check. If I ask you to publish a linked working copy, re-read it and its source first, then publish the update to the original page. Give me the live URL and revision ID.', '5d-powers-for-divi')
       }
     ];
   };
@@ -111,17 +80,17 @@
   const mount = (container, context = {}) => {
     if (!container) return;
     addStyles();
-    const settings = safeUrl(context.aiSettingsUrl);
+    const settings = safeUrl(context.aiConnectionUrl);
     const chatgpt = safeUrl(context.chatgptUrl) || 'https://chatgpt.com/';
     const guide = document.createElement('section');
     guide.className = 'dp-chatgpt-guide';
     guide.setAttribute('aria-label', __('Build with ChatGPT guide', '5d-powers-for-divi'));
     guide.innerHTML = `
-      <h3>${escapeHtml(__('From mockup to an editable Divi page', '5d-powers-for-divi'))}</h3>
-      <p>${escapeHtml(__('Use ChatGPT as a planning and visual-review assistant, then implement the approved result manually in Divi or with the optional on-site Builder AI. Copy one prompt at a time into the same conversation.', '5d-powers-for-divi'))}</p>
-	  <p class="dp-chatgpt-guide__note">${escapeHtml(__('The Free plugin does not connect ChatGPT back to this WordPress site. Opening ChatGPT transfers no page, file, credential, or prompt. Builder AI is a separate workflow that starts only when an administrator uses their own optional OpenAI API key.', '5d-powers-for-divi'))}</p>
-      <div class="dp-chatgpt-guide__actions"><a href="${escapeHtml(chatgpt)}" target="_blank" rel="noopener noreferrer">${escapeHtml(__('Open ChatGPT ↗', '5d-powers-for-divi'))}</a>${settings ? `<a href="${escapeHtml(settings)}" target="_blank" rel="noopener noreferrer">${escapeHtml(__('Builder AI settings ↗', '5d-powers-for-divi'))}</a>` : ''}</div>
-      <p>${escapeHtml(__('Start with the brief below and supply only the references you choose. Verify every implementation step directly in WordPress before publishing.', '5d-powers-for-divi'))}</p>
+      <h3>${escapeHtml(__('Connect, draft, review, publish', '5d-powers-for-divi'))}</h3>
+      <p>${escapeHtml(__('Use a connected assistant to inspect Divi 5 pages and save native WordPress drafts. Copy one prompt at a time into your conversation.', '5d-powers-for-divi'))}</p>
+	  <p class="dp-chatgpt-guide__note">${escapeHtml(__('AI Connection is included in Free and starts disabled. Enable it in WordPress, then approve each client through OAuth. Builder AI is an optional on-site workflow.', '5d-powers-for-divi'))}</p>
+      <div class="dp-chatgpt-guide__actions"><a href="${escapeHtml(chatgpt)}" target="_blank" rel="noopener noreferrer">${escapeHtml(__('Open ChatGPT ↗', '5d-powers-for-divi'))}</a>${settings ? `<a href="${escapeHtml(settings)}" target="_blank" rel="noopener noreferrer">${escapeHtml(__('AI Connection settings ↗', '5d-powers-for-divi'))}</a>` : ''}</div>
+      <p>${escapeHtml(__('Check the WordPress preview and live result at each step.', '5d-powers-for-divi'))}</p>
       ${steps(context).map((step, index) => `<details${index === 0 ? ' open' : ''}>
         <summary>${index + 1}. ${escapeHtml(step.title)}</summary>
         <div class="dp-chatgpt-guide__step"><p>${escapeHtml(step.instruction)}</p>

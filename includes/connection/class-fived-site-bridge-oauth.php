@@ -245,6 +245,9 @@ final class FiveD_Site_Bridge_OAuth {
 		}
 
 		$params = $this->authorization_params( $request );
+		if ( ! $this->valid_resource( $params['resource'] ) ) {
+			$this->render_error( 'The requested MCP resource does not match this site.' );
+		}
 		if ( 'code' !== $params['response_type'] || 'S256' !== $params['code_challenge_method'] || ! preg_match( '/^[A-Za-z0-9_-]{43}$/', $params['code_challenge'] ) ) {
 			$this->render_error( 'This connection requires authorization code flow with PKCE S256.' );
 		}
@@ -315,6 +318,9 @@ final class FiveD_Site_Bridge_OAuth {
 			$this->render_error( 'The authorization request expired. Please try connecting again.' );
 		}
 		$params = $this->authorization_params( $request );
+		if ( ! $this->valid_resource( $params['resource'] ) ) {
+			$this->render_error( 'The requested MCP resource does not match this site.' );
+		}
 		$client = $this->get_client( $params['client_id'] );
 		if ( 'code' !== $params['response_type'] || 'S256' !== $params['code_challenge_method'] || ! preg_match( '/^[A-Za-z0-9_-]{43}$/', $params['code_challenge'] ) ) {
 			$this->render_error( 'This connection requires authorization code flow with PKCE S256.' );
@@ -340,7 +346,7 @@ final class FiveD_Site_Bridge_OAuth {
 		), self::AUTH_CODE_TTL );
 
 		// OAuth state is opaque: encode once for transport, without filtering valid values such as "0".
-		$url = add_query_arg( array_map( 'rawurlencode', array( 'code' => $code, 'state' => $params['state'] ) ), $params['redirect_uri'] );
+		$url = add_query_arg( array_map( 'rawurlencode', array( 'code' => $code, 'state' => $params['state'], 'iss' => $this->namespace_url() ) ), $params['redirect_uri'] );
 		wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
 		exit;
 	}
@@ -357,6 +363,9 @@ final class FiveD_Site_Bridge_OAuth {
 			return $this->oauth_error( 'invalid_grant', 'The authorization code is invalid or expired.', 400 );
 		}
 		$requested_resource = (string) $request->get_param( 'resource' );
+		if ( ! $this->valid_resource( $requested_resource ) ) {
+			return $this->oauth_error( 'invalid_target', 'The requested MCP resource does not match this site.', 400 );
+		}
 		if ( ! empty( $data['resource'] ) && $requested_resource !== (string) $data['resource'] ) {
 			return $this->oauth_error( 'invalid_target', 'The requested MCP resource does not match the authorization grant.', 400 );
 		}
@@ -373,6 +382,9 @@ final class FiveD_Site_Bridge_OAuth {
 
 	/** Rotate a valid refresh token while allowing the old access token to expire naturally. */
 	private function token_from_refresh( WP_REST_Request $request ) {
+		if ( ! $this->valid_resource( (string) $request->get_param( 'resource' ) ) ) {
+			return $this->oauth_error( 'invalid_target', 'The requested MCP resource does not match this site.', 400 );
+		}
 		$refresh = (string) $request->get_param( 'refresh_token' );
 		if ( '' === $refresh ) {
 			return $this->oauth_error( 'invalid_request', 'refresh_token is required.', 400 );
@@ -489,6 +501,11 @@ final class FiveD_Site_Bridge_OAuth {
 			'code_challenge_method'  => (string) $request->get_param( 'code_challenge_method' ),
 			'resource'               => (string) $request->get_param( 'resource' ),
 		);
+	}
+
+	/** A site connection issues tokens for this MCP endpoint only. */
+	private function valid_resource( $resource ) {
+		return '' === $resource || hash_equals( rest_url( ltrim( $this->resource_route, '/' ) ), (string) $resource );
 	}
 
 	/** Return RFC 9728 protected resource metadata. */
