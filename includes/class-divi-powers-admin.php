@@ -268,7 +268,7 @@ final class Divi_Powers_Admin {
 				'icon'        => '✦',
 				'description' => __( 'Create engaging Divi pages, reusable layouts, interactions, and funnels.', '5d-powers-for-divi' ),
 				'items'       => array( 'divi-powers-getting-started', 'divi-powers-plus-funnel', 'divi-powers-design-library' ),
-				'features'    => array( 'dismissible', 'trigger_target', 'content_toggle', 'motion_3d', 'media_scroller', 'design_library', 'builder_bridge', 'builder_drawer_fallback', 'plus_funnel' ),
+				'features'    => array( 'dismissible', 'trigger_target', 'content_toggle', 'motion_3d', 'text_accents', 'media_scroller', 'design_library', 'builder_bridge', 'builder_drawer_fallback', 'plus_funnel' ),
 			),
 			array(
 				'key'         => 'sell',
@@ -527,6 +527,15 @@ final class Divi_Powers_Admin {
 				'badge'       => __( 'INCLUDED FREE', '5d-powers-for-divi' ),
 				'badge_tone'  => 'lite',
 			),
+			array(
+				'number'      => '4',
+				'title'       => __( 'Style and animate individual words', '5d-powers-for-divi' ),
+				'description' => __( 'In a Divi 5 Text module, select a phrase and click the Text Accents sparkle in the inline toolbar.', '5d-powers-for-divi' ),
+				'url'         => 'https://divipowers.com/docs/text-accents/',
+				'link'        => __( 'Learn how to use Text Accents →', '5d-powers-for-divi' ),
+				'badge'       => __( 'INCLUDED FREE', '5d-powers-for-divi' ),
+				'badge_tone'  => 'lite',
+			),
 		);
 
 		$cards = apply_filters( 'divi_powers_dashboard_cards', $cards, $setup );
@@ -610,6 +619,7 @@ final class Divi_Powers_Admin {
 					array( 'label' => __( 'Triggers, popovers, modals, and drawers', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Content switchers and scroll navigation', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( '3D motion effects', '5d-powers-for-divi' ), 'free' => true ),
+					array( 'label' => __( 'Text accents and phrase animations', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Logo and image scrollers', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Divi Design Library', '5d-powers-for-divi' ), 'free' => true ),
 					array( 'label' => __( 'Premium design templates', '5d-powers-for-divi' ), 'free' => false ),

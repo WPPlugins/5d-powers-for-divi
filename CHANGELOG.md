@@ -1,5 +1,26 @@
 # 5D Powers for Divi changelog
 
+## 0.23.12
+
+- Updated the phrase edit icon, added draggable toolbar and accent panel handles, and made Custom Style groups collapsible.
+
+- Added a Visual Builder edit shortcut for selecting an entire accented phrase and opening the inline toolbar.
+
+- Added inline phrase animations with preview, timing, and reduced-motion support.
+
+- Added Keep Phrase Together, responsive text shadow controls, and Straight, Dry Brush, and Double Pass highlight styles.
+
+- Keep circled phrases together when they fit on a line, with wrapping inside one oval for longer phrases.
+
+- Draw one circle around wrapped phrases and style the Text Accents tabs to match the builder.
+
+- Enabled the Text Accents tabs in responsive mode and synced Custom Style with the Visual Builder breakpoint.
+
+- Added tablet and phone overrides for Text Accents and inline phrase styles.
+- Renamed the phrase editor to Custom Style and added breakpoint-specific CSS declarations.
+
+- Added inline Text Accents for the Divi 5 Text module: gradient, hand-drawn underline, marker highlight, outline, and hand-drawn circle.
+
 ## 0.23.11
 
 - Added WordPress draft, pending review, working copy, live update, and revision restore actions for Divi 5 MCP clients.

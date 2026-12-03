@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.11
+Stable tag: 0.23.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Add native Divi interactions, ready-made layouts, funnels, WooCommerce checkout 
 
 == Description ==
 
-Build more of your website inside Divi. 5D Powers for Divi adds 19 configurable Powers for interactive design, reusable layouts, basic sales funnels, WooCommerce checkout, site utilities, and optional AI-assisted building.
+Build more of your website inside Divi. 5D Powers for Divi adds configurable Powers for interactive design, reusable layouts, basic sales funnels, WooCommerce checkout, site utilities, and optional AI-assisted building.
 
 Your pages remain native WordPress and Divi content. You can continue editing them normally in the Divi 5 Visual Builder.
 
@@ -28,6 +28,7 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 * **Dismissible Elements** — add an accessible close button to announcements, notices, and other Divi elements. Remember the visitor's choice for the page, session, a chosen number of days, or permanently.
 * **Content Switcher & Scroll Navigation** — create A/B content switches, tab-like grouped content, previous/next controls, deep links, one-page navigation, and optional progress indicators without replacing the original Divi elements.
 * **3D Motion** — add pointer tilt, viewport-follow movement, glare, scale, and layered depth with adjustable presets. Reduced-motion preferences are respected.
+* **Text Accents** — style and animate selected phrases in a Divi 5 Text module. Add gradients, underlines, highlights, outlines, and circles, with responsive phrase styling and a Visual Builder preview.
 * **Logo & Image Scroller** — turn a supported Divi row or section into a continuously scrolling logo or image strip with direction, speed, spacing, pause, and accessibility controls.
 
 = Layouts and building tools =
@@ -133,6 +134,11 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.12 =
+* Added Text Accents for inline gradients, hand-drawn underlines, marker highlights, outlines, and circles.
+* Added responsive Custom Style, text shadow, phrase CSS, wrapping controls, and five inline animation presets.
+* Added a hover pencil, move handles, and collapsible Custom Style settings in the Visual Builder.
 
 = 0.23.11 =
 * Adds a WordPress-native Divi 5 page workflow for connected AI assistants: drafts, pending review, linked working copies, live updates with revisions, and revision restore.

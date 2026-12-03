@@ -46,6 +46,7 @@ final class Divi_Powers_Divi_Integration {
 			|| $this->plugin->is_power_enabled( 'motion_3d' )
 			|| $this->plugin->is_power_enabled( 'media_scroller' )
 			|| $this->plugin->is_power_enabled( 'mailchimp_tags' )
+			|| $this->plugin->is_power_enabled( 'text_accents' )
 		);
 		$power_map_enabled = $this->plugin->is_power_enabled( 'power_map' );
 		$builder_bridge_enabled = $this->plugin->is_power_enabled( 'builder_bridge' );
@@ -56,6 +57,9 @@ final class Divi_Powers_Divi_Integration {
 		}
 
 		add_action( 'divi_visual_builder_assets_before_enqueue_scripts', array( $this, 'register_builder_assets' ) );
+		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
+			add_action( 'divi_visual_builder_assets_before_enqueue_app_window_styles', array( $this, 'enqueue_text_accents_style' ) );
+		}
 
 		if ( ! $frontend_enabled ) {
 			return;
@@ -118,6 +122,9 @@ final class Divi_Powers_Divi_Integration {
 						'lodash',
 						'divi-modal-library',
 						'divi-module-library',
+						'divi-style-library',
+						'divi-field-library',
+						'divi-tooltip',
 						'divi-vendor-wp-hooks',
 						'divi-vendor-wp-element',
 						'wp-i18n',
@@ -131,6 +138,22 @@ final class Divi_Powers_Divi_Integration {
 			)
 		);
 		wp_set_script_translations( 'divi-powers-builder', '5d-powers-for-divi' );
+		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
+			add_action( 'divi_visual_builder_assets_after_enqueue_app_window_scripts', array( $this, 'configure_text_accents_builder' ) );
+			\ET\Builder\VisualBuilder\Assets\PackageBuildManager::register_package_build(
+				array(
+					'name'    => 'divi-powers-text-accents-builder',
+					'version' => DIVI_POWERS_VERSION,
+					'script'  => array(
+						'src'                => DIVI_POWERS_URL . 'assets/js/text-accents.js',
+						'deps'               => array( 'divi-powers-builder', 'wp-i18n' ),
+						'enqueue_top_window' => false,
+						'enqueue_app_window' => true,
+					),
+				)
+			);
+		}
+
 
 		if ( $this->plugin->is_power_enabled( 'builder_bridge' ) ) {
 			\ET\Builder\VisualBuilder\Assets\PackageBuildManager::register_package_build(
@@ -165,6 +188,54 @@ final class Divi_Powers_Divi_Integration {
 
 			wp_set_script_translations( 'divi-powers-power-map', '5d-powers-for-divi' );
 		}
+	}
+
+
+	/** Share the feature flag with the builder before its script runs. */
+	public function configure_text_accents_builder() {
+		wp_add_inline_script( 'divi-powers-builder', 'window.diviPowersTextAccents = true;', 'before' );
+		wp_add_inline_script( 'divi-powers-text-accents-builder', $this->text_accents_breakpoint_script(), 'before' );
+		wp_set_script_translations( 'divi-powers-text-accents-builder', '5d-powers-for-divi' );
+		$this->enqueue_text_accents_style();
+	}
+
+	private function text_accents_breakpoints() {
+		$limits = array( 'tablet' => 980, 'phone' => 767 );
+		if ( class_exists( '\ET\Builder\Framework\Breakpoint\Breakpoint' ) ) {
+			$settings = \ET\Builder\Framework\Breakpoint\Breakpoint::get_style_breakpoint_settings();
+			foreach ( $limits as $device => $fallback ) {
+				$width = (int) ( $settings[ $device ]['maxWidth']['value'] ?? $fallback );
+				$limits[ $device ] = $width > 0 ? $width : $fallback;
+			}
+		}
+		return $limits;
+	}
+
+	private function text_accents_breakpoint_script() {
+		return 'window.diviPowersTextAccentBreakpoints = ' . wp_json_encode( $this->text_accents_breakpoints() ) . ';';
+	}
+
+	/** Use the same accent styles on the published page and the builder canvas. */
+	public function enqueue_text_accents_style() {
+		wp_enqueue_style( 'divi-powers-text-accents', DIVI_POWERS_URL . 'assets/css/text-accents.css', array(), DIVI_POWERS_VERSION );
+		if ( wp_styles()->get_data( 'divi-powers-text-accents', 'after' ) ) {
+			return;
+		}
+		$properties = array(
+			'font-size', 'font-weight', 'letter-spacing', 'color', 'background-color',
+			'padding-left', 'padding-right', 'padding-top', 'padding-bottom',
+			'border-color', 'border-width', 'border-radius', 'border-style', 'text-shadow',
+		);
+		$css = '';
+		foreach ( $this->text_accents_breakpoints() as $device => $width ) {
+			$css .= '@media (max-width:' . $width . 'px){';
+			foreach ( $properties as $property ) {
+				$css .= 'span[data-dp-phrase][data-dp-' . $device . '~="' . $property . '"]{'
+					. $property . ':var(--dp-' . $device . '-' . $property . ')!important}';
+			}
+			$css .= '}';
+		}
+		wp_add_inline_style( 'divi-powers-text-accents', $css );
 	}
 
 	/**
@@ -247,6 +318,8 @@ final class Divi_Powers_Divi_Integration {
 		} elseif ( is_array( $args ) ) {
 			$attrs = $args;
 		}
+
+		$module_wrapper = $this->decorate_text_accents( $module_wrapper, $attrs );
 
 		if ( $this->is_non_public_render_request() ) {
 			if ( $this->plugin->is_power_enabled( 'motion_3d' ) ) {
@@ -352,6 +425,11 @@ final class Divi_Powers_Divi_Integration {
 		}
 
 		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+
+		if ( 'divi/text' === $block_name ) {
+			$block_content = $this->decorate_text_accents( $block_content, $attrs );
+		}
+
 
 		if ( $this->is_non_public_render_request() ) {
 			if ( $this->plugin->is_power_enabled( 'motion_3d' ) ) {
@@ -508,6 +586,12 @@ final class Divi_Powers_Divi_Integration {
 	 * @return void
 	 */
 	private function enqueue_frontend_asset_handles() {
+		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
+			$this->enqueue_text_accents_style();
+			wp_enqueue_script( 'divi-powers-text-accents', DIVI_POWERS_URL . 'assets/js/text-accents.js', array(), DIVI_POWERS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_add_inline_script( 'divi-powers-text-accents', $this->text_accents_breakpoint_script(), 'before' );
+		}
+
 		wp_enqueue_style(
 			'divi-powers-frontend',
 			DIVI_POWERS_URL . 'assets/css/frontend.css',
@@ -1261,7 +1345,13 @@ final class Divi_Powers_Divi_Integration {
 				continue;
 			}
 
-			foreach ( array( 'enabled', 'dismissResetEnabled', 'triggerPowerId', 'triggerStartHidden', 'triggerScrollOnShow', 'triggerClickAction', 'triggerEvent', 'triggerTargetPowerId', 'modalPresentation', 'floatingPlacement', 'autoTriggerEnabled', 'contentToggleEnabled', 'contentSwitcherMode', 'contentGroupId', 'motion3dEnabled', 'mediaScrollerEnabled', 'mailchimpTagsEnabled' ) as $known_key ) {
+			foreach ( array_keys( $candidate ) as $key ) {
+				if ( 'gradient' === $key || preg_match( '/^accent[A-Z]/', (string) $key ) ) {
+					return $candidate;
+				}
+			}
+
+			foreach ( array( 'enabled', 'dismissResetEnabled', 'triggerPowerId', 'triggerStartHidden', 'triggerScrollOnShow', 'triggerClickAction', 'triggerEvent', 'triggerTargetPowerId', 'modalPresentation', 'floatingPlacement', 'autoTriggerEnabled', 'contentToggleEnabled', 'contentSwitcherMode', 'contentGroupId', 'motion3dEnabled', 'mediaScrollerEnabled', 'mailchimpTagsEnabled', 'textAccentsEnabled' ) as $known_key ) {
 				if ( array_key_exists( $known_key, $candidate ) ) {
 					return $candidate;
 				}
@@ -1271,6 +1361,67 @@ final class Divi_Powers_Divi_Integration {
 		return array();
 	}
 
+
+	/** Add accent settings to the outer wrapper without changing the editable text. */
+	private function decorate_text_accents( $html, $attrs ) {
+		if ( ! $this->plugin->is_power_enabled( 'text_accents' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+
+		$value = $this->get_power_value( $attrs );
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag() || ! $tags->has_class( 'et_pb_text' ) ) {
+			return $html;
+		}
+
+		$config = $this->text_accents_config( $value );
+		$root = $attrs['diviPowersDismissible'] ?? array();
+		if ( is_string( $root ) ) {
+			$root = json_decode( $root, true );
+		}
+		$tablet = $root['innerContent']['tablet']['value'] ?? array();
+		$phone  = $root['innerContent']['phone']['value'] ?? array();
+		if ( is_array( $tablet ) && $tablet ) {
+			$config['tablet'] = $this->text_accents_config( array_replace( $value, $tablet ) );
+		}
+		if ( is_array( $phone ) && $phone ) {
+			$config['phone'] = $this->text_accents_config( array_replace( $value, is_array( $tablet ) ? $tablet : array(), $phone ) );
+		}
+
+		$tags->set_attribute( 'data-dp-text-accents', wp_json_encode( (object) $config ) );
+		$this->frontend_power_rendered = true;
+		return $tags->get_updated_html();
+	}
+
+	private function text_accents_config( $value ) {
+		$config = array();
+		foreach ( $value as $key => $setting ) {
+			if ( 'accentTabs' !== $key && ( is_string( $setting ) || is_int( $setting ) || is_float( $setting ) ) && preg_match( '/^accent[A-Z]/', $key ) ) {
+				$config[ $key ] = $setting;
+			}
+		}
+
+		if ( isset( $value['gradient'] ) || 'on' !== ( $value['textAccentsEnabled'] ?? 'off' ) ) {
+			$gradient = $value['gradient'] ?? array( 'enabled' => 'off' );
+			if ( is_string( $gradient ) || ( is_array( $gradient ) && isset( $gradient[0] ) ) ) {
+				$gradient = array( 'stops' => $gradient );
+			}
+			$config['accentTextGradient'] = '';
+			if ( is_array( $gradient ) && 'off' !== ( $gradient['enabled'] ?? '' ) && class_exists( '\ET\Builder\Packages\StyleLibrary\Utils\GradientUtils' ) ) {
+				if ( isset( $gradient['stops'] ) && is_array( $gradient['stops'] ) ) {
+					foreach ( $gradient['stops'] as &$stop ) {
+						if ( is_array( $stop ) && isset( $stop['position'] ) && is_scalar( $stop['position'] ) ) {
+							$stop['position'] = preg_replace( '/[a-z%]+$/i', '', trim( (string) $stop['position'] ) );
+						}
+					}
+					unset( $stop );
+				}
+				$config['accentTextGradient'] = \ET\Builder\Packages\StyleLibrary\Utils\GradientUtils::gradient_style_declaration( $gradient );
+			}
+		}
+
+		return $config;
+	}
 
 	/** Detect a Divi signup choice field that has no choices. */
 	private function is_empty_signup_choice_field( $attrs, $block_content ) {
@@ -2013,6 +2164,31 @@ final class Divi_Powers_Divi_Integration {
 						'mediaScrollerPauseFocus'   => $this->server_field( 'mediaScrollerPauseFocus', __( 'Pause for Keyboard Focus', '5d-powers-for-divi' ), 'divi/toggle', 950 ),
 						'mediaScrollerReducedMotion' => $this->server_field( 'mediaScrollerReducedMotion', __( 'Reduced Motion Experience', '5d-powers-for-divi' ), 'divi/select', 960 ),
 						'mediaScrollerLabel'        => $this->server_field( 'mediaScrollerLabel', __( 'Accessible Region Label', '5d-powers-for-divi' ), 'divi/text', 970 ),
+						'gradient' => $this->server_field( 'gradient', __( 'Text Gradient', '5d-powers-for-divi' ), 'divi/common-css-gradient', 1110 ),
+						'accentUnderlineStyle' => $this->server_field( 'accentUnderlineStyle', __( 'Underline Style', '5d-powers-for-divi' ), 'divi/select', 1120 ),
+						'accentUnderlineColor' => $this->server_field( 'accentUnderlineColor', __( 'Underline Color', '5d-powers-for-divi' ), 'divi/color-picker', 1130 ),
+						'accentUnderlineSize' => $this->server_field( 'accentUnderlineSize', __( 'Underline Thickness (px)', '5d-powers-for-divi' ), 'divi/range', 1140 ),
+						'accentUnderlineOffset' => $this->server_field( 'accentUnderlineOffset', __( 'Underline Offset (px)', '5d-powers-for-divi' ), 'divi/range', 1150 ),
+						'accentMarkerStyle' => $this->server_field( 'accentMarkerStyle', __( 'Marker Style', '5d-powers-for-divi' ), 'divi/select', 1160 ),
+						'accentMarkerColor' => $this->server_field( 'accentMarkerColor', __( 'Marker Color', '5d-powers-for-divi' ), 'divi/color-picker', 1170 ),
+						'accentMarkerOpacity' => $this->server_field( 'accentMarkerOpacity', __( 'Marker Opacity (%)', '5d-powers-for-divi' ), 'divi/range', 1180 ),
+						'accentMarkerHeight' => $this->server_field( 'accentMarkerHeight', __( 'Marker Height (%)', '5d-powers-for-divi' ), 'divi/range', 1190 ),
+						'accentMarkerOffset' => $this->server_field( 'accentMarkerOffset', __( 'Marker Vertical Position (%)', '5d-powers-for-divi' ), 'divi/range', 1200 ),
+						'accentOutlineColor' => $this->server_field( 'accentOutlineColor', __( 'Outline Color', '5d-powers-for-divi' ), 'divi/color-picker', 1210 ),
+						'accentOutlineWidth' => $this->server_field( 'accentOutlineWidth', __( 'Outline Width (px)', '5d-powers-for-divi' ), 'divi/range', 1220 ),
+						'accentCircleColor' => $this->server_field( 'accentCircleColor', __( 'Circle Color', '5d-powers-for-divi' ), 'divi/color-picker', 1230 ),
+						'accentCircleWidth' => $this->server_field( 'accentCircleWidth', __( 'Circle Stroke Weight', '5d-powers-for-divi' ), 'divi/range', 1240 ),
+						'accentCirclePadding' => $this->server_field( 'accentCirclePadding', __( 'Circle Padding (px)', '5d-powers-for-divi' ), 'divi/range', 1250 ),
+						'accentOutlineTransparent' => $this->server_field( 'accentOutlineTransparent', __( 'Outline Transparent Fill', '5d-powers-for-divi' ), 'divi/toggle', 1225 ),
+						'accentUnderlineRotate' => $this->server_field( 'accentUnderlineRotate', __( 'Underline Rotation', '5d-powers-for-divi' ), 'divi/range', 1151 ),
+						'accentUnderlineScale' => $this->server_field( 'accentUnderlineScale', __( 'Underline Scale', '5d-powers-for-divi' ), 'divi/range', 1152 ),
+						'accentUnderlinePlacement' => $this->server_field( 'accentUnderlinePlacement', __( 'Layer Position', '5d-powers-for-divi' ), 'divi/select', 1153 ),
+						'accentMarkerRotate' => $this->server_field( 'accentMarkerRotate', __( 'Marker Rotation', '5d-powers-for-divi' ), 'divi/range', 1201 ),
+						'accentMarkerScale' => $this->server_field( 'accentMarkerScale', __( 'Marker Scale', '5d-powers-for-divi' ), 'divi/range', 1202 ),
+						'accentMarkerPlacement' => $this->server_field( 'accentMarkerPlacement', __( 'Layer Position', '5d-powers-for-divi' ), 'divi/select', 1203 ),
+						'accentCircleRotate' => $this->server_field( 'accentCircleRotate', __( 'Circle Rotation', '5d-powers-for-divi' ), 'divi/range', 1251 ),
+						'accentCircleScale' => $this->server_field( 'accentCircleScale', __( 'Circle Scale', '5d-powers-for-divi' ), 'divi/range', 1252 ),
+						'accentCirclePlacement' => $this->server_field( 'accentCirclePlacement', __( 'Layer Position', '5d-powers-for-divi' ), 'divi/select', 1253 ),
 						'mailchimpTagsEnabled'      => $this->server_field( 'mailchimpTagsEnabled', __( 'Mailchimp Tags', '5d-powers-for-divi' ), 'divi/toggle', 980 ),
 						'mailchimpTags'             => $this->server_field( 'mailchimpTags', __( 'Tag Names or IDs', '5d-powers-for-divi' ), 'divi/text', 990 ),
 					),
@@ -2031,6 +2207,8 @@ final class Divi_Powers_Divi_Integration {
 	 * @return array<string,mixed>
 	 */
 	private function server_field( $sub_name, $label, $component, $priority ) {
+		$group_slug = 'gradient' === $sub_name || 0 === strpos( $sub_name, 'accent' ) ? 'dpAccents' : 'diviPowers';
+
 		$descriptions = array(
 			'enabled'              => __( 'Turn this on to add a close button to the selected Divi element. The element can also remember the visitor’s dismissal using the options below.', '5d-powers-for-divi' ),
 			'persistence'          => __( 'Choose how long 5D Powers for Divi remembers the dismissal. Page View resets on refresh, Browser Session resets when the session ends, Number of Days uses the duration below, and Browser Data keeps it hidden until site storage is cleared.', '5d-powers-for-divi' ),
@@ -2160,13 +2338,13 @@ final class Divi_Powers_Divi_Integration {
 			'subName'     => $sub_name,
 			'label'       => $label,
 			'description' => isset( $descriptions[ $sub_name ] ) ? $descriptions[ $sub_name ] : '',
-			'groupSlug' => 'diviPowers',
+			'groupSlug' => $group_slug,
 			'priority'  => $priority,
 			'render'    => true,
 			'features'  => array(
 				'hover'      => false,
 				'sticky'     => false,
-				'responsive' => false,
+				'responsive' => 'dpAccents' === $group_slug,
 				'preset'     => 'content',
 			),
 			'component' => array(

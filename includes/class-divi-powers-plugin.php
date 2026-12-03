@@ -39,6 +39,7 @@ final class Divi_Powers_Plugin {
 			'trigger_target' => 1,
 			'content_toggle' => 1,
 			'motion_3d'      => 1,
+			'text_accents'   => 1,
 			'media_scroller' => 1,
 			'mailchimp_tags' => 1,
 			'design_library' => 1,
@@ -116,6 +117,12 @@ final class Divi_Powers_Plugin {
 				'icon'        => '◇',
 				'title'       => __( '3D Motion', '5d-powers-for-divi' ),
 				'description' => __( 'Add responsive surface tilt, viewport-follow motion, glare, and layered depth to native Divi elements without an external animation library.', '5d-powers-for-divi' ),
+				'edition'     => 'lite',
+			),
+			'text_accents' => array(
+				'icon'        => 'Aa',
+				'title'       => __( 'Text Accents', '5d-powers-for-divi' ),
+				'description' => __( 'Style and animate selected words in Divi 5 Text modules. Add gradients, hand-drawn accents, and responsive phrase styles from the inline toolbar.', '5d-powers-for-divi' ),
 				'edition'     => 'lite',
 			),
 			'media_scroller' => array(

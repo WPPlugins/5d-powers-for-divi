@@ -497,7 +497,63 @@
     preset: 'content',
   };
 
-  const getAttributeDefinition = () => ({
+  const isTextModule = (name) => name === 'divi/text';
+  const accentTabs = {
+    gradient: __('Gradient', '5d-powers-for-divi'),
+    underline: __('Underline', '5d-powers-for-divi'),
+    marker: __('Highlight', '5d-powers-for-divi'),
+    outline: __('Outline', '5d-powers-for-divi'),
+    circle: __('Circle', '5d-powers-for-divi'),
+  };
+  const accentTabFor = (key) => (/^accent(Underline|Marker|Outline|Circle)/.exec(key)?.[1] || 'Gradient').toLowerCase();
+  const accentFieldFeatures = { ...fieldFeatures, responsive: true };
+  const activeAccentTab = (attrs, breakpoint) => {
+    const values = attrs?.diviPowersDismissible?.innerContent;
+    return values?.[breakpoint]?.value?.accentTabs
+      || (breakpoint === 'phone' && values?.tablet?.value?.accentTabs)
+      || getValue(attrs).accentTabs || 'gradient';
+  };
+  const textAccentField = (subName, label, type, priority, props = {}, description = '') => ({
+    attrName: 'diviPowersDismissible.innerContent', subName, label, description,
+    groupSlug: 'dpAccents', priority, render: true, features: accentFieldFeatures,
+    visible: ({ attrs, responsiveMode }) => window.diviPowersTextAccents === true
+      && activeAccentTab(attrs, responsiveMode) === accentTabFor(subName),
+    component: { type: 'field', name: 'divi/' + type, props },
+  });
+
+  function TextAccentTabs({ value, onChange }) {
+    const active = value || 'gradient';
+    return element.createElement('div', {
+      className: 'dp-accent-tabs', role: 'group',
+      'aria-label': __('Accent settings', '5d-powers-for-divi'),
+      style: { display: 'flex', flexWrap: 'wrap', borderBottom: '1px solid #d3d8e5', marginBottom: 8 },
+    }, Object.entries(accentTabs).map(([key, name]) => element.createElement('button', {
+      key, type: 'button', 'aria-pressed': key === active,
+      style: {
+        appearance: 'none', flex: '1 0 auto', padding: '8px 5px', background: 'none',
+        border: 0, borderBottom: '3px solid ' + (key === active ? 'currentColor' : 'transparent'),
+        color: key === active ? 'var(--et-vb-primary-color, #2b63ff)' : 'inherit',
+        font: 'inherit', fontSize: 11, fontWeight: 600, cursor: 'pointer',
+      },
+      onClick: () => onChange({ inputValue: key }),
+    }, name)));
+  }
+
+  window.divi?.fieldLibrary?.registerFieldComponent?.({
+    name: 'divi-powers/accent-tabs', component: TextAccentTabs,
+  });
+
+  const accentPlacement = {
+    behind: { label: __('Behind text', '5d-powers-for-divi') },
+    front: { label: __('In front of text', '5d-powers-for-divi') },
+  };
+
+  const accentRange = (defaultValue, min, max, unit, step = 1) => ({
+    defaultValue: `${defaultValue}${unit}`, defaultUnit: unit, allowedUnits: [unit],
+    min, max, minLimit: min, maxLimit: max, step,
+  });
+
+  const getAttributeDefinition = (moduleName) => ({
     type: 'object',
     settings: {
       innerContent: {
@@ -1679,6 +1735,52 @@
             component: { type: 'field', name: 'divi/toggle' },
           },
           ...getMailchimpTagFields(),
+          ...(isTextModule(moduleName) ? {
+            accentTabs: {
+              attrName: 'diviPowersDismissible.innerContent', subName: 'accentTabs',
+              groupSlug: 'dpAccents', priority: 1100, render: true, features: accentFieldFeatures,
+              hideFieldWrapperLabel: true,
+              component: { type: 'field', name: 'divi-powers/accent-tabs' },
+            },
+            gradient: textAccentField('gradient', __('Text Gradient', '5d-powers-for-divi'), 'common-css-gradient', 1110, { hasPreview: true }, __('Choose a gradient for words marked Gradient.', '5d-powers-for-divi')),
+            accentUnderlineStyle: textAccentField('accentUnderlineStyle', __('Underline Style', '5d-powers-for-divi'), 'select', 1120, { options: {
+              brush: { label: __('Brush Swash', '5d-powers-for-divi') },
+              swoosh: { label: __('Sweeping Tail', '5d-powers-for-divi') },
+              double: { label: __('Offset Double', '5d-powers-for-divi') },
+              wave: { label: __('Wavy', '5d-powers-for-divi') },
+              zigzag: { label: __('Zigzag', '5d-powers-for-divi') },
+              dashed: { label: __('Paint Dashes', '5d-powers-for-divi') },
+              block: { label: __('Solid Band', '5d-powers-for-divi') },
+            } }),
+            accentUnderlineColor: textAccentField('accentUnderlineColor', __('Underline Color', '5d-powers-for-divi'), 'color-picker', 1130, { defaultValue: '#a500ff' }),
+            accentUnderlineSize: textAccentField('accentUnderlineSize', __('Underline Thickness (px)', '5d-powers-for-divi'), 'range', 1140, accentRange(4, 1, 120, 'px')),
+            accentUnderlineOffset: textAccentField('accentUnderlineOffset', __('Underline Offset (px)', '5d-powers-for-divi'), 'range', 1150, accentRange(0, -16, 16, 'px')),
+            accentMarkerStyle: textAccentField('accentMarkerStyle', __('Marker Style', '5d-powers-for-divi'), 'select', 1160, { options: {
+              brush: { label: __('Brush', '5d-powers-for-divi') },
+              clean: { label: __('Straight', '5d-powers-for-divi') },
+              'dry-brush': { label: __('Dry Brush', '5d-powers-for-divi') },
+              'double-pass': { label: __('Double Pass', '5d-powers-for-divi') },
+            } }),
+            accentMarkerColor: textAccentField('accentMarkerColor', __('Marker Color', '5d-powers-for-divi'), 'color-picker', 1170, { defaultValue: '#ffd54a' }),
+            accentMarkerOpacity: textAccentField('accentMarkerOpacity', __('Marker Opacity (%)', '5d-powers-for-divi'), 'range', 1180, accentRange(55, 0, 100, '%')),
+            accentMarkerHeight: textAccentField('accentMarkerHeight', __('Marker Height (%)', '5d-powers-for-divi'), 'range', 1190, accentRange(65, 5, 100, '%')),
+            accentMarkerOffset: textAccentField('accentMarkerOffset', __('Marker Vertical Position (%)', '5d-powers-for-divi'), 'range', 1200, accentRange(10, 0, 100, '%')),
+            accentOutlineColor: textAccentField('accentOutlineColor', __('Outline Color', '5d-powers-for-divi'), 'color-picker', 1210, { defaultValue: '#a500ff' }),
+            accentOutlineWidth: textAccentField('accentOutlineWidth', __('Outline Width (px)', '5d-powers-for-divi'), 'range', 1220, accentRange(1, 0.25, 8, 'px', 0.25)),
+            accentCircleColor: textAccentField('accentCircleColor', __('Circle Color', '5d-powers-for-divi'), 'color-picker', 1230, { defaultValue: '#ff4c70' }),
+            accentCircleWidth: textAccentField('accentCircleWidth', __('Circle Stroke Weight', '5d-powers-for-divi'), 'range', 1240, accentRange(2, 0.5, 5, 'px', 0.5)),
+            accentCirclePadding: textAccentField('accentCirclePadding', __('Circle Padding (px)', '5d-powers-for-divi'), 'range', 1250, accentRange(4, 0, 16, 'px')),
+            accentOutlineTransparent: textAccentField('accentOutlineTransparent', __('Outline Transparent Fill', '5d-powers-for-divi'), 'toggle', 1225),
+            accentUnderlineRotate: textAccentField('accentUnderlineRotate', __('Underline Rotation', '5d-powers-for-divi'), 'range', 1151, accentRange(0, -25, 25, 'deg')),
+            accentUnderlineScale: textAccentField('accentUnderlineScale', __('Underline Scale', '5d-powers-for-divi'), 'range', 1152, accentRange(100, 65, 145, '%')),
+            accentUnderlinePlacement: textAccentField('accentUnderlinePlacement', __('Layer Position', '5d-powers-for-divi'), 'select', 1153, { options: accentPlacement, defaultValue: 'front' }),
+            accentMarkerRotate: textAccentField('accentMarkerRotate', __('Marker Rotation', '5d-powers-for-divi'), 'range', 1201, accentRange(0, -25, 25, 'deg')),
+            accentMarkerScale: textAccentField('accentMarkerScale', __('Marker Scale', '5d-powers-for-divi'), 'range', 1202, accentRange(100, 65, 145, '%')),
+            accentMarkerPlacement: textAccentField('accentMarkerPlacement', __('Layer Position', '5d-powers-for-divi'), 'select', 1203, { options: accentPlacement, defaultValue: 'behind' }),
+            accentCircleRotate: textAccentField('accentCircleRotate', __('Circle Rotation', '5d-powers-for-divi'), 'range', 1251, accentRange(0, -25, 25, 'deg')),
+            accentCircleScale: textAccentField('accentCircleScale', __('Circle Scale', '5d-powers-for-divi'), 'range', 1252, accentRange(100, 65, 145, '%')),
+            accentCirclePlacement: textAccentField('accentCirclePlacement', __('Layer Position', '5d-powers-for-divi'), 'select', 1253, { options: accentPlacement, defaultValue: 'front' }),
+          } : {}),
           mailchimpTags: {
             attrName: 'diviPowersDismissible.innerContent', subName: 'mailchimpTags',
             label: __('Manual Tags (Advanced)', '5d-powers-for-divi'), description: __('Optional fallback for a brand-new tag that is not yet in the dropdown, or for an older beta.35 module. Separate multiple tag names or numeric Mailchimp embed IDs with commas.', '5d-powers-for-divi'),
@@ -1691,12 +1793,12 @@
     },
   });
 
-  const getCustomSettingsFields = () => {
-    const definition = getAttributeDefinition();
+  const getCustomSettingsFields = (moduleName) => {
+    const definition = getAttributeDefinition(moduleName);
     return definition?.settings?.innerContent?.items || {};
   };
 
-  const getDiviPowersGroup = (existingGroup = {}, includeFields = false) => {
+  const getDiviPowersGroup = (existingGroup = {}, includeFields = false, moduleName) => {
     const existingComponent = existingGroup?.component || {};
     const existingProps = existingComponent?.props || {};
 
@@ -1718,7 +1820,7 @@
             ? {
                 fields: {
                   ...(existingProps.fields || {}),
-                  ...getCustomSettingsFields(),
+                  ...Object.fromEntries(Object.entries(getCustomSettingsFields(moduleName)).filter(([, field]) => field.groupSlug === 'diviPowers')),
                 },
               }
             : {}),
@@ -1727,19 +1829,35 @@
     };
   };
 
-  const withDiviPowersGroup = (groups) => ({
+  const getAccentGroups = (moduleName, includeFields) => {
+    if (!isTextModule(moduleName) || window.diviPowersTextAccents !== true) return {};
+    const fields = includeFields ? getCustomSettingsFields(moduleName) : {};
+    return { dpAccents: {
+      panel: 'advanced', priority: 96, groupName: 'dpAccents', multiElements: true,
+      component: { name: 'divi/composite', props: {
+        groupLabel: __('Text Accents', '5d-powers-for-divi'), collapsible: true, initialOpen: false,
+        ...(includeFields ? { fields: Object.fromEntries(Object.entries(fields).filter(
+          ([, field]) => field.groupSlug === 'dpAccents'
+        )) } : {}),
+      } },
+    } };
+  };
+
+  const withDiviPowersGroup = (groups, module) => ({
     ...(groups || {}),
     diviPowers: getDiviPowersGroup(groups?.diviPowers, false),
+    ...getAccentGroups(module?.name, false),
   });
 
-  const withDiviPowersCustomSettingsGroup = (groups) => ({
+  const withDiviPowersCustomSettingsGroup = (groups, context) => ({
     ...(groups || {}),
-    diviPowers: getDiviPowersGroup(groups?.diviPowers, true),
+    diviPowers: getDiviPowersGroup(groups?.diviPowers, true, context?.moduleName),
+    ...getAccentGroups(context?.moduleName, true),
   });
 
-  const withDiviPowersAttribute = (attributes) => ({
+  const withDiviPowersAttribute = (attributes, module) => ({
     ...(attributes || {}),
-    diviPowersDismissible: getAttributeDefinition(),
+    diviPowersDismissible: getAttributeDefinition(module?.name),
   });
 
   hooks.addFilter('divi.moduleLibrary.moduleSettings.groups', namespace, withDiviPowersGroup);
@@ -1757,6 +1875,49 @@
       `${namespace}-${moduleHook}-attributes`,
       withDiviPowersAttribute
     );
+  });
+
+  function textAccentConfig(settings) {
+    const config = Object.fromEntries(Object.entries(settings).filter(
+      ([key, value]) => key !== 'accentTabs' && /^accent[A-Z]/.test(key) && ['string', 'number'].includes(typeof value)
+    ));
+    if (settings.gradient || settings.textAccentsEnabled !== 'on') {
+      const gradient = typeof settings.gradient === 'string' || Array.isArray(settings.gradient)
+        ? { stops: settings.gradient } : settings.gradient;
+      const styleLibrary = window.divi?.styleLibrary;
+      const normalized = { direction: '180deg', directionRadial: 'center', length: '100%', type: 'linear',
+        ...styleLibrary?.backgroundDefaultAttr?.gradient, ...gradient };
+      if (Array.isArray(gradient?.stops)) {
+        normalized.stops = gradient.stops.map((stop) => ({
+          ...stop, position: String(stop.position).trim().replace(/[a-z%]+$/i, ''),
+        }));
+      }
+      config.accentTextGradient = !gradient || gradient.enabled === 'off' ? ''
+        : styleLibrary?.gradientBackgroundStyleDeclaration?.(normalized) || '';
+    }
+    return config;
+  }
+
+  hooks.addFilter('divi.module.wrapper.render', `${namespace}-text-accents`, (wrapper, params) => {
+    if (window.diviPowersTextAccents !== true
+        || !wrapper?.props || !(isTextModule(params?.name)
+          || /(?:^|\s)et_pb_text(?:\s|$)/.test(wrapper.props.classname || wrapper.props.className || ''))) return wrapper;
+
+    const settings = getValue(params.attrs);
+    const config = textAccentConfig(settings);
+    const responsive = params.attrs?.diviPowersDismissible?.innerContent;
+    ['tablet', 'phone'].forEach((device) => {
+      const overrides = responsive?.[device]?.value;
+      if (!overrides || typeof overrides !== 'object') return;
+      const inherited = device === 'phone' ? responsive.tablet?.value : {};
+      config[device] = textAccentConfig({ ...settings, ...inherited, ...overrides });
+    });
+    const marker = { 'data-dp-text-accents': JSON.stringify(config) };
+    // Divi wraps the DOM element in a component that forwards htmlAttrs.
+    // A top-level data prop on that component never reaches the canvas.
+    return element.cloneElement(wrapper, typeof wrapper.type === 'string'
+      ? marker
+      : { htmlAttrs: { ...wrapper.props.htmlAttrs, ...marker } });
   });
 
   // Keep the exact v0.1.2 Dismissible preview. Trigger & Target does not modify
