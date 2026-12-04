@@ -1,0 +1,45 @@
+/* Dividers are out of flow and leave the owner's existing layout intact. */
+.dp-divider-anchor {
+	position: relative;
+}
+
+.dp-custom-divider {
+	position: absolute;
+	inset-inline: 0;
+	width: var(--dp-divider-width, 100%);
+	height: var(--dp-divider-height, var(--dp-divider-default-height, 100px));
+	margin: var(--dp-divider-margin, 0 auto);
+	pointer-events: none;
+	background: var(--dp-divider-color, #999);
+	mask: var(--dp-divider-mask) center / 100% 100% no-repeat;
+	transform: scale(var(--dp-divider-flip-x, 1), var(--dp-divider-flip-y, 1));
+}
+
+.dp-divider--top {
+	bottom: calc(100% + var(--dp-divider-offset, 0px));
+}
+
+.dp-divider--bottom {
+	top: calc(100% + var(--dp-divider-offset, 0px));
+}
+
+.dp-divider--short { --dp-divider-default-height: 40px; }
+.dp-divider--medium { --dp-divider-default-height: 80px; }
+.dp-divider--flip-x { --dp-divider-flip-x: -1; }
+.dp-divider--flip-y { --dp-divider-flip-y: -1; }
+.dp-divider--shape-fade-top { --dp-divider-mask: linear-gradient(#000, transparent); }
+.dp-divider--shape-fade-bottom { --dp-divider-mask: linear-gradient(transparent, #000); }
+
+.dp-divider--legacy.dp-divider--top {
+	--dp-divider-width: var(--top-divider-width, 100%);
+	--dp-divider-height: var(--top-divider-height, var(--dp-divider-default-height, 100px));
+	--dp-divider-margin: var(--top-divider-margin, 0 auto);
+	--dp-divider-color: var(--top-divider-color, #999);
+}
+
+.dp-divider--legacy.dp-divider--bottom {
+	--dp-divider-width: var(--bottom-divider-width, 100%);
+	--dp-divider-height: var(--bottom-divider-height, var(--dp-divider-default-height, 100px));
+	--dp-divider-margin: var(--bottom-divider-margin, 0 auto);
+	--dp-divider-color: var(--bottom-divider-color, #999);
+}

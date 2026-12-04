@@ -1,5 +1,53 @@
 # 5D Powers for Divi changelog
 
+## 0.23.13
+
+- Added the Divi Hacks Migrator with a guided scan, affected locations, and feature-specific migration actions.
+- Added opt-in compatibility styles for supported legacy classes, including Custom Dividers.
+- Added native Divi 5 Custom Dividers and styling for the WordPress page password form.
+
+## 0.23.13-beta.24
+
+- Open the Pro Password Screen layout settings from the Migrator when Custom Login is enabled.
+
+## 0.23.13-beta.23
+
+- Add Password Screen styling for the existing WordPress and Divi protected-post forms.
+- Use Skip and Next in the Migrator. Unlock Next after a successful change or when an editor or settings link is opened.
+
+## 0.23.13-beta.22
+
+- Require usage evidence for hacks that need a class, per-page field, or additional configuration.
+- Keep enabled switch-only hacks in the migration checklist.
+
+## 0.23.13-beta.21
+
+- Lead with where a hack was detected and show only its available actions. Move detailed evidence into an expandable section.
+- Allow disabling and undoing standalone legacy switches from their cards.
+
+## 0.23.13-beta.20
+
+- Group scan results by hack in a guided checklist with per-location review progress.
+- Put compatibility actions and supported import details on their feature cards. Open destinations in a new tab.
+
+## 0.23.13-beta.19
+
+- Show feature-specific migration paths on content matches, legacy switches, and saved settings.
+- Add the full migration reference, including native controls, Divi Powers replacements, compatibility styles, and retired behavior.
+
+## 0.23.13-beta.18
+
+- Detect legacy shortcodes in WordPress menu labels and link results to the assigned menu.
+- Clarify migration steps for embedded menus and rows with multiple horizontal-module columns.
+
+## 0.23.13-beta.17
+
+- Load the divider shape catalog before the Visual Builder registers its controls. Place the divider controls in the 5D Powers for Divi settings group.
+
+## 0.23.13-beta.16
+
+- Added Custom Dividers controls and opt-in migration compatibility for legacy divider classes and variables.
+
 ## 0.23.12
 
 - Updated the phrase edit icon, added draggable toolbar and accent panel handles, and made Custom Style groups collapsible.

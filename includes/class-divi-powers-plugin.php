@@ -40,6 +40,7 @@ final class Divi_Powers_Plugin {
 			'content_toggle' => 1,
 			'motion_3d'      => 1,
 			'text_accents'   => 1,
+			'custom_dividers' => 1,
 			'media_scroller' => 1,
 			'mailchimp_tags' => 1,
 			'design_library' => 1,
@@ -123,6 +124,12 @@ final class Divi_Powers_Plugin {
 				'icon'        => 'Aa',
 				'title'       => __( 'Text Accents', '5d-powers-for-divi' ),
 				'description' => __( 'Style and animate selected words in Divi 5 Text modules. Add gradients, hand-drawn accents, and responsive phrase styles from the inline toolbar.', '5d-powers-for-divi' ),
+				'edition'     => 'lite',
+			),
+			'custom_dividers' => array(
+				'icon'        => '◢',
+				'title'       => __( 'Custom Dividers', '5d-powers-for-divi' ),
+				'description' => __( 'Add independent top and bottom dividers to Divi elements. Set the shape, flip, color, dimensions, and offset.', '5d-powers-for-divi' ),
 				'edition'     => 'lite',
 			),
 			'media_scroller' => array(

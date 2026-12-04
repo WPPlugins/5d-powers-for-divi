@@ -47,6 +47,7 @@ final class Divi_Powers_Divi_Integration {
 			|| $this->plugin->is_power_enabled( 'media_scroller' )
 			|| $this->plugin->is_power_enabled( 'mailchimp_tags' )
 			|| $this->plugin->is_power_enabled( 'text_accents' )
+			|| $this->plugin->is_power_enabled( 'custom_dividers' )
 		);
 		$power_map_enabled = $this->plugin->is_power_enabled( 'power_map' );
 		$builder_bridge_enabled = $this->plugin->is_power_enabled( 'builder_bridge' );
@@ -59,6 +60,10 @@ final class Divi_Powers_Divi_Integration {
 		add_action( 'divi_visual_builder_assets_before_enqueue_scripts', array( $this, 'register_builder_assets' ) );
 		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
 			add_action( 'divi_visual_builder_assets_before_enqueue_app_window_styles', array( $this, 'enqueue_text_accents_style' ) );
+		}
+
+		if ( $this->plugin->is_power_enabled( 'custom_dividers' ) ) {
+			add_action( 'divi_visual_builder_assets_before_enqueue_app_window_styles', array( self::class, 'enqueue_divider_styles' ) );
 		}
 
 		if ( ! $frontend_enabled ) {
@@ -111,13 +116,32 @@ final class Divi_Powers_Divi_Integration {
 			)
 		);
 
+		$divider_dependencies = array();
+		if ( $this->plugin->is_power_enabled( 'custom_dividers' ) ) {
+			$divider_dependencies[] = 'divi-powers-custom-dividers';
+			add_action( 'divi_visual_builder_assets_after_enqueue_app_window_scripts', array( self::class, 'configure_dividers_builder' ) );
+			\ET\Builder\VisualBuilder\Assets\PackageBuildManager::register_package_build(
+				array(
+					'name'    => 'divi-powers-custom-dividers',
+					'version' => DIVI_POWERS_VERSION,
+					'script'  => array(
+						'src'                => DIVI_POWERS_URL . 'assets/js/custom-dividers.js',
+						'deps'               => array(),
+						'enqueue_top_window' => false,
+						'enqueue_app_window' => true,
+						'args'               => array( 'in_footer' => false ),
+					),
+				)
+			);
+		}
+
 		\ET\Builder\VisualBuilder\Assets\PackageBuildManager::register_package_build(
 			array(
 				'name'    => 'divi-powers-builder',
 				'version' => DIVI_POWERS_VERSION,
 				'script'  => array(
 					'src'                => DIVI_POWERS_URL . 'assets/js/divi-builder.js',
-					'deps'               => array(
+					'deps'               => array_merge( $divider_dependencies, array(
 						'divi-powers-confirmation-dialog',
 						'lodash',
 						'divi-modal-library',
@@ -128,7 +152,7 @@ final class Divi_Powers_Divi_Integration {
 						'divi-vendor-wp-hooks',
 						'divi-vendor-wp-element',
 						'wp-i18n',
-					),
+					) ),
 					'enqueue_top_window' => false,
 					'enqueue_app_window' => true,
 					'args'               => array(
@@ -320,6 +344,7 @@ final class Divi_Powers_Divi_Integration {
 		}
 
 		$module_wrapper = $this->decorate_text_accents( $module_wrapper, $attrs );
+		$module_wrapper = $this->decorate_custom_dividers( $module_wrapper, $attrs );
 
 		if ( $this->is_non_public_render_request() ) {
 			if ( $this->plugin->is_power_enabled( 'motion_3d' ) ) {
@@ -425,6 +450,8 @@ final class Divi_Powers_Divi_Integration {
 		}
 
 		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+
+		$block_content = $this->decorate_custom_dividers( $block_content, $attrs );
 
 		if ( 'divi/text' === $block_name ) {
 			$block_content = $this->decorate_text_accents( $block_content, $attrs );
@@ -586,6 +613,10 @@ final class Divi_Powers_Divi_Integration {
 	 * @return void
 	 */
 	private function enqueue_frontend_asset_handles() {
+		if ( $this->plugin->is_power_enabled( 'custom_dividers' ) ) {
+			self::enqueue_divider_assets();
+		}
+
 		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
 			$this->enqueue_text_accents_style();
 			wp_enqueue_script( 'divi-powers-text-accents', DIVI_POWERS_URL . 'assets/js/text-accents.js', array(), DIVI_POWERS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -1351,7 +1382,7 @@ final class Divi_Powers_Divi_Integration {
 				}
 			}
 
-			foreach ( array( 'enabled', 'dismissResetEnabled', 'triggerPowerId', 'triggerStartHidden', 'triggerScrollOnShow', 'triggerClickAction', 'triggerEvent', 'triggerTargetPowerId', 'modalPresentation', 'floatingPlacement', 'autoTriggerEnabled', 'contentToggleEnabled', 'contentSwitcherMode', 'contentGroupId', 'motion3dEnabled', 'mediaScrollerEnabled', 'mailchimpTagsEnabled', 'textAccentsEnabled' ) as $known_key ) {
+			foreach ( array( 'enabled', 'dismissResetEnabled', 'triggerPowerId', 'triggerStartHidden', 'triggerScrollOnShow', 'triggerClickAction', 'triggerEvent', 'triggerTargetPowerId', 'modalPresentation', 'floatingPlacement', 'autoTriggerEnabled', 'contentToggleEnabled', 'contentSwitcherMode', 'contentGroupId', 'motion3dEnabled', 'mediaScrollerEnabled', 'mailchimpTagsEnabled', 'textAccentsEnabled', 'dividerTopShape', 'dividerBottomShape' ) as $known_key ) {
 				if ( array_key_exists( $known_key, $candidate ) ) {
 					return $candidate;
 				}
@@ -1361,6 +1392,70 @@ final class Divi_Powers_Divi_Integration {
 		return array();
 	}
 
+
+	/** Supply the same shape catalog to each script before it evaluates. */
+	private static function divider_catalog_script() {
+		static $script = null;
+		if ( null === $script ) {
+			$path   = DIVI_POWERS_PATH . 'assets/custom-divider-shapes.json';
+			$json   = is_readable( $path ) ? file_get_contents( $path ) : false;
+			$shapes = is_string( $json ) ? json_decode( $json, true ) : null;
+			$script = 'window.diviPowersDividerShapes = ' . wp_json_encode( is_array( $shapes ) ? $shapes : array() ) . ';';
+		}
+		return $script;
+	}
+
+	public static function configure_dividers_builder() {
+		$catalog = self::divider_catalog_script();
+		wp_add_inline_script( 'divi-powers-custom-dividers', $catalog, 'before' );
+		wp_add_inline_script( 'divi-powers-builder', $catalog, 'before' );
+	}
+
+	public static function enqueue_divider_styles() {
+		wp_enqueue_style( 'divi-powers-custom-divider-shapes', DIVI_POWERS_URL . 'assets/css/custom-divider-shapes.css', array(), DIVI_POWERS_VERSION );
+		wp_enqueue_style( 'divi-powers-custom-dividers', DIVI_POWERS_URL . 'assets/css/custom-dividers.css', array( 'divi-powers-custom-divider-shapes' ), DIVI_POWERS_VERSION );
+	}
+
+	public static function enqueue_divider_assets() {
+		self::enqueue_divider_styles();
+		wp_enqueue_script( 'divi-powers-custom-dividers', DIVI_POWERS_URL . 'assets/js/custom-dividers.js', array(), DIVI_POWERS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( ! wp_scripts()->get_data( 'divi-powers-custom-dividers', 'before' ) ) {
+			wp_add_inline_script( 'divi-powers-custom-dividers', self::divider_catalog_script(), 'before' );
+		}
+	}
+
+	private function decorate_custom_dividers( $html, $attrs ) {
+		if ( ! $this->plugin->is_power_enabled( 'custom_dividers' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+
+		$value  = $this->get_power_value( $attrs );
+		$config = array();
+		foreach ( array( 'top', 'bottom' ) as $edge ) {
+			$prefix = 'divider' . ucfirst( $edge );
+			$shape  = $value[ $prefix . 'Shape' ] ?? '';
+			if ( ! is_string( $shape ) || '' === $shape || 'none' === $shape ) {
+				continue;
+			}
+			foreach ( array( 'shape', 'color', 'width', 'height', 'offset', 'flip' ) as $key ) {
+				$setting = $value[ $prefix . ucfirst( $key ) ] ?? '';
+				if ( is_scalar( $setting ) ) {
+					$config[ $edge ][ $key ] = (string) $setting;
+				}
+			}
+		}
+
+		if ( ! $config ) {
+			return $html;
+		}
+
+		$processor = new WP_HTML_Tag_Processor( $html );
+		if ( ! $processor->next_tag() || $processor->get_attribute( 'data-dp-dividers' ) ) {
+			return $html;
+		}
+		$processor->set_attribute( 'data-dp-dividers', wp_json_encode( $config ) );
+		return $processor->get_updated_html();
+	}
 
 	/** Add accent settings to the outer wrapper without changing the editable text. */
 	private function decorate_text_accents( $html, $attrs ) {

@@ -3,7 +3,7 @@
  * Plugin Name: 5D Powers for Divi
  * Plugin URI:  https://divipowers.com
  * Description: Build richer Divi 5 sites with native interactions, AI assistant connections, checkout tools, and basic funnels.
- * Version:     0.23.12
+ * Version:     0.23.13
  * Author:      5D Creations
  * Text Domain: 5d-powers-for-divi
  * Requires at least: 6.5
@@ -23,7 +23,7 @@ if ( defined( 'DIVI_POWERS_VERSION' ) ) {
 	return;
 }
 
-define( 'DIVI_POWERS_VERSION', '0.23.12' );
+define( 'DIVI_POWERS_VERSION', '0.23.13' );
 define( 'DIVI_POWERS_EDITION', 'lite' );
 define( 'FIVEDP_RECORD_TYPES', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- FIVEDP is the shared Lite/Pro compatibility prefix.
 define( 'DIVI_POWERS_FILE', __FILE__ );
@@ -47,6 +47,8 @@ require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-native-layouts.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-admin.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-admin-utilities.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-site-utilities.php';
+require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-password-screen.php';
+Divi_Powers_Password_Screen::register();
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-support.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-onboarding.php';
 require_once DIVI_POWERS_PATH . 'includes/class-divi-powers-power-map.php';

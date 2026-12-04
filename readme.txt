@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.12
+Stable tag: 0.23.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 
 = Layouts and building tools =
 
+* **Custom Dividers** — add a divider to the top or bottom of a Divi 5 section, row, column, or module.
 * **Design Library** — browse 37 bundled Divi 5 pages, sections, rows, and modules, preview them, and add them directly to the native Divi Library. Coordinated interaction IDs remain connected when a design is inserted.
 * **Visual Builder Hub** — open Divi Powers from the Divi 5 Visual Builder to review element connections, use Power Map, and connect an AI assistant. Optional Builder AI remains available for existing users.
 * **Builder AI** — connect your own OpenAI API key and request a full page, new section, or selected-element revision from written instructions. The proposal is validated and staged for review; applying it requires the exact approval phrase and creates a WordPress revision with rollback protection.
@@ -52,6 +53,11 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 * **Auto-hide Admin Bar** — collapse the front-end WordPress admin bar to a small edge and reveal it on hover or keyboard focus.
 * **Duplicate Content** — add a protected Duplicate action for posts, pages, and public custom post types when the current user has permission.
 * **Online Design and AI Model Catalogs** — optionally retrieve current public design downloads and approved model information. Both online catalogs are disabled by default; the bundled designs and model definitions remain available.
+
+= Migrate from Divi Hacks =
+
+* **Divi Hacks Migrator** — scan saved layouts, templates, menus, and settings. Review each detected hack, carry over supported legacy styles, or follow a guide to recreate the behavior.
+* **Password Screen** — style the existing WordPress page password form. WordPress continues to validate the page password.
 
 = What Pro adds =
 
@@ -134,6 +140,11 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.13 =
+* Added the Divi Hacks Migrator with a guided scan, affected locations, and feature-specific migration actions.
+* Added opt-in compatibility styles for supported legacy classes, including Custom Dividers.
+* Added native Divi 5 Custom Dividers and styling for the WordPress page password form.
 
 = 0.23.12 =
 * Added Text Accents for inline gradients, hand-drawn underlines, marker highlights, outlines, and circles.

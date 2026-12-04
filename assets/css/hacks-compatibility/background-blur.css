@@ -1,0 +1,52 @@
+/* Match the six Divi Hacks blur levels on the background layer only. */
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur1 {
+	--dp-hacks-blur: 2px;
+	--dp-hacks-blur-scale: 1.02;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur2 {
+	--dp-hacks-blur: 5px;
+	--dp-hacks-blur-scale: 1.05;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur3 {
+	--dp-hacks-blur: 10px;
+	--dp-hacks-blur-scale: 1.1;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur4 {
+	--dp-hacks-blur: 25px;
+	--dp-hacks-blur-scale: 1.2;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur5 {
+	--dp-hacks-blur: 50px;
+	--dp-hacks-blur-scale: 1.3;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) .blur6 {
+	--dp-hacks-blur: 100px;
+	--dp-hacks-blur-scale: 1.4;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) :is(.blur1, .blur2, .blur3, .blur4, .blur5, .blur6) {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) :is(.blur1, .blur2, .blur3, .blur4, .blur5, .blur6) > :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap) > :is(.et-pb-parallax-background, .et_parallax_bg) {
+	filter: blur(var(--dp-hacks-blur));
+}
+
+body.dp-hacks-css-background-blur:not(.divi-hacks-blur-bg) :is(.blur1, .blur2, .blur3, .blur4, .blur5, .blur6):not(:has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)))::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: inherit;
+	filter: blur(var(--dp-hacks-blur));
+	transform: scale(var(--dp-hacks-blur-scale));
+	pointer-events: none;
+}

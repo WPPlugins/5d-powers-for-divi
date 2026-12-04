@@ -1,0 +1,8387 @@
+{
+  "settings": [
+    "dh-404-page",
+    "dh-archive-page",
+    "dh-author-page",
+    "dh-author-page-info",
+    "dh-category-page",
+    "dh-category-page-info",
+    "dh-cptarchive-page",
+    "dh-cptarchive-page-info",
+    "dh-login-page",
+    "dh-maintenance-mode-page",
+    "dh-search-page",
+    "dh-tag-page",
+    "dh-tag-page-info",
+    "dh_404_enabler_switch",
+    "dh_add-links",
+    "dh_admin-dashboard-custom-css",
+    "dh_adminbar-theme-builder",
+    "dh_animate-anything",
+    "dh_app-mobile-header",
+    "dh_archive-grid",
+    "dh_archive_enabler_switch",
+    "dh_author-archive",
+    "dh_author_enabler_switch",
+    "dh_autohide-admin-bar",
+    "dh_bg-effects",
+    "dh_blog-styles",
+    "dh_blur-parallax-bg",
+    "dh_blurb-effects",
+    "dh_blurb-styles",
+    "dh_body_font_weight",
+    "dh_button_border_width",
+    "dh_category-archive",
+    "dh_category_enabler_switch",
+    "dh_class-space",
+    "dh_closeable-elements",
+    "dh_collapse-mobile-submenus",
+    "dh_cpt-archive",
+    "dh_cptarchive_enabler_switch",
+    "dh_current-user-shortcodes",
+    "dh_custom-dividers",
+    "dh_custom-dropdowns",
+    "dh_custom-footer",
+    "dh_custom-menu-styles",
+    "dh_custom-menus",
+    "dh_custom-reveals",
+    "dh_custom-svgs",
+    "dh_custom-tab-alignment",
+    "dh_custom-tables",
+    "dh_custom_h1",
+    "dh_custom_h2",
+    "dh_custom_h3",
+    "dh_custom_h4",
+    "dh_custom_h5",
+    "dh_custom_h6",
+    "dh_custom_heading_fonts",
+    "dh_custom_icon_enabler_switch",
+    "dh_custom_logo_text",
+    "dh_custom_menu_animations",
+    "dh_custom_mobile_menu",
+    "dh_custom_preloader_bg_css",
+    "dh_custom_preloader_icon",
+    "dh_custom_text_logo_css",
+    "dh_custom_text_logo_css_hover",
+    "dh_desktop_styles",
+    "dh_device-classes",
+    "dh_device-specific-alignment",
+    "dh_dh-shortcode",
+    "dh_dim-controls",
+    "dh_disable_default_menu_hover",
+    "dh_divider-shadows",
+    "dh_docs_menu",
+    "dh_dropdown_icon_color",
+    "dh_duplicate-items",
+    "dh_duplication_switch",
+    "dh_edit_in_vb_switch",
+    "dh_element-shapes",
+    "dh_equal-height",
+    "dh_exit_popup_animation",
+    "dh_exit_popup_enabler_switch",
+    "dh_exit_popup_expire_in",
+    "dh_exit_popup_layout",
+    "dh_exit_popup_overlay_color",
+    "dh_featimage_switch",
+    "dh_fixed-header",
+    "dh_font-awesome-icons",
+    "dh_footer-on-bottom",
+    "dh_footer_bg",
+    "dh_footer_bottom_bar_alignment",
+    "dh_footer_link_divider",
+    "dh_footer_link_one_open",
+    "dh_footer_link_one_url",
+    "dh_footer_link_two_open",
+    "dh_footer_link_two_url",
+    "dh_footer_links_before_link_one",
+    "dh_footer_links_before_link_two",
+    "dh_footer_links_copyright",
+    "dh_footer_links_enabler_switch",
+    "dh_footer_links_link_one",
+    "dh_footer_links_link_two",
+    "dh_footer_menu_bar_alignment",
+    "dh_footer_menu_bar_bg",
+    "dh_footer_menu_bar_bg_position",
+    "dh_footer_menu_bar_bg_repeat",
+    "dh_footer_menu_bar_bg_size",
+    "dh_footer_menu_bar_current_item_color",
+    "dh_footer_menu_bar_gradient_1",
+    "dh_footer_menu_bar_gradient_2",
+    "dh_footer_menu_bar_gradient_direction",
+    "dh_footer_menu_bar_icon_color",
+    "dh_footer_menu_bar_nav_icon_size",
+    "dh_fourohfour-page",
+    "dh_full-height-section",
+    "dh_full-width-archive",
+    "dh_full-width-posts",
+    "dh_gradient-overlay-parallax",
+    "dh_h1_color",
+    "dh_h2_color",
+    "dh_h3_color",
+    "dh_h4_color",
+    "dh_h5_color",
+    "dh_h6_color",
+    "dh_header_bg",
+    "dh_header_gradient_direction",
+    "dh_helpful_links_switch",
+    "dh_hide-show",
+    "dh_hover-animations",
+    "dh_image-shapes",
+    "dh_import_fonts",
+    "dh_instagram-filters",
+    "dh_lightbox-anything",
+    "dh_login-page",
+    "dh_login_bg_color",
+    "dh_login_bg_image",
+    "dh_login_bg_size",
+    "dh_login_button_bg",
+    "dh_login_button_border",
+    "dh_login_button_color",
+    "dh_login_button_hover_bg",
+    "dh_login_button_hover_border",
+    "dh_login_custom_css",
+    "dh_login_enabler_switch",
+    "dh_login_field_bg",
+    "dh_login_field_color",
+    "dh_login_field_label",
+    "dh_login_form_bg_color",
+    "dh_login_form_bg_image",
+    "dh_login_label_custom_css",
+    "dh_login_logo",
+    "dh_login_style",
+    "dh_login_text_color",
+    "dh_login_text_color_hover",
+    "dh_login_text_field_custom_css",
+    "dh_logo_bg_color",
+    "dh_logo_height",
+    "dh_logo_padding",
+    "dh_logo_styles",
+    "dh_main_header_bg_position",
+    "dh_main_header_bg_repeat",
+    "dh_main_header_bg_size",
+    "dh_main_header_gradient_1",
+    "dh_main_header_gradient_2",
+    "dh_maintenance-mode",
+    "dh_maintenance_mode_enabler_switch",
+    "dh_maintenance_mode_login_link",
+    "dh_menu_animation_accent_color",
+    "dh_mh_current_page_styles",
+    "dh_mh_dropdown_hover_styles",
+    "dh_mh_dropdown_parent_styles",
+    "dh_mh_hover_styles",
+    "dh_mobile-backend",
+    "dh_mobile-reverse",
+    "dh_mobile_cart_icon",
+    "dh_mobile_closed_toggle_icon",
+    "dh_mobile_menu_bg",
+    "dh_mobile_menu_current",
+    "dh_mobile_menu_gradient_1",
+    "dh_mobile_menu_gradient_2",
+    "dh_mobile_menu_gradient_direction",
+    "dh_mobile_menu_letter_spacing",
+    "dh_mobile_menu_line_height",
+    "dh_mobile_menu_submenu_line_height",
+    "dh_mobile_menu_text",
+    "dh_mobile_open_toggle_icon",
+    "dh_mobile_styles",
+    "dh_mobile_submenu_bg_color",
+    "dh_module-styles",
+    "dh_nav-columns",
+    "dh_nav_columns_left_padding",
+    "dh_nav_columns_line_height",
+    "dh_nav_columns_right_padding",
+    "dh_nav_columns_text_align",
+    "dh_nav_columns_width",
+    "dh_nav_icon_size",
+    "dh_new-insta-gradient",
+    "dh_open-links",
+    "dh_page-by-page",
+    "dh_page-code",
+    "dh_page_exit_popup_enabler_switch",
+    "dh_parallax",
+    "dh_parallax-mobile",
+    "dh_password-protected",
+    "dh_phone_styles",
+    "dh_popups",
+    "dh_post-it-shadow",
+    "dh_posts-archive",
+    "dh_preloader",
+    "dh_preloader_animation_speed",
+    "dh_preloader_bg_color",
+    "dh_preloader_enabler_switch",
+    "dh_preloader_icon",
+    "dh_preloader_icon_color",
+    "dh_preloader_in_animation",
+    "dh_preloader_out_animation",
+    "dh_primary_dropdown_line_height",
+    "dh_primary_dropdown_link_color",
+    "dh_primary_dropdown_width",
+    "dh_psecondary_dropdown_link_color",
+    "dh_reveal-custom-footer",
+    "dh_reveal-main-footer",
+    "dh_row-layouts",
+    "dh_rss-replace-instagram",
+    "dh_scrollbar_bg_color",
+    "dh_scrollbar_custom_css",
+    "dh_scrollbar_width",
+    "dh_scrollbars",
+    "dh_scrollbars_enabler_switch",
+    "dh_search-archive",
+    "dh_search_enabler_switch",
+    "dh_secondary_current_item_color",
+    "dh_secondary_dropdown_line_height",
+    "dh_secondary_dropdown_link_color",
+    "dh_secondary_dropdown_width",
+    "dh_secondary_header_bg",
+    "dh_secondary_header_bg_position",
+    "dh_secondary_header_bg_repeat",
+    "dh_secondary_header_bg_size",
+    "dh_secondary_header_gradient_1",
+    "dh_secondary_header_gradient_2",
+    "dh_secondary_header_gradient_direction",
+    "dh_secondary_nav_columns_left_padding",
+    "dh_secondary_nav_columns_line_height",
+    "dh_secondary_nav_columns_right_padding",
+    "dh_secondary_nav_columns_text_align",
+    "dh_secondary_nav_columns_width",
+    "dh_secondary_nav_icon_size",
+    "dh_sh_dropdown_hover_styles",
+    "dh_sh_hover_styles",
+    "dh_shortcode_switch",
+    "dh_show-hovres-buttons",
+    "dh_showhidecontent",
+    "dh_sidebar-shadow",
+    "dh_stacked-login",
+    "dh_sticky",
+    "dh_sticky_column_offset_desktop",
+    "dh_sticky_column_offset_mobile",
+    "dh_sticky_element_offset_desktop",
+    "dh_sticky_element_offset_mobile",
+    "dh_sticky_row_offset_desktop",
+    "dh_sticky_row_offset_mobile",
+    "dh_sticky_section_offset_desktop",
+    "dh_sticky_section_offset_mobile",
+    "dh_svg-uploads",
+    "dh_tablet_styles",
+    "dh_tag-archive",
+    "dh_tag_enabler_switch",
+    "dh_testimonial-styles",
+    "dh_text-styles",
+    "dh_text_logo_alignment",
+    "dh_text_logo_classes",
+    "dh_text_logo_enabler_switch",
+    "dh_text_logo_font",
+    "dh_text_logo_font_size",
+    "dh_text_logo_height",
+    "dh_text_logo_text_color",
+    "dh_text_logo_text_color_hover",
+    "dh_text_logo_width",
+    "dh_text_logo_width_unit",
+    "dh_th_current_page_styles",
+    "dh_th_dropdown_parent_styles",
+    "dh_theme-options",
+    "dh_tooltips",
+    "dh_top_header_dropdown_icon_color",
+    "dh_top_header_menu_bar_icon_color",
+    "dh_top_icon_color",
+    "dh_tracker_bg_color",
+    "dh_tracker_border_radius",
+    "dh_tracker_custom_css",
+    "dh_user-classes",
+    "dh_user_body_classes_switch",
+    "dh_vb-link",
+    "dh_vb-module-hover",
+    "dh_vertical-center-module",
+    "dh_vertical-center-row",
+    "dh_vertical-center-section",
+    "dh_white_label_switch",
+    "dh_white_label_text",
+    "dh_whitelabel",
+    "dh_wider-popup",
+    "dh_wrap-shortcodes",
+    "dh_{$key}"
+  ],
+  "classes": [
+    "arrow-bottom-onbottom",
+    "arrow-bottom-ontop",
+    "arrow-top-onbottom",
+    "arrow-top-ontop",
+    "arrow2-bottom-onbottom",
+    "arrow2-bottom-ontop",
+    "arrow2-top-onbottom",
+    "arrow2-top-ontop",
+    "arrow3-bottom-onbottom",
+    "arrow3-bottom-ontop",
+    "arrow3-top-onbottom",
+    "arrow3-top-ontop",
+    "asymmetric-bottom-onbottom",
+    "asymmetric-bottom-ontop",
+    "asymmetric-top-onbottom",
+    "asymmetric-top-ontop",
+    "asymmetric2-bottom-onbottom",
+    "asymmetric2-bottom-ontop",
+    "asymmetric2-top-onbottom",
+    "asymmetric2-top-ontop",
+    "asymmetric3-bottom-onbottom",
+    "asymmetric3-bottom-ontop",
+    "asymmetric3-top-onbottom",
+    "asymmetric3-top-ontop",
+    "asymmetric4-bottom-onbottom",
+    "asymmetric4-bottom-ontop",
+    "asymmetric4-top-onbottom",
+    "asymmetric4-top-ontop",
+    "book-bottom-onbottom",
+    "book-bottom-ontop",
+    "book-top-onbottom",
+    "book-top-ontop",
+    "bottom-flip-x",
+    "bottom-flip-xy",
+    "bottom-flip-y",
+    "bumps-bottom-onbottom",
+    "bumps-bottom-ontop",
+    "bumps-top-onbottom",
+    "bumps-top-ontop",
+    "castle-bottom-onbottom",
+    "castle-bottom-ontop",
+    "castle-top-onbottom",
+    "castle-top-ontop",
+    "checkers-bottom-onbottom",
+    "checkers-bottom-ontop",
+    "checkers-top-onbottom",
+    "checkers-top-ontop",
+    "clouds-bottom-onbottom",
+    "clouds-bottom-ontop",
+    "clouds-top-onbottom",
+    "clouds-top-ontop",
+    "clouds2-bottom-onbottom",
+    "clouds2-bottom-ontop",
+    "clouds2-top-onbottom",
+    "clouds2-top-ontop",
+    "clouds3-bottom-onbottom",
+    "clouds3-bottom-ontop",
+    "clouds3-top-onbottom",
+    "clouds3-top-ontop",
+    "clouds4-bottom-onbottom",
+    "clouds4-bottom-ontop",
+    "clouds4-top-onbottom",
+    "clouds4-top-ontop",
+    "corners-bottom-onbottom",
+    "corners-bottom-ontop",
+    "corners-top-onbottom",
+    "corners-top-ontop",
+    "curve-bottom-onbottom",
+    "curve-bottom-ontop",
+    "curve-top-onbottom",
+    "curve-top-ontop",
+    "curve2-bottom-onbottom",
+    "curve2-bottom-ontop",
+    "curve2-top-onbottom",
+    "curve2-top-ontop",
+    "dh-admin-css",
+    "dh-bottom-divider-arrow-bottom",
+    "dh-bottom-divider-arrow-top",
+    "dh-bottom-divider-asymmetric-bottom",
+    "dh-bottom-divider-asymmetric-top",
+    "dh-bottom-divider-book-bottom",
+    "dh-bottom-divider-book-top",
+    "dh-bottom-divider-bumps-bottom",
+    "dh-bottom-divider-bumps-top",
+    "dh-bottom-divider-castle-bottom",
+    "dh-bottom-divider-castle-top",
+    "dh-bottom-divider-checkers-bottom",
+    "dh-bottom-divider-checkers-top",
+    "dh-bottom-divider-clouds-bottom",
+    "dh-bottom-divider-clouds-top",
+    "dh-bottom-divider-corners-bottom",
+    "dh-bottom-divider-corners-top",
+    "dh-bottom-divider-curve-bottom",
+    "dh-bottom-divider-curve-top",
+    "dh-bottom-divider-fade-bottom",
+    "dh-bottom-divider-fade-top",
+    "dh-bottom-divider-graph-bottom",
+    "dh-bottom-divider-graph-top",
+    "dh-bottom-divider-lines-bottom",
+    "dh-bottom-divider-lines-top",
+    "dh-bottom-divider-mountains-bottom",
+    "dh-bottom-divider-mountains-top",
+    "dh-bottom-divider-points-bottom",
+    "dh-bottom-divider-points-top",
+    "dh-bottom-divider-ramp-bottom",
+    "dh-bottom-divider-ramp-top",
+    "dh-bottom-divider-slant-bottom",
+    "dh-bottom-divider-slant-top",
+    "dh-bottom-divider-torn",
+    "dh-bottom-divider-triangle-bottom",
+    "dh-bottom-divider-triangle-top",
+    "dh-bottom-divider-wave-bottom",
+    "dh-bottom-divider-wave-top",
+    "dh-bottom-divider-waves-bottom",
+    "dh-bottom-divider-waves-top",
+    "dh-bottom-divider-zigzag-bottom",
+    "dh-bottom-divider-zigzag-top",
+    "dh-custom-svg",
+    "dh-excerpt",
+    "dh-fullwidth-post",
+    "dh-shortcode-avatar",
+    "dh-sidebar",
+    "dh-spinner",
+    "dh-top-divider-arrow-bottom",
+    "dh-top-divider-arrow-top",
+    "dh-top-divider-asymmetric-bottom",
+    "dh-top-divider-asymmetric-top",
+    "dh-top-divider-book-bottom",
+    "dh-top-divider-book-top",
+    "dh-top-divider-bumps-bottom",
+    "dh-top-divider-bumps-top",
+    "dh-top-divider-castle-bottom",
+    "dh-top-divider-castle-top",
+    "dh-top-divider-checkers-bottom",
+    "dh-top-divider-checkers-top",
+    "dh-top-divider-clouds-bottom",
+    "dh-top-divider-clouds-top",
+    "dh-top-divider-corners-bottom",
+    "dh-top-divider-corners-top",
+    "dh-top-divider-curve-bottom",
+    "dh-top-divider-curve-top",
+    "dh-top-divider-fade-bottom",
+    "dh-top-divider-fade-top",
+    "dh-top-divider-graph-bottom",
+    "dh-top-divider-graph-top",
+    "dh-top-divider-lines-bottom",
+    "dh-top-divider-lines-top",
+    "dh-top-divider-mountains-bottom",
+    "dh-top-divider-mountains-top",
+    "dh-top-divider-points-bottom",
+    "dh-top-divider-points-top",
+    "dh-top-divider-ramp-bottom",
+    "dh-top-divider-ramp-top",
+    "dh-top-divider-slant-bottom",
+    "dh-top-divider-slant-top",
+    "dh-top-divider-torn",
+    "dh-top-divider-triangle-bottom",
+    "dh-top-divider-triangle-top",
+    "dh-top-divider-wave-bottom",
+    "dh-top-divider-wave-top",
+    "dh-top-divider-waves-bottom",
+    "dh-top-divider-waves-top",
+    "dh-top-divider-zigzag-bottom",
+    "dh-top-divider-zigzag-top",
+    "dh_category",
+    "dh_sticky",
+    "divi-hacks-admin-custom-css",
+    "divi-hacks-animate-anything",
+    "divi-hacks-animenu-1",
+    "divi-hacks-animenu-2",
+    "divi-hacks-animenu-3",
+    "divi-hacks-app-mobile-header",
+    "divi-hacks-archive-grid",
+    "divi-hacks-autohide-admin-bar",
+    "divi-hacks-before-header",
+    "divi-hacks-bg-effects",
+    "divi-hacks-blog-style",
+    "divi-hacks-blog-styles",
+    "divi-hacks-blur-bg",
+    "divi-hacks-blurb-effects",
+    "divi-hacks-blurb-styles",
+    "divi-hacks-class-space",
+    "divi-hacks-collapse-mobile-submenus",
+    "divi-hacks-custom-dividers",
+    "divi-hacks-custom-dropdowns",
+    "divi-hacks-custom-footer",
+    "divi-hacks-custom-menus",
+    "divi-hacks-custom-svgs",
+    "divi-hacks-custom-tables",
+    "divi-hacks-custom-tabs",
+    "divi-hacks-device-specific-alignment",
+    "divi-hacks-dim-controls",
+    "divi-hacks-divider-shadows",
+    "divi-hacks-equal-height",
+    "divi-hacks-fixed-mobile-header",
+    "divi-hacks-font-awesome-icons",
+    "divi-hacks-footer-on-bottom",
+    "divi-hacks-full-height",
+    "divi-hacks-full-width-archive",
+    "divi-hacks-full-width-posts",
+    "divi-hacks-gradient-overlay",
+    "divi-hacks-hide-show",
+    "divi-hacks-hover",
+    "divi-hacks-image-shapes",
+    "divi-hacks-insta-gradient",
+    "divi-hacks-instagram-filters",
+    "divi-hacks-mobile-menu-fullscreen",
+    "divi-hacks-mobile-menu-slide-in",
+    "divi-hacks-mobile-parallax",
+    "divi-hacks-mobile-reverse",
+    "divi-hacks-module-styles",
+    "divi-hacks-nav-columns",
+    "divi-hacks-open-links",
+    "divi-hacks-parallax",
+    "divi-hacks-password-protected",
+    "divi-hacks-reveal-custom-footer",
+    "divi-hacks-reveal-main-footer",
+    "divi-hacks-row-layouts",
+    "divi-hacks-rss-insta",
+    "divi-hacks-shapes",
+    "divi-hacks-show-hovres-buttons",
+    "divi-hacks-sidebar-shadow",
+    "divi-hacks-stacked-login",
+    "divi-hacks-sticky",
+    "divi-hacks-testimonial-styles",
+    "divi-hacks-text-styles",
+    "divi-hacks-valign-center",
+    "divi-hacks-vb-module-hover",
+    "divi-hacks-wider-popup",
+    "fade-bottom-onbottom",
+    "fade-bottom-ontop",
+    "fade-top-onbottom",
+    "fade-top-ontop",
+    "graph-bottom-onbottom",
+    "graph-bottom-ontop",
+    "graph-top-onbottom",
+    "graph-top-ontop",
+    "graph2-bottom-onbottom",
+    "graph2-bottom-ontop",
+    "graph2-top-onbottom",
+    "graph2-top-ontop",
+    "graph3-bottom-onbottom",
+    "graph3-bottom-ontop",
+    "graph3-top-onbottom",
+    "graph3-top-ontop",
+    "graph4-bottom-onbottom",
+    "graph4-bottom-ontop",
+    "graph4-top-onbottom",
+    "graph4-top-ontop",
+    "lines-bottom-onbottom",
+    "lines-bottom-ontop",
+    "lines-top-onbottom",
+    "lines-top-ontop",
+    "mountains-bottom-onbottom",
+    "mountains-bottom-ontop",
+    "mountains-top-onbottom",
+    "mountains-top-ontop",
+    "mountains2-bottom-onbottom",
+    "mountains2-bottom-ontop",
+    "mountains2-top-onbottom",
+    "mountains2-top-ontop",
+    "points-bottom-onbottom",
+    "points-bottom-ontop",
+    "points-top-onbottom",
+    "points-top-ontop",
+    "ramp-bottom-onbottom",
+    "ramp-bottom-ontop",
+    "ramp-top-onbottom",
+    "ramp-top-ontop",
+    "ramp2-bottom-onbottom",
+    "ramp2-bottom-ontop",
+    "ramp2-top-onbottom",
+    "ramp2-top-ontop",
+    "slant-bottom-onbottom",
+    "slant-bottom-ontop",
+    "slant-top-onbottom",
+    "slant-top-ontop",
+    "slant2-bottom-onbottom",
+    "slant2-bottom-ontop",
+    "slant2-top-onbottom",
+    "slant2-top-ontop",
+    "top-flip-x",
+    "top-flip-xy",
+    "top-flip-y",
+    "torn-onbottom",
+    "torn-ontop",
+    "triangle-bottom-onbottom",
+    "triangle-bottom-ontop",
+    "triangle-top-onbottom",
+    "triangle-top-ontop",
+    "triangle2-bottom-onbottom",
+    "triangle2-bottom-ontop",
+    "triangle2-top-onbottom",
+    "triangle2-top-ontop",
+    "wave-bottom-onbottom",
+    "wave-bottom-ontop",
+    "wave-top-onbottom",
+    "wave-top-ontop",
+    "wave2-bottom-onbottom",
+    "wave2-bottom-ontop",
+    "wave2-top-onbottom",
+    "wave2-top-ontop",
+    "waves-bottom-onbottom",
+    "waves-bottom-ontop",
+    "waves-top-onbottom",
+    "waves-top-ontop",
+    "waves2-bottom-onbottom",
+    "waves2-bottom-ontop",
+    "waves2-top-onbottom",
+    "waves2-top-ontop",
+    "zigzag-bottom-onbottom",
+    "zigzag-bottom-ontop",
+    "zigzag-top-onbottom",
+    "zigzag-top-ontop"
+  ],
+  "variables": [
+    "--article-background",
+    "--article-border-bottom",
+    "--article-border-left",
+    "--article-border-radius",
+    "--article-border-right",
+    "--article-border-top",
+    "--article-display",
+    "--article-margin",
+    "--article-padding",
+    "--article-shadow",
+    "--article-width",
+    "--background-filter",
+    "--background-hover-filter",
+    "--background-hover-transform",
+    "--background-transform",
+    "--blurb-background",
+    "--bottom-divider-color",
+    "--bottom-divider-height",
+    "--bottom-divider-margin",
+    "--bottom-divider-shadow",
+    "--bottom-divider-width",
+    "--close-button-color",
+    "--close-button-height",
+    "--close-button-shadow",
+    "--close-button-size",
+    "--close-button-width",
+    "--close-icon-color",
+    "--forgot-pass-align",
+    "--icon-color",
+    "--icon-hover-color",
+    "--icon-hover-margin",
+    "--icon-hover-size",
+    "--icon-margin",
+    "--icon-padding-left",
+    "--icon-padding-right",
+    "--icon-size",
+    "--menu-container-background",
+    "--menu-max-width",
+    "--menu-width",
+    "--mob-label-color",
+    "--mob-label-font-family",
+    "--mob-label-font-weight",
+    "--mob-label-max-width",
+    "--mob-label-min-width",
+    "--mob-label-text-align",
+    "--mob-label-width",
+    "--mob-table-background",
+    "--mob-table-border",
+    "--mob-table-border-bottom",
+    "--mob-table-border-left",
+    "--mob-table-border-right",
+    "--mob-table-border-top",
+    "--mob-table-data-background",
+    "--mob-table-data-border",
+    "--mob-table-data-border-bottom",
+    "--mob-table-data-border-left",
+    "--mob-table-data-border-right",
+    "--mob-table-data-border-top",
+    "--mob-table-data-margin",
+    "--mob-table-data-padding",
+    "--mob-table-gradient-end-color",
+    "--mob-table-gradient-start-color",
+    "--mob-table-margin",
+    "--mob-table-padding",
+    "--mob-table-row-background",
+    "--mob-table-row-border",
+    "--mob-table-row-border-bottom",
+    "--mob-table-row-border-left",
+    "--mob-table-row-border-right",
+    "--mob-table-row-border-top",
+    "--mob-table-row-even-background",
+    "--mob-table-row-even-color",
+    "--mob-table-row-gradient-end-color",
+    "--mob-table-row-gradient-start-color",
+    "--mob-table-row-margin",
+    "--mob-table-row-odd-background",
+    "--mob-table-row-odd-color",
+    "--mob-table-row-padding",
+    "--outline-color",
+    "--overlay-background-color",
+    "--postmeta-align",
+    "--postmeta-color",
+    "--postmeta-link-color",
+    "--postmeta-link-decoration",
+    "--postmeta-link-size",
+    "--postmeta-link-transform",
+    "--postmeta-link-weight",
+    "--postmeta-size",
+    "--postmeta-transform",
+    "--postmeta-weight",
+    "--submenu-border-top",
+    "--svg-color",
+    "--table-background",
+    "--table-border",
+    "--table-border-bottom",
+    "--table-border-left",
+    "--table-border-right",
+    "--table-border-top",
+    "--table-column-hover-background",
+    "--table-data-background",
+    "--table-data-border",
+    "--table-data-border-bottom",
+    "--table-data-border-left",
+    "--table-data-border-right",
+    "--table-data-border-top",
+    "--table-data-gradient-end-color",
+    "--table-data-gradient-start-color",
+    "--table-data-margin",
+    "--table-data-padding",
+    "--table-data-vertical-align",
+    "--table-gradient-end-color",
+    "--table-gradient-start-color",
+    "--table-header-background",
+    "--table-header-gradient-end-color",
+    "--table-header-gradient-start-color",
+    "--table-margin",
+    "--table-padding",
+    "--table-row-background",
+    "--table-row-border",
+    "--table-row-border-bottom",
+    "--table-row-border-left",
+    "--table-row-border-right",
+    "--table-row-border-top",
+    "--table-row-even-background",
+    "--table-row-even-color",
+    "--table-row-even-gradient-end-color",
+    "--table-row-even-gradient-start-color",
+    "--table-row-gradient-end-color",
+    "--table-row-gradient-start-color",
+    "--table-row-header-background",
+    "--table-row-header-border",
+    "--table-row-header-border-bottom",
+    "--table-row-header-border-left",
+    "--table-row-header-border-right",
+    "--table-row-header-border-top",
+    "--table-row-hover-background",
+    "--table-row-margin",
+    "--table-row-odd-background",
+    "--table-row-odd-color",
+    "--table-row-odd-gradient-end-color",
+    "--table-row-odd-gradient-start-color",
+    "--table-row-padding",
+    "--top-divider-color",
+    "--top-divider-height",
+    "--top-divider-margin",
+    "--top-divider-shadow",
+    "--top-divider-width",
+    "--transition-duration"
+  ],
+  "shortcodes": [
+    "author-avatar",
+    "author-name",
+    "category-description",
+    "category-title",
+    "cpt-name-plural",
+    "cpt-name-singular",
+    "dh-archive",
+    "dh_content",
+    "dh_module",
+    "posts-found",
+    "search-results",
+    "search-term",
+    "tag-description",
+    "tag-title",
+    "user-avatar",
+    "user-display-name",
+    "user-email",
+    "user-first-name",
+    "user-last-name",
+    "user-username"
+  ],
+  "switches": [
+    {
+      "title": "Wrap Elements in Shortcodes",
+      "option": "dh_wrap-shortcodes",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "E03"
+      ]
+    },
+    {
+      "title": "Stacked Login Form",
+      "option": "dh_stacked-login",
+      "body_class": "divi-hacks-stacked-login",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E04"
+      ]
+    },
+    {
+      "title": "Background Effects",
+      "option": "dh_bg-effects",
+      "body_class": "divi-hacks-bg-effects",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P22"
+      ]
+    },
+    {
+      "title": "Custom SVGs",
+      "option": "dh_custom-svgs",
+      "body_class": "divi-hacks-custom-svgs",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P23"
+      ]
+    },
+    {
+      "title": "Show Admin Bar/Menu on Theme Builder",
+      "option": "dh_adminbar-theme-builder",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P20"
+      ]
+    },
+    {
+      "title": "Custom Menus",
+      "option": "dh_custom-menus",
+      "body_class": "divi-hacks-custom-menus",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P21"
+      ]
+    },
+    {
+      "title": "Closeable Elements",
+      "option": "dh_closeable-elements",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P18"
+      ]
+    },
+    {
+      "title": "Hide/Show Content By Date/Time",
+      "option": "dh_showhidecontent",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P17"
+      ]
+    },
+    {
+      "title": "Dim the Visual Builder Controls",
+      "option": "dh_dim-controls",
+      "body_class": "divi-hacks-dim-controls",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P19"
+      ]
+    },
+    {
+      "title": "Exit Popups",
+      "option": "dh_popups",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P16"
+      ]
+    },
+    {
+      "title": "Per-Page Code",
+      "option": "dh_page-code",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "E05"
+      ]
+    },
+    {
+      "title": "Tooltips",
+      "option": "dh_tooltips",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "E01"
+      ]
+    },
+    {
+      "title": "Custom Scrollbars",
+      "option": "dh_scrollbars",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P24"
+      ]
+    },
+    {
+      "title": "Equal Height Modules",
+      "option": "dh_equal-height",
+      "body_class": "divi-hacks-equal-height",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P25"
+      ]
+    },
+    {
+      "title": "Custom Reveals",
+      "option": "dh_custom-reveals",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "E02"
+      ]
+    },
+    {
+      "title": "Always Show Hover/Responsive Styling Buttons",
+      "option": "dh_show-hovres-buttons",
+      "body_class": "divi-hacks-show-hovres-buttons",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E06"
+      ]
+    },
+    {
+      "title": "Add Featured Image column to Divi Library",
+      "option": "dh_dh-shortcode",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E07"
+      ]
+    },
+    {
+      "title": "Custom Search Results",
+      "option": "dh_search-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E08"
+      ]
+    },
+    {
+      "title": "Custom Author Archives",
+      "option": "dh_author-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E09"
+      ]
+    },
+    {
+      "title": "Custom Post Types Archives",
+      "option": "dh_cpt-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E10"
+      ]
+    },
+    {
+      "title": "Custom Tag Archives",
+      "option": "dh_tag-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E11"
+      ]
+    },
+    {
+      "title": "Custom Category Archives",
+      "option": "dh_category-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E12"
+      ]
+    },
+    {
+      "title": "Custom Default Posts Archives",
+      "option": "dh_posts-archive",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E13"
+      ]
+    },
+    {
+      "title": "Preloader",
+      "option": "dh_preloader",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E14"
+      ]
+    },
+    {
+      "title": "Parallax on Mobile",
+      "option": "dh_parallax-mobile",
+      "body_class": "divi-hacks-mobile-parallax",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P08"
+      ]
+    },
+    {
+      "title": "Parallax Elements",
+      "option": "dh_parallax",
+      "body_class": "divi-hacks-parallax",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P11"
+      ]
+    },
+    {
+      "title": "Open Header/Footer Social Links in new tab",
+      "option": "dh_open-links",
+      "body_class": "divi-hacks-open-links",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P29"
+      ]
+    },
+    {
+      "title": "Custom Dividers",
+      "option": "dh_custom-dividers",
+      "body_class": "divi-hacks-custom-dividers",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P43"
+      ]
+    },
+    {
+      "title": "Wider VB Popup",
+      "option": "dh_wider-popup",
+      "body_class": "divi-hacks-wider-popup",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P12"
+      ]
+    },
+    {
+      "title": "Open Footer Credits and Social Media Links in New Tab",
+      "option": "dh_open-links",
+      "body_class": "divi-hacks-open-links",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P29"
+      ]
+    },
+    {
+      "title": "Better Password Protected Login Screen",
+      "option": "dh_password-protected",
+      "body_class": "divi-hacks-password-protected",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P27"
+      ]
+    },
+    {
+      "title": "Custom Footer",
+      "option": "dh_custom-footer",
+      "body_class": "divi-hacks-custom-footer",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P28"
+      ]
+    },
+    {
+      "title": "Custom Tables",
+      "option": "dh_custom-tables",
+      "body_class": "divi-hacks-custom-tables",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P26"
+      ]
+    },
+    {
+      "title": "Custom Dropdowns",
+      "option": "dh_custom-dropdowns",
+      "body_class": "divi-hacks-custom-dropdowns",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E15"
+      ]
+    },
+    {
+      "title": "White Label",
+      "option": "dh_whitelabel",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P39"
+      ]
+    },
+    {
+      "title": "Space Between Classes",
+      "option": "dh_class-space",
+      "body_class": "divi-hacks-class-space",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P42"
+      ]
+    },
+    {
+      "title": "Device-Specific Alignment",
+      "option": "dh_device-specific-alignment",
+      "body_class": "divi-hacks-device-specific-alignment",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P41"
+      ]
+    },
+    {
+      "title": "Reveal Main Footer",
+      "option": "dh_reveal-main-footer",
+      "body_class": "divi-hacks-reveal-main-footer",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P40"
+      ]
+    },
+    {
+      "title": "Reveal Custom Footer",
+      "option": "dh_reveal-custom-footer",
+      "body_class": "divi-hacks-reveal-custom-footer",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P40"
+      ]
+    },
+    {
+      "title": "Custom Lightboxes",
+      "option": "dh_lightbox-anything",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P06"
+      ]
+    },
+    {
+      "title": "Current User Meta Shortcodes",
+      "option": "dh_current-user-shortcodes",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P09"
+      ]
+    },
+    {
+      "title": "Custom Tabs",
+      "option": "dh_custom-tab-alignment",
+      "body_class": "divi-hacks-custom-tabs",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P15"
+      ]
+    },
+    {
+      "title": "Auto Hide/Show the Admin bar",
+      "option": "dh_autohide-admin-bar",
+      "body_class": "divi-hacks-autohide-admin-bar",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P07"
+      ]
+    },
+    {
+      "title": "Make All Posts full width by default",
+      "option": "dh_full-width-posts",
+      "body_class": "divi-hacks-full-width-posts",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E16"
+      ]
+    },
+    {
+      "title": "Columns in Menu Dropdowns",
+      "option": "dh_nav-columns",
+      "body_class": "divi-hacks-nav-columns",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P65"
+      ]
+    },
+    {
+      "title": "Hide Header/Footer/Logo on Page-by-Page Basis",
+      "option": "dh_page-by-page",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P68"
+      ]
+    },
+    {
+      "title": "Add Font Awesome Icons to Menus and Modules",
+      "option": "dh_font-awesome-icons",
+      "body_class": "divi-hacks-font-awesome-icons",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P38",
+        "P66"
+      ]
+    },
+    {
+      "title": "Custom Login Page",
+      "option": "dh_login-page",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P14"
+      ]
+    },
+    {
+      "title": "Custom 404 Page",
+      "option": "dh_fourohfour-page",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P13"
+      ]
+    },
+    {
+      "title": "Maintenance Mode",
+      "option": "dh_maintenance-mode",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P10"
+      ]
+    },
+    {
+      "title": "Duplicate Pages and Posts",
+      "option": "dh_duplicate-items",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P67"
+      ]
+    },
+    {
+      "title": "Enable SVG Uploads",
+      "option": "dh_svg-uploads",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P69"
+      ]
+    },
+    {
+      "title": "Device-Specific CSS",
+      "option": "dh_device-classes",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P60"
+      ]
+    },
+    {
+      "title": "Current User Body Classes",
+      "option": "dh_user-classes",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E17"
+      ]
+    },
+    {
+      "title": "Section Divider Shadows",
+      "option": "dh_divider-shadows",
+      "body_class": "divi-hacks-divider-shadows",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P63"
+      ]
+    },
+    {
+      "title": "Collapse Mobile Submenus",
+      "option": "dh_collapse-mobile-submenus",
+      "body_class": "divi-hacks-collapse-mobile-submenus",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P59"
+      ]
+    },
+    {
+      "title": "Custom Row Layouts",
+      "option": "dh_row-layouts",
+      "body_class": "divi-hacks-row-layouts",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P01"
+      ]
+    },
+    {
+      "title": "Divi Theme Options Tweaks",
+      "option": "dh_theme-options",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P57"
+      ]
+    },
+    {
+      "title": "Open pages in visual builder from your dashboard.",
+      "option": "dh_vb-link",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P44"
+      ]
+    },
+    {
+      "title": "Visual Builder Module Hover",
+      "option": "dh_vb-module-hover",
+      "body_class": "divi-hacks-vb-module-hover",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P62"
+      ]
+    },
+    {
+      "title": "Sticky Element",
+      "option": "dh_sticky",
+      "body_class": "divi-hacks-sticky",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P05"
+      ]
+    },
+    {
+      "title": "Reverse Columns on Mobile",
+      "option": "dh_mobile-reverse",
+      "body_class": "divi-hacks-mobile-reverse",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P30"
+      ]
+    },
+    {
+      "title": "Blurb Effects",
+      "option": "dh_blurb-effects",
+      "body_class": "divi-hacks-blurb-effects",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P53"
+      ]
+    },
+    {
+      "title": "Testimonial Styles",
+      "option": "dh_testimonial-styles",
+      "body_class": "divi-hacks-testimonial-styles",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E18"
+      ]
+    },
+    {
+      "title": "Blurb Styles",
+      "option": "dh_blurb-styles",
+      "body_class": "divi-hacks-blurb-styles",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E19"
+      ]
+    },
+    {
+      "title": "Module Styles",
+      "option": "dh_module-styles",
+      "body_class": "divi-hacks-module-styles",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E20"
+      ]
+    },
+    {
+      "title": "Fixed Mobile Header",
+      "option": "dh_fixed-header",
+      "body_class": "divi-hacks-fixed-mobile-header",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P37"
+      ]
+    },
+    {
+      "title": "Fancy text styles",
+      "option": "dh_text-styles",
+      "body_class": "divi-hacks-text-styles",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P34"
+      ]
+    },
+    {
+      "title": "Elegant sidebar shadow",
+      "option": "dh_sidebar-shadow",
+      "body_class": "divi-hacks-sidebar-shadow",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P49"
+      ]
+    },
+    {
+      "title": "Hide content to logged in/out users and user roles",
+      "option": "dh_hide-show",
+      "body_class": "divi-hacks-hide-show",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P55"
+      ]
+    },
+    {
+      "title": "Custom full-width blog designs",
+      "option": "dh_blog-styles",
+      "body_class": "divi-hacks-blog-styles",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P54"
+      ]
+    },
+    {
+      "title": "Archive Grid",
+      "option": "dh_archive-grid",
+      "body_class": "divi-hacks-archive-grid",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E21"
+      ]
+    },
+    {
+      "title": "Remove Sidebar from Archives",
+      "option": "dh_full-width-archive",
+      "body_class": "divi-hacks-full-width-archive",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E22"
+      ]
+    },
+    {
+      "title": "Make the backend builder mobile friendly",
+      "option": "dh_mobile-backend",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": true,
+      "decisions": [
+        "P61"
+      ]
+    },
+    {
+      "title": "Divi Library Item Shortcode",
+      "option": "dh_dh-shortcode",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P58"
+      ]
+    },
+    {
+      "title": "Add quick links to admin bar",
+      "option": "dh_add-links",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P64"
+      ]
+    },
+    {
+      "title": "Device-Specific CSS",
+      "option": "dh_preloader",
+      "body_class": "",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E23"
+      ]
+    },
+    {
+      "title": "App-Style Header on Mobile",
+      "option": "dh_app-mobile-header",
+      "body_class": "divi-hacks-app-mobile-header",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E24"
+      ]
+    },
+    {
+      "title": "Image shapes",
+      "option": "dh_image-shapes",
+      "body_class": "divi-hacks-image-shapes",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P36"
+      ]
+    },
+    {
+      "title": "Replace RSS icon with Instagram icon in footer",
+      "option": "dh_rss-replace-instagram",
+      "body_class": "divi-hacks-rss-insta",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P45"
+      ]
+    },
+    {
+      "title": "Hover Animations",
+      "option": "dh_hover-animations",
+      "body_class": "divi-hacks-hover",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P51",
+        "E25"
+      ]
+    },
+    {
+      "title": "Module shapes",
+      "option": "dh_element-shapes",
+      "body_class": "divi-hacks-shapes",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P35"
+      ]
+    },
+    {
+      "title": "Parallax Overlays",
+      "option": "dh_gradient-overlay-parallax",
+      "body_class": "divi-hacks-gradient-overlay",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P32"
+      ]
+    },
+    {
+      "title": "New Instagram gradient in social follow modules",
+      "option": "dh_new-insta-gradient",
+      "body_class": "divi-hacks-insta-gradient",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P50"
+      ]
+    },
+    {
+      "title": "Blur background images",
+      "option": "dh_blur-parallax-bg",
+      "body_class": "divi-hacks-blur-bg",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P33"
+      ]
+    },
+    {
+      "title": "Blog grid corner shadows",
+      "option": "dh_post-it-shadow",
+      "body_class": "divi-hacks-blog-style",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E26"
+      ]
+    },
+    {
+      "title": "Footer on Bottom",
+      "option": "dh_footer-on-bottom",
+      "body_class": "divi-hacks-footer-on-bottom",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P04"
+      ]
+    },
+    {
+      "title": "Dynamic Full window height",
+      "option": "dh_full-height-section",
+      "body_class": "divi-hacks-full-height",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P31"
+      ]
+    },
+    {
+      "title": "Vertically Center Modules in Sections, Rows, and Modules",
+      "option": "dh_vertical-center-row",
+      "body_class": "divi-hacks-valign-center",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P02"
+      ]
+    },
+    {
+      "title": "Instagram Filters",
+      "option": "dh_instagram-filters",
+      "body_class": "divi-hacks-instagram-filters",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P48"
+      ]
+    },
+    {
+      "title": "Animate Anything",
+      "option": "dh_animate-anything",
+      "body_class": "divi-hacks-animate-anything",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "P51"
+      ]
+    },
+    {
+      "title": "Admin Dashboard Custom CSS",
+      "option": "dh_admin-dashboard-custom-css",
+      "body_class": "divi-hacks-admin-custom-css",
+      "frontend": true,
+      "auto_on": false,
+      "decisions": [
+        "E27"
+      ]
+    }
+  ],
+  "divider_classes": [
+    "arrow-bottom-onbottom",
+    "arrow-bottom-ontop",
+    "arrow-top-onbottom",
+    "arrow-top-ontop",
+    "arrow2-bottom-onbottom",
+    "arrow2-bottom-ontop",
+    "arrow2-top-onbottom",
+    "arrow2-top-ontop",
+    "arrow3-bottom-onbottom",
+    "arrow3-bottom-ontop",
+    "arrow3-top-onbottom",
+    "arrow3-top-ontop",
+    "asymmetric-bottom-onbottom",
+    "asymmetric-bottom-ontop",
+    "asymmetric-top-onbottom",
+    "asymmetric-top-ontop",
+    "asymmetric2-bottom-onbottom",
+    "asymmetric2-bottom-ontop",
+    "asymmetric2-top-onbottom",
+    "asymmetric2-top-ontop",
+    "asymmetric3-bottom-onbottom",
+    "asymmetric3-bottom-ontop",
+    "asymmetric3-top-onbottom",
+    "asymmetric3-top-ontop",
+    "asymmetric4-bottom-onbottom",
+    "asymmetric4-bottom-ontop",
+    "asymmetric4-top-onbottom",
+    "asymmetric4-top-ontop",
+    "book-bottom-onbottom",
+    "book-bottom-ontop",
+    "book-top-onbottom",
+    "book-top-ontop",
+    "bumps-bottom-onbottom",
+    "bumps-bottom-ontop",
+    "bumps-top-onbottom",
+    "bumps-top-ontop",
+    "castle-bottom-onbottom",
+    "castle-bottom-ontop",
+    "castle-top-onbottom",
+    "castle-top-ontop",
+    "checkers-bottom-onbottom",
+    "checkers-bottom-ontop",
+    "checkers-top-onbottom",
+    "checkers-top-ontop",
+    "clouds-bottom-onbottom",
+    "clouds-bottom-ontop",
+    "clouds-top-onbottom",
+    "clouds-top-ontop",
+    "clouds2-bottom-onbottom",
+    "clouds2-bottom-ontop",
+    "clouds2-top-onbottom",
+    "clouds2-top-ontop",
+    "clouds3-bottom-onbottom",
+    "clouds3-bottom-ontop",
+    "clouds3-top-onbottom",
+    "clouds3-top-ontop",
+    "clouds4-bottom-onbottom",
+    "clouds4-bottom-ontop",
+    "clouds4-top-onbottom",
+    "clouds4-top-ontop",
+    "corners-bottom-onbottom",
+    "corners-bottom-ontop",
+    "corners-top-onbottom",
+    "corners-top-ontop",
+    "curve-bottom-onbottom",
+    "curve-bottom-ontop",
+    "curve-top-onbottom",
+    "curve-top-ontop",
+    "curve2-bottom-onbottom",
+    "curve2-bottom-ontop",
+    "curve2-top-onbottom",
+    "curve2-top-ontop",
+    "dh-bottom-divider-arrow-bottom",
+    "dh-bottom-divider-arrow-top",
+    "dh-bottom-divider-asymmetric-bottom",
+    "dh-bottom-divider-asymmetric-top",
+    "dh-bottom-divider-book-bottom",
+    "dh-bottom-divider-book-top",
+    "dh-bottom-divider-bumps-bottom",
+    "dh-bottom-divider-bumps-top",
+    "dh-bottom-divider-castle-bottom",
+    "dh-bottom-divider-castle-top",
+    "dh-bottom-divider-checkers-bottom",
+    "dh-bottom-divider-checkers-top",
+    "dh-bottom-divider-clouds-bottom",
+    "dh-bottom-divider-clouds-top",
+    "dh-bottom-divider-corners-bottom",
+    "dh-bottom-divider-corners-top",
+    "dh-bottom-divider-curve-bottom",
+    "dh-bottom-divider-curve-top",
+    "dh-bottom-divider-fade-bottom",
+    "dh-bottom-divider-fade-top",
+    "dh-bottom-divider-graph-bottom",
+    "dh-bottom-divider-graph-top",
+    "dh-bottom-divider-lines-bottom",
+    "dh-bottom-divider-lines-top",
+    "dh-bottom-divider-mountains-bottom",
+    "dh-bottom-divider-mountains-top",
+    "dh-bottom-divider-points-bottom",
+    "dh-bottom-divider-points-top",
+    "dh-bottom-divider-ramp-bottom",
+    "dh-bottom-divider-ramp-top",
+    "dh-bottom-divider-slant-bottom",
+    "dh-bottom-divider-slant-top",
+    "dh-bottom-divider-torn",
+    "dh-bottom-divider-triangle-bottom",
+    "dh-bottom-divider-triangle-top",
+    "dh-bottom-divider-wave-bottom",
+    "dh-bottom-divider-wave-top",
+    "dh-bottom-divider-waves-bottom",
+    "dh-bottom-divider-waves-top",
+    "dh-bottom-divider-zigzag-bottom",
+    "dh-bottom-divider-zigzag-top",
+    "dh-top-divider-arrow-bottom",
+    "dh-top-divider-arrow-top",
+    "dh-top-divider-asymmetric-bottom",
+    "dh-top-divider-asymmetric-top",
+    "dh-top-divider-book-bottom",
+    "dh-top-divider-book-top",
+    "dh-top-divider-bumps-bottom",
+    "dh-top-divider-bumps-top",
+    "dh-top-divider-castle-bottom",
+    "dh-top-divider-castle-top",
+    "dh-top-divider-checkers-bottom",
+    "dh-top-divider-checkers-top",
+    "dh-top-divider-clouds-bottom",
+    "dh-top-divider-clouds-top",
+    "dh-top-divider-corners-bottom",
+    "dh-top-divider-corners-top",
+    "dh-top-divider-curve-bottom",
+    "dh-top-divider-curve-top",
+    "dh-top-divider-fade-bottom",
+    "dh-top-divider-fade-top",
+    "dh-top-divider-graph-bottom",
+    "dh-top-divider-graph-top",
+    "dh-top-divider-lines-bottom",
+    "dh-top-divider-lines-top",
+    "dh-top-divider-mountains-bottom",
+    "dh-top-divider-mountains-top",
+    "dh-top-divider-points-bottom",
+    "dh-top-divider-points-top",
+    "dh-top-divider-ramp-bottom",
+    "dh-top-divider-ramp-top",
+    "dh-top-divider-slant-bottom",
+    "dh-top-divider-slant-top",
+    "dh-top-divider-torn",
+    "dh-top-divider-triangle-bottom",
+    "dh-top-divider-triangle-top",
+    "dh-top-divider-wave-bottom",
+    "dh-top-divider-wave-top",
+    "dh-top-divider-waves-bottom",
+    "dh-top-divider-waves-top",
+    "dh-top-divider-zigzag-bottom",
+    "dh-top-divider-zigzag-top",
+    "fade-bottom-onbottom",
+    "fade-bottom-ontop",
+    "fade-top-onbottom",
+    "fade-top-ontop",
+    "graph-bottom-onbottom",
+    "graph-bottom-ontop",
+    "graph-top-onbottom",
+    "graph-top-ontop",
+    "graph2-bottom-onbottom",
+    "graph2-bottom-ontop",
+    "graph2-top-onbottom",
+    "graph2-top-ontop",
+    "graph3-bottom-onbottom",
+    "graph3-bottom-ontop",
+    "graph3-top-onbottom",
+    "graph3-top-ontop",
+    "graph4-bottom-onbottom",
+    "graph4-bottom-ontop",
+    "graph4-top-onbottom",
+    "graph4-top-ontop",
+    "lines-bottom-onbottom",
+    "lines-bottom-ontop",
+    "lines-top-onbottom",
+    "lines-top-ontop",
+    "mountains-bottom-onbottom",
+    "mountains-bottom-ontop",
+    "mountains-top-onbottom",
+    "mountains-top-ontop",
+    "mountains2-bottom-onbottom",
+    "mountains2-bottom-ontop",
+    "mountains2-top-onbottom",
+    "mountains2-top-ontop",
+    "points-bottom-onbottom",
+    "points-bottom-ontop",
+    "points-top-onbottom",
+    "points-top-ontop",
+    "ramp-bottom-onbottom",
+    "ramp-bottom-ontop",
+    "ramp-top-onbottom",
+    "ramp-top-ontop",
+    "ramp2-bottom-onbottom",
+    "ramp2-bottom-ontop",
+    "ramp2-top-onbottom",
+    "ramp2-top-ontop",
+    "slant-bottom-onbottom",
+    "slant-bottom-ontop",
+    "slant-top-onbottom",
+    "slant-top-ontop",
+    "slant2-bottom-onbottom",
+    "slant2-bottom-ontop",
+    "slant2-top-onbottom",
+    "slant2-top-ontop",
+    "torn-onbottom",
+    "torn-ontop",
+    "triangle-bottom-onbottom",
+    "triangle-bottom-ontop",
+    "triangle-top-onbottom",
+    "triangle-top-ontop",
+    "triangle2-bottom-onbottom",
+    "triangle2-bottom-ontop",
+    "triangle2-top-onbottom",
+    "triangle2-top-ontop",
+    "wave-bottom-onbottom",
+    "wave-bottom-ontop",
+    "wave-top-onbottom",
+    "wave-top-ontop",
+    "wave2-bottom-onbottom",
+    "wave2-bottom-ontop",
+    "wave2-top-onbottom",
+    "wave2-top-ontop",
+    "waves-bottom-onbottom",
+    "waves-bottom-ontop",
+    "waves-top-onbottom",
+    "waves-top-ontop",
+    "waves2-bottom-onbottom",
+    "waves2-bottom-ontop",
+    "waves2-top-onbottom",
+    "waves2-top-ontop",
+    "zigzag-bottom-onbottom",
+    "zigzag-bottom-ontop",
+    "zigzag-top-onbottom",
+    "zigzag-top-ontop"
+  ],
+  "documented_classes": {
+    "align-justify": [
+      "custom-tabs"
+    ],
+    "always-visitable": [
+      "mobile-header",
+      "mobile-menu-styles"
+    ],
+    "animate-bounce": [
+      "animations"
+    ],
+    "animate-bounceIn": [
+      "animations"
+    ],
+    "animate-bounceInDown": [
+      "animations"
+    ],
+    "animate-bounceInLeft": [
+      "animations"
+    ],
+    "animate-bounceInRight": [
+      "animations"
+    ],
+    "animate-bounceInUp": [
+      "animations"
+    ],
+    "animate-flash": [
+      "animations"
+    ],
+    "animate-headShake": [
+      "animations"
+    ],
+    "animate-hinge": [
+      "animations"
+    ],
+    "animate-jackInTheBox": [
+      "animations"
+    ],
+    "animate-jello": [
+      "animations"
+    ],
+    "animate-lightSpeedIn": [
+      "animations"
+    ],
+    "animate-pulse": [
+      "animations"
+    ],
+    "animate-rubberBand": [
+      "animations"
+    ],
+    "animate-shake": [
+      "animations"
+    ],
+    "animate-swing": [
+      "animations"
+    ],
+    "animate-tada": [
+      "animations"
+    ],
+    "animate-wobble": [
+      "animations"
+    ],
+    "arrow-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "arrow-top-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow-top-ontop": [
+      "custom-dividers"
+    ],
+    "arrow2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "arrow2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow2-top-ontop": [
+      "custom-dividers"
+    ],
+    "arrow3-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow3-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "arrow3-top-onbottom": [
+      "custom-dividers"
+    ],
+    "arrow3-top-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric-top-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric-top-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric2-top-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric3-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric3-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric3-top-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric3-top-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric4-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric4-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "asymmetric4-top-onbottom": [
+      "custom-dividers"
+    ],
+    "asymmetric4-top-ontop": [
+      "custom-dividers"
+    ],
+    "blur1": [
+      "blur-parallax-backgrounds"
+    ],
+    "blur2": [
+      "blur-parallax-backgrounds"
+    ],
+    "blur3": [
+      "blur-parallax-backgrounds"
+    ],
+    "blur4": [
+      "blur-parallax-backgrounds"
+    ],
+    "blur5": [
+      "blur-parallax-backgrounds"
+    ],
+    "blur6": [
+      "blur-parallax-backgrounds"
+    ],
+    "book-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "book-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "book-top-onbottom": [
+      "custom-dividers"
+    ],
+    "book-top-ontop": [
+      "custom-dividers"
+    ],
+    "bottom-corners-shadow": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "bottom-divider-shadow-10": [
+      "section-divider-shadows"
+    ],
+    "bottom-divider-shadow-10-flip": [
+      "section-divider-shadows"
+    ],
+    "bottom-divider-shadow-3": [
+      "section-divider-shadows"
+    ],
+    "bottom-divider-shadow-3-flip": [
+      "section-divider-shadows"
+    ],
+    "bottom-divider-shadow-5": [
+      "section-divider-shadows"
+    ],
+    "bottom-divider-shadow-5-flip": [
+      "section-divider-shadows"
+    ],
+    "bottom-flip-x": [
+      "custom-dividers"
+    ],
+    "bottom-flip-xy": [
+      "custom-dividers"
+    ],
+    "bottom-flip-y": [
+      "custom-dividers"
+    ],
+    "bottom-left-shadow": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "bottom-right-shadow": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "bumps-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "bumps-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "bumps-top-onbottom": [
+      "custom-dividers"
+    ],
+    "bumps-top-ontop": [
+      "custom-dividers"
+    ],
+    "castle-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "castle-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "castle-top-onbottom": [
+      "custom-dividers"
+    ],
+    "castle-top-ontop": [
+      "custom-dividers"
+    ],
+    "checkers-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "checkers-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "checkers-top-onbottom": [
+      "custom-dividers"
+    ],
+    "checkers-top-ontop": [
+      "custom-dividers"
+    ],
+    "chevron-down": [
+      "module-shapes"
+    ],
+    "chevron-left": [
+      "module-shapes"
+    ],
+    "chevron-right": [
+      "module-shapes"
+    ],
+    "chevron-up": [
+      "module-shapes"
+    ],
+    "circle-blurb": [
+      "other-designs"
+    ],
+    "clouds-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "clouds-top-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds-top-ontop": [
+      "custom-dividers"
+    ],
+    "clouds2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "clouds2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds2-top-ontop": [
+      "custom-dividers"
+    ],
+    "clouds3-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds3-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "clouds3-top-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds3-top-ontop": [
+      "custom-dividers"
+    ],
+    "clouds4-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds4-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "clouds4-top-onbottom": [
+      "custom-dividers"
+    ],
+    "clouds4-top-ontop": [
+      "custom-dividers"
+    ],
+    "corners-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "corners-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "corners-top-onbottom": [
+      "custom-dividers"
+    ],
+    "corners-top-ontop": [
+      "custom-dividers"
+    ],
+    "curve-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "curve-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "curve-top-onbottom": [
+      "custom-dividers"
+    ],
+    "curve-top-ontop": [
+      "custom-dividers"
+    ],
+    "curve2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "curve2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "curve2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "curve2-top-ontop": [
+      "custom-dividers"
+    ],
+    "custom-column-1": [
+      "row-layouts"
+    ],
+    "custom-column-10": [
+      "row-layouts"
+    ],
+    "custom-column-11": [
+      "row-layouts"
+    ],
+    "custom-column-12": [
+      "row-layouts"
+    ],
+    "custom-column-2": [
+      "row-layouts"
+    ],
+    "custom-column-3": [
+      "row-layouts"
+    ],
+    "custom-column-4": [
+      "row-layouts"
+    ],
+    "custom-column-5": [
+      "row-layouts"
+    ],
+    "custom-column-6": [
+      "row-layouts"
+    ],
+    "custom-column-7": [
+      "row-layouts"
+    ],
+    "custom-column-8": [
+      "row-layouts"
+    ],
+    "custom-column-9": [
+      "row-layouts"
+    ],
+    "custom-menu": [
+      "custom-menus"
+    ],
+    "custom-row": [
+      "row-layouts"
+    ],
+    "custom-svg": [
+      "custom-svgs",
+      "image-shapes"
+    ],
+    "custom-table": [
+      "custom-tables"
+    ],
+    "custom-tabs": [
+      "custom-tabs"
+    ],
+    "cutout": [
+      "text-styles"
+    ],
+    "cutout-parallax": [
+      "text-styles"
+    ],
+    "dh-bottom-divider-arrow-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-arrow-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-asymmetric-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-asymmetric-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-book-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-book-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-bumps-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-bumps-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-castle-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-castle-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-checkers-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-checkers-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-clouds-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-clouds-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-corners-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-corners-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-curve-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-curve-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-fade-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-fade-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-graph-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-graph-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-lines-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-lines-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-mountains-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-mountains-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-points-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-points-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-ramp-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-ramp-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-slant-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-slant-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-torn": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-triangle-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-triangle-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-wave-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-wave-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-waves-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-waves-top": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-zigzag-bottom": [
+      "custom-dividers"
+    ],
+    "dh-bottom-divider-zigzag-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-arrow-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-arrow-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-asymmetric-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-asymmetric-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-book-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-book-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-bumps-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-bumps-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-castle-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-castle-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-checkers-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-checkers-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-clouds-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-clouds-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-corners-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-corners-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-curve-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-curve-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-fade-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-fade-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-graph-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-graph-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-lines-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-lines-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-mountains-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-mountains-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-points-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-points-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-ramp-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-ramp-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-slant-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-slant-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-torn": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-triangle-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-triangle-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-wave-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-wave-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-waves-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-waves-top": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-zigzag-bottom": [
+      "custom-dividers"
+    ],
+    "dh-top-divider-zigzag-top": [
+      "custom-dividers"
+    ],
+    "diamond": [
+      "module-shapes"
+    ],
+    "emboss": [
+      "text-styles"
+    ],
+    "equal-1": [
+      "other-alignment"
+    ],
+    "equal-10": [
+      "other-alignment"
+    ],
+    "equal-11": [
+      "other-alignment"
+    ],
+    "equal-12": [
+      "other-alignment"
+    ],
+    "equal-2": [
+      "other-alignment"
+    ],
+    "equal-3": [
+      "other-alignment"
+    ],
+    "equal-4": [
+      "other-alignment"
+    ],
+    "equal-5": [
+      "other-alignment"
+    ],
+    "equal-6": [
+      "other-alignment"
+    ],
+    "equal-7": [
+      "other-alignment"
+    ],
+    "equal-8": [
+      "other-alignment"
+    ],
+    "equal-9": [
+      "other-alignment"
+    ],
+    "event-box": [
+      "other-designs"
+    ],
+    "exit-popup": [
+      "theme-customizations"
+    ],
+    "fa-blurb": [
+      "icon-hacks"
+    ],
+    "fa-button": [
+      "icon-hacks"
+    ],
+    "fa-flip-horizontal": [
+      "icon-hacks"
+    ],
+    "fa-flip-vertical": [
+      "icon-hacks"
+    ],
+    "fa-icon-list": [
+      "icon-hacks"
+    ],
+    "fa-pull-left": [
+      "icon-hacks"
+    ],
+    "fa-pull-right": [
+      "icon-hacks"
+    ],
+    "fa-pulse": [
+      "icon-hacks"
+    ],
+    "fa-rotate-180": [
+      "icon-hacks"
+    ],
+    "fa-rotate-270": [
+      "icon-hacks"
+    ],
+    "fa-rotate-90": [
+      "icon-hacks"
+    ],
+    "fa-spin": [
+      "icon-hacks"
+    ],
+    "fade-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "fade-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "fade-top-onbottom": [
+      "custom-dividers"
+    ],
+    "fade-top-ontop": [
+      "custom-dividers"
+    ],
+    "featured-grid-style": [
+      "blog-styles"
+    ],
+    "filter-1977": [
+      "instagram-filters"
+    ],
+    "filter-aden": [
+      "instagram-filters"
+    ],
+    "filter-amaro": [
+      "instagram-filters"
+    ],
+    "filter-ashby": [
+      "instagram-filters"
+    ],
+    "filter-brannan": [
+      "instagram-filters"
+    ],
+    "filter-brooklyn": [
+      "instagram-filters"
+    ],
+    "filter-charmes": [
+      "instagram-filters"
+    ],
+    "filter-clarendon": [
+      "instagram-filters"
+    ],
+    "filter-crema": [
+      "instagram-filters"
+    ],
+    "filter-dogpatch": [
+      "instagram-filters"
+    ],
+    "filter-earlybird": [
+      "instagram-filters"
+    ],
+    "filter-gingham": [
+      "instagram-filters"
+    ],
+    "filter-ginza": [
+      "instagram-filters"
+    ],
+    "filter-hefe": [
+      "instagram-filters"
+    ],
+    "filter-helena": [
+      "instagram-filters"
+    ],
+    "filter-hudson": [
+      "instagram-filters"
+    ],
+    "filter-inkwell": [
+      "instagram-filters"
+    ],
+    "filter-juno": [
+      "instagram-filters"
+    ],
+    "filter-kelvin": [
+      "instagram-filters"
+    ],
+    "filter-lark": [
+      "instagram-filters"
+    ],
+    "filter-lofi": [
+      "instagram-filters"
+    ],
+    "filter-ludwig": [
+      "instagram-filters"
+    ],
+    "filter-maven": [
+      "instagram-filters"
+    ],
+    "filter-mayfair": [
+      "instagram-filters"
+    ],
+    "filter-moon": [
+      "instagram-filters"
+    ],
+    "filter-nashville": [
+      "instagram-filters"
+    ],
+    "filter-perpetua": [
+      "instagram-filters"
+    ],
+    "filter-poprocket": [
+      "instagram-filters"
+    ],
+    "filter-reyes": [
+      "instagram-filters"
+    ],
+    "filter-rise": [
+      "instagram-filters"
+    ],
+    "filter-sierra": [
+      "instagram-filters"
+    ],
+    "filter-skyline": [
+      "instagram-filters"
+    ],
+    "filter-slumber": [
+      "instagram-filters"
+    ],
+    "filter-stinson": [
+      "instagram-filters"
+    ],
+    "filter-sutro": [
+      "instagram-filters"
+    ],
+    "filter-toaster": [
+      "instagram-filters"
+    ],
+    "filter-valencia": [
+      "instagram-filters"
+    ],
+    "filter-vesper": [
+      "instagram-filters"
+    ],
+    "filter-walden": [
+      "instagram-filters"
+    ],
+    "filter-willow": [
+      "instagram-filters"
+    ],
+    "filter-xpro-ii": [
+      "instagram-filters"
+    ],
+    "fractal": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "frame-border": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "full-height": [
+      "other-alignment"
+    ],
+    "full-height-minus-both-headers": [
+      "other-alignment"
+    ],
+    "full-height-minus-main-footer": [
+      "other-alignment"
+    ],
+    "full-height-minus-main-header": [
+      "other-alignment"
+    ],
+    "full-height-minus-top-header": [
+      "other-alignment"
+    ],
+    "gradient-overlay": [
+      "parallax-overlays"
+    ],
+    "gradient-overlay-reflect": [
+      "parallax-overlays"
+    ],
+    "gradient-overlay-rotate-180": [
+      "parallax-overlays"
+    ],
+    "gradient-overlay-rotate-270": [
+      "parallax-overlays"
+    ],
+    "gradient-overlay-rotate-90": [
+      "parallax-overlays"
+    ],
+    "graph-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "graph-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "graph-top-onbottom": [
+      "custom-dividers"
+    ],
+    "graph-top-ontop": [
+      "custom-dividers"
+    ],
+    "graph2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "graph2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "graph2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "graph2-top-ontop": [
+      "custom-dividers"
+    ],
+    "graph3-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "graph3-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "graph3-top-onbottom": [
+      "custom-dividers"
+    ],
+    "graph3-top-ontop": [
+      "custom-dividers"
+    ],
+    "graph4-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "graph4-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "graph4-top-onbottom": [
+      "custom-dividers"
+    ],
+    "graph4-top-ontop": [
+      "custom-dividers"
+    ],
+    "heading-banner": [
+      "other-designs"
+    ],
+    "horizonal-hexagon": [
+      "module-shapes"
+    ],
+    "horizontal-bend-shadow": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "horizontal-gradient-row": [
+      "custom-tables"
+    ],
+    "horizontal-modules": [
+      "row-layouts"
+    ],
+    "horizontal-skew-left": [
+      "module-shapes"
+    ],
+    "horizontal-skew-right": [
+      "module-shapes"
+    ],
+    "hover-bounce": [
+      "animations"
+    ],
+    "hover-flash": [
+      "animations"
+    ],
+    "hover-grow": [
+      "animations"
+    ],
+    "hover-jello": [
+      "animations"
+    ],
+    "hover-pulse": [
+      "animations"
+    ],
+    "hover-rubberBand": [
+      "animations"
+    ],
+    "hover-shake": [
+      "animations"
+    ],
+    "hover-swing": [
+      "animations"
+    ],
+    "hover-tada": [
+      "animations"
+    ],
+    "hover-wobble": [
+      "animations"
+    ],
+    "image-chevron-down": [
+      "image-shapes"
+    ],
+    "image-chevron-left": [
+      "image-shapes"
+    ],
+    "image-chevron-right": [
+      "image-shapes"
+    ],
+    "image-chevron-up": [
+      "image-shapes"
+    ],
+    "image-diamond": [
+      "image-shapes"
+    ],
+    "image-horizontal-skew-left": [
+      "image-shapes"
+    ],
+    "image-horizontal-skew-right": [
+      "image-shapes"
+    ],
+    "image-point-down": [
+      "image-shapes"
+    ],
+    "image-point-left": [
+      "image-shapes"
+    ],
+    "image-point-right": [
+      "image-shapes"
+    ],
+    "image-point-up": [
+      "image-shapes"
+    ],
+    "image-polygon-bottom-left": [
+      "image-shapes"
+    ],
+    "image-polygon-bottom-right": [
+      "image-shapes"
+    ],
+    "image-polygon-top-left": [
+      "image-shapes"
+    ],
+    "image-polygon-top-right": [
+      "image-shapes"
+    ],
+    "image-slant-down-left": [
+      "image-shapes"
+    ],
+    "image-slant-down-right": [
+      "image-shapes"
+    ],
+    "image-slant-left-bottom": [
+      "image-shapes"
+    ],
+    "image-slant-left-top": [
+      "image-shapes"
+    ],
+    "image-slant-right-bottom": [
+      "image-shapes"
+    ],
+    "image-slant-right-top": [
+      "image-shapes"
+    ],
+    "image-slant-up-left": [
+      "image-shapes"
+    ],
+    "image-slant-up-right": [
+      "image-shapes"
+    ],
+    "image-star": [
+      "image-shapes"
+    ],
+    "image-vertical-hexagon": [
+      "image-shapes"
+    ],
+    "image-vertical-skew-left": [
+      "image-shapes"
+    ],
+    "image-vertical-skew-right": [
+      "image-shapes"
+    ],
+    "image-warp-square": [
+      "image-shapes"
+    ],
+    "image-wide-bottom-trapezoid": [
+      "image-shapes"
+    ],
+    "image-wide-left-trapezoid": [
+      "image-shapes"
+    ],
+    "image-wide-right-trapezoid": [
+      "image-shapes"
+    ],
+    "image-wide-top-trapezoid": [
+      "image-shapes"
+    ],
+    "inset": [
+      "text-styles"
+    ],
+    "inset-bevel": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "left-shadow": [
+      "text-styles"
+    ],
+    "lines-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "lines-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "lines-top-onbottom": [
+      "custom-dividers"
+    ],
+    "lines-top-ontop": [
+      "custom-dividers"
+    ],
+    "mobile-menu-fullscreen": [
+      "mobile-header",
+      "mobile-menu-styles"
+    ],
+    "mobile-menu-slide-in": [
+      "mobile-header",
+      "mobile-menu-styles"
+    ],
+    "mobile-parallax": [
+      "mobile-parallax"
+    ],
+    "mobile-reverse": [
+      "other-alignment"
+    ],
+    "module-in-menu": [],
+    "mountains-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "mountains-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "mountains-top-onbottom": [
+      "custom-dividers"
+    ],
+    "mountains-top-ontop": [
+      "custom-dividers"
+    ],
+    "mountains2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "mountains2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "mountains2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "mountains2-top-ontop": [
+      "custom-dividers"
+    ],
+    "nav-columns": [
+      "theme-customizations"
+    ],
+    "outline": [
+      "text-styles"
+    ],
+    "parallax-fast": [
+      "parallax-elements"
+    ],
+    "parallax-fast-left": [
+      "parallax-elements"
+    ],
+    "parallax-fast-right": [
+      "parallax-elements"
+    ],
+    "parallax-faster": [
+      "parallax-elements"
+    ],
+    "parallax-slow": [
+      "parallax-elements"
+    ],
+    "parallax-slow-left": [
+      "parallax-elements"
+    ],
+    "parallax-slow-right": [
+      "parallax-elements"
+    ],
+    "parallax-slower": [
+      "parallax-elements"
+    ],
+    "phone-col-1": [
+      "row-layouts"
+    ],
+    "phone-col-10": [
+      "row-layouts"
+    ],
+    "phone-col-11": [
+      "row-layouts"
+    ],
+    "phone-col-12": [
+      "row-layouts"
+    ],
+    "phone-col-2": [
+      "row-layouts"
+    ],
+    "phone-col-3": [
+      "row-layouts"
+    ],
+    "phone-col-4": [
+      "row-layouts"
+    ],
+    "phone-col-5": [
+      "row-layouts"
+    ],
+    "phone-col-6": [
+      "row-layouts"
+    ],
+    "phone-col-7": [
+      "row-layouts"
+    ],
+    "phone-col-8": [
+      "row-layouts"
+    ],
+    "phone-col-9": [
+      "row-layouts"
+    ],
+    "phone-module-align-center": [
+      "device-specific-alignment"
+    ],
+    "phone-module-align-left": [
+      "device-specific-alignment"
+    ],
+    "phone-module-align-right": [
+      "device-specific-alignment"
+    ],
+    "phone-row-align-center": [
+      "device-specific-alignment"
+    ],
+    "phone-row-align-left": [
+      "device-specific-alignment"
+    ],
+    "phone-row-align-right": [
+      "device-specific-alignment"
+    ],
+    "phone-text-align-center": [
+      "device-specific-alignment"
+    ],
+    "phone-text-align-left": [
+      "device-specific-alignment"
+    ],
+    "phone-text-align-right": [
+      "device-specific-alignment"
+    ],
+    "point-down": [
+      "module-shapes"
+    ],
+    "point-left": [
+      "module-shapes"
+    ],
+    "point-right": [
+      "module-shapes"
+    ],
+    "point-up": [
+      "module-shapes"
+    ],
+    "points-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "points-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "points-top-onbottom": [
+      "custom-dividers"
+    ],
+    "points-top-ontop": [
+      "custom-dividers"
+    ],
+    "polygon-bottom-left": [
+      "module-shapes"
+    ],
+    "polygon-bottom-right": [
+      "module-shapes"
+    ],
+    "polygon-top-left": [
+      "module-shapes"
+    ],
+    "polygon-top-right": [
+      "module-shapes"
+    ],
+    "pop-dark-text": [
+      "text-styles"
+    ],
+    "pop-light-text": [
+      "text-styles"
+    ],
+    "ramp-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "ramp-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "ramp-top-onbottom": [
+      "custom-dividers"
+    ],
+    "ramp-top-ontop": [
+      "custom-dividers"
+    ],
+    "ramp2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "ramp2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "ramp2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "ramp2-top-ontop": [
+      "custom-dividers"
+    ],
+    "reveal-footer": [
+      "reveal-footer"
+    ],
+    "right-shadow": [
+      "text-styles"
+    ],
+    "round-bevel": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "short-list-style": [
+      "blog-styles"
+    ],
+    "slant-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "slant-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "slant-down-left": [
+      "module-shapes"
+    ],
+    "slant-down-right": [
+      "module-shapes"
+    ],
+    "slant-left-bottom": [
+      "module-shapes"
+    ],
+    "slant-left-top": [
+      "module-shapes"
+    ],
+    "slant-right-bottom": [
+      "module-shapes"
+    ],
+    "slant-right-top": [
+      "module-shapes"
+    ],
+    "slant-top-onbottom": [
+      "custom-dividers"
+    ],
+    "slant-top-ontop": [
+      "custom-dividers"
+    ],
+    "slant-up-left": [
+      "module-shapes"
+    ],
+    "slant-up-right": [
+      "module-shapes"
+    ],
+    "slant2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "slant2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "slant2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "slant2-top-ontop": [
+      "custom-dividers"
+    ],
+    "speech-bubble-left": [
+      "module-shapes"
+    ],
+    "speech-bubble-left-bottom": [
+      "module-shapes"
+    ],
+    "speech-bubble-left-top": [
+      "module-shapes"
+    ],
+    "speech-bubble-right": [
+      "module-shapes"
+    ],
+    "speech-bubble-right-bottom": [
+      "module-shapes"
+    ],
+    "speech-bubble-right-top": [
+      "module-shapes"
+    ],
+    "square-grid-style": [
+      "blog-styles"
+    ],
+    "stack": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "star": [
+      "module-shapes"
+    ],
+    "sticky-column": [
+      "sticky-element"
+    ],
+    "sticky-element": [
+      "sticky-element"
+    ],
+    "sticky-header": [
+      "sticky-element"
+    ],
+    "sticky-module": [
+      "sticky-element"
+    ],
+    "sticky-row": [
+      "sticky-element"
+    ],
+    "sticky-section": [
+      "sticky-element"
+    ],
+    "tablet-col-1": [
+      "row-layouts"
+    ],
+    "tablet-col-10": [
+      "row-layouts"
+    ],
+    "tablet-col-11": [
+      "row-layouts"
+    ],
+    "tablet-col-12": [
+      "row-layouts"
+    ],
+    "tablet-col-2": [
+      "row-layouts"
+    ],
+    "tablet-col-3": [
+      "row-layouts"
+    ],
+    "tablet-col-4": [
+      "row-layouts"
+    ],
+    "tablet-col-5": [
+      "row-layouts"
+    ],
+    "tablet-col-6": [
+      "row-layouts"
+    ],
+    "tablet-col-7": [
+      "row-layouts"
+    ],
+    "tablet-col-8": [
+      "row-layouts"
+    ],
+    "tablet-col-9": [
+      "row-layouts"
+    ],
+    "tablet-module-align-center": [
+      "device-specific-alignment"
+    ],
+    "tablet-module-align-left": [
+      "device-specific-alignment"
+    ],
+    "tablet-module-align-right": [
+      "device-specific-alignment"
+    ],
+    "tablet-row-align-center": [
+      "device-specific-alignment"
+    ],
+    "tablet-row-align-left": [
+      "device-specific-alignment"
+    ],
+    "tablet-row-align-right": [
+      "device-specific-alignment"
+    ],
+    "tablet-text-align-center": [
+      "device-specific-alignment"
+    ],
+    "tablet-text-align-left": [
+      "device-specific-alignment"
+    ],
+    "tablet-text-align-right": [
+      "device-specific-alignment"
+    ],
+    "tabs-on-left": [
+      "custom-tabs"
+    ],
+    "tabs-on-right": [
+      "custom-tabs"
+    ],
+    "top-divider-shadow-10": [
+      "section-divider-shadows"
+    ],
+    "top-divider-shadow-10-flip": [
+      "section-divider-shadows"
+    ],
+    "top-divider-shadow-3": [
+      "section-divider-shadows"
+    ],
+    "top-divider-shadow-3-flip": [
+      "section-divider-shadows"
+    ],
+    "top-divider-shadow-5": [
+      "section-divider-shadows"
+    ],
+    "top-divider-shadow-5-flip": [
+      "section-divider-shadows"
+    ],
+    "top-flip-x": [
+      "custom-dividers"
+    ],
+    "top-flip-xy": [
+      "custom-dividers"
+    ],
+    "top-flip-y": [
+      "custom-dividers"
+    ],
+    "torn-onbottom": [
+      "custom-dividers"
+    ],
+    "torn-ontop": [
+      "custom-dividers"
+    ],
+    "triangle-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "triangle-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "triangle-top-onbottom": [
+      "custom-dividers"
+    ],
+    "triangle-top-ontop": [
+      "custom-dividers"
+    ],
+    "triangle2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "triangle2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "triangle2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "triangle2-top-ontop": [
+      "custom-dividers"
+    ],
+    "two-column-mobile": [
+      "row-layouts"
+    ],
+    "vertical-bend-shadow": [
+      "custom-scrollbars",
+      "other-designs"
+    ],
+    "vertical-gradient-row": [
+      "custom-tables"
+    ],
+    "vertical-hexagon": [
+      "module-shapes"
+    ],
+    "vertical-skew-left": [
+      "module-shapes"
+    ],
+    "vertical-skew-right": [
+      "module-shapes"
+    ],
+    "warp-square": [
+      "module-shapes"
+    ],
+    "wave-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "wave-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "wave-top-onbottom": [
+      "custom-dividers"
+    ],
+    "wave-top-ontop": [
+      "custom-dividers"
+    ],
+    "wave2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "wave2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "wave2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "wave2-top-ontop": [
+      "custom-dividers"
+    ],
+    "waves-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "waves-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "waves-top-onbottom": [
+      "custom-dividers"
+    ],
+    "waves-top-ontop": [
+      "custom-dividers"
+    ],
+    "waves2-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "waves2-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "waves2-top-onbottom": [
+      "custom-dividers"
+    ],
+    "waves2-top-ontop": [
+      "custom-dividers"
+    ],
+    "wide-bottom-trapezoid": [
+      "module-shapes"
+    ],
+    "wide-left-trapezoid": [
+      "module-shapes"
+    ],
+    "wide-right-trapezoid": [
+      "module-shapes"
+    ],
+    "wide-top-trapezoid": [
+      "module-shapes"
+    ],
+    "zigzag-bottom-onbottom": [
+      "custom-dividers"
+    ],
+    "zigzag-bottom-ontop": [
+      "custom-dividers"
+    ],
+    "zigzag-top-onbottom": [
+      "custom-dividers"
+    ],
+    "zigzag-top-ontop": [
+      "custom-dividers"
+    ]
+  },
+  "class_field_tokens": [
+    "align-justify",
+    "always-visitable",
+    "animate-bounce",
+    "animate-bounceIn",
+    "animate-bounceInDown",
+    "animate-bounceInLeft",
+    "animate-bounceInRight",
+    "animate-bounceInUp",
+    "animate-flash",
+    "animate-headShake",
+    "animate-hinge",
+    "animate-jackInTheBox",
+    "animate-jello",
+    "animate-lightSpeedIn",
+    "animate-pulse",
+    "animate-rubberBand",
+    "animate-shake",
+    "animate-swing",
+    "animate-tada",
+    "animate-wobble",
+    "blur1",
+    "blur2",
+    "blur3",
+    "blur4",
+    "blur5",
+    "blur6",
+    "bottom-corners-shadow",
+    "bottom-divider-shadow-10",
+    "bottom-divider-shadow-10-flip",
+    "bottom-divider-shadow-3",
+    "bottom-divider-shadow-3-flip",
+    "bottom-divider-shadow-5",
+    "bottom-divider-shadow-5-flip",
+    "bottom-left-shadow",
+    "bottom-right-shadow",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up",
+    "circle-blurb",
+    "custom-column-1",
+    "custom-column-10",
+    "custom-column-11",
+    "custom-column-12",
+    "custom-column-2",
+    "custom-column-3",
+    "custom-column-4",
+    "custom-column-5",
+    "custom-column-6",
+    "custom-column-7",
+    "custom-column-8",
+    "custom-column-9",
+    "custom-menu",
+    "custom-row",
+    "custom-svg",
+    "custom-table",
+    "custom-tabs",
+    "cutout",
+    "cutout-parallax",
+    "diamond",
+    "emboss",
+    "equal-1",
+    "equal-10",
+    "equal-11",
+    "equal-12",
+    "equal-2",
+    "equal-3",
+    "equal-4",
+    "equal-5",
+    "equal-6",
+    "equal-7",
+    "equal-8",
+    "equal-9",
+    "event-box",
+    "exit-popup",
+    "fa-blurb",
+    "fa-button",
+    "fa-flip-horizontal",
+    "fa-flip-vertical",
+    "fa-icon-list",
+    "fa-pull-left",
+    "fa-pull-right",
+    "fa-pulse",
+    "fa-rotate-180",
+    "fa-rotate-270",
+    "fa-rotate-90",
+    "fa-spin",
+    "featured-grid-style",
+    "filter-1977",
+    "filter-aden",
+    "filter-amaro",
+    "filter-ashby",
+    "filter-brannan",
+    "filter-brooklyn",
+    "filter-charmes",
+    "filter-clarendon",
+    "filter-crema",
+    "filter-dogpatch",
+    "filter-earlybird",
+    "filter-gingham",
+    "filter-ginza",
+    "filter-hefe",
+    "filter-helena",
+    "filter-hudson",
+    "filter-inkwell",
+    "filter-juno",
+    "filter-kelvin",
+    "filter-lark",
+    "filter-lofi",
+    "filter-ludwig",
+    "filter-maven",
+    "filter-mayfair",
+    "filter-moon",
+    "filter-nashville",
+    "filter-perpetua",
+    "filter-poprocket",
+    "filter-reyes",
+    "filter-rise",
+    "filter-sierra",
+    "filter-skyline",
+    "filter-slumber",
+    "filter-stinson",
+    "filter-sutro",
+    "filter-toaster",
+    "filter-valencia",
+    "filter-vesper",
+    "filter-walden",
+    "filter-willow",
+    "filter-xpro-ii",
+    "fractal",
+    "frame-border",
+    "full-height",
+    "full-height-minus-both-headers",
+    "full-height-minus-main-footer",
+    "full-height-minus-main-header",
+    "full-height-minus-top-header",
+    "gradient-overlay",
+    "gradient-overlay-reflect",
+    "gradient-overlay-rotate-180",
+    "gradient-overlay-rotate-270",
+    "gradient-overlay-rotate-90",
+    "heading-banner",
+    "horizonal-hexagon",
+    "horizontal-bend-shadow",
+    "horizontal-gradient-row",
+    "horizontal-modules",
+    "horizontal-skew-left",
+    "horizontal-skew-right",
+    "hover-bounce",
+    "hover-flash",
+    "hover-grow",
+    "hover-jello",
+    "hover-pulse",
+    "hover-rubberBand",
+    "hover-shake",
+    "hover-swing",
+    "hover-tada",
+    "hover-wobble",
+    "image-chevron-down",
+    "image-chevron-left",
+    "image-chevron-right",
+    "image-chevron-up",
+    "image-diamond",
+    "image-horizontal-skew-left",
+    "image-horizontal-skew-right",
+    "image-point-down",
+    "image-point-left",
+    "image-point-right",
+    "image-point-up",
+    "image-polygon-bottom-left",
+    "image-polygon-bottom-right",
+    "image-polygon-top-left",
+    "image-polygon-top-right",
+    "image-slant-down-left",
+    "image-slant-down-right",
+    "image-slant-left-bottom",
+    "image-slant-left-top",
+    "image-slant-right-bottom",
+    "image-slant-right-top",
+    "image-slant-up-left",
+    "image-slant-up-right",
+    "image-star",
+    "image-vertical-hexagon",
+    "image-vertical-skew-left",
+    "image-vertical-skew-right",
+    "image-warp-square",
+    "image-wide-bottom-trapezoid",
+    "image-wide-left-trapezoid",
+    "image-wide-right-trapezoid",
+    "image-wide-top-trapezoid",
+    "inset",
+    "inset-bevel",
+    "left-shadow",
+    "mobile-menu-fullscreen",
+    "mobile-menu-slide-in",
+    "mobile-parallax",
+    "mobile-reverse",
+    "module-in-menu",
+    "nav-columns",
+    "outline",
+    "parallax-fast",
+    "parallax-fast-left",
+    "parallax-fast-right",
+    "parallax-faster",
+    "parallax-slow",
+    "parallax-slow-left",
+    "parallax-slow-right",
+    "parallax-slower",
+    "phone-col-1",
+    "phone-col-10",
+    "phone-col-11",
+    "phone-col-12",
+    "phone-col-2",
+    "phone-col-3",
+    "phone-col-4",
+    "phone-col-5",
+    "phone-col-6",
+    "phone-col-7",
+    "phone-col-8",
+    "phone-col-9",
+    "phone-module-align-center",
+    "phone-module-align-left",
+    "phone-module-align-right",
+    "phone-row-align-center",
+    "phone-row-align-left",
+    "phone-row-align-right",
+    "phone-text-align-center",
+    "phone-text-align-left",
+    "phone-text-align-right",
+    "point-down",
+    "point-left",
+    "point-right",
+    "point-up",
+    "polygon-bottom-left",
+    "polygon-bottom-right",
+    "polygon-top-left",
+    "polygon-top-right",
+    "pop-dark-text",
+    "pop-light-text",
+    "reveal-footer",
+    "right-shadow",
+    "round-bevel",
+    "short-list-style",
+    "slant-down-left",
+    "slant-down-right",
+    "slant-left-bottom",
+    "slant-left-top",
+    "slant-right-bottom",
+    "slant-right-top",
+    "slant-up-left",
+    "slant-up-right",
+    "speech-bubble-left",
+    "speech-bubble-left-bottom",
+    "speech-bubble-left-top",
+    "speech-bubble-right",
+    "speech-bubble-right-bottom",
+    "speech-bubble-right-top",
+    "square-grid-style",
+    "stack",
+    "star",
+    "sticky-column",
+    "sticky-element",
+    "sticky-header",
+    "sticky-module",
+    "sticky-row",
+    "sticky-section",
+    "tablet-col-1",
+    "tablet-col-10",
+    "tablet-col-11",
+    "tablet-col-12",
+    "tablet-col-2",
+    "tablet-col-3",
+    "tablet-col-4",
+    "tablet-col-5",
+    "tablet-col-6",
+    "tablet-col-7",
+    "tablet-col-8",
+    "tablet-col-9",
+    "tablet-module-align-center",
+    "tablet-module-align-left",
+    "tablet-module-align-right",
+    "tablet-row-align-center",
+    "tablet-row-align-left",
+    "tablet-row-align-right",
+    "tablet-text-align-center",
+    "tablet-text-align-left",
+    "tablet-text-align-right",
+    "tabs-on-left",
+    "tabs-on-right",
+    "top-divider-shadow-10",
+    "top-divider-shadow-10-flip",
+    "top-divider-shadow-3",
+    "top-divider-shadow-3-flip",
+    "top-divider-shadow-5",
+    "top-divider-shadow-5-flip",
+    "two-column-mobile",
+    "vertical-bend-shadow",
+    "vertical-gradient-row",
+    "vertical-hexagon",
+    "vertical-skew-left",
+    "vertical-skew-right",
+    "warp-square",
+    "wide-bottom-trapezoid",
+    "wide-left-trapezoid",
+    "wide-right-trapezoid",
+    "wide-top-trapezoid",
+    "valign-center",
+    "valign-center-section",
+    "valign-center-row",
+    "valign-center-column",
+    "valign-center-module",
+    "closeable",
+    "bg-effects",
+    "hide-if-login",
+    "hide-if-logout",
+    "hide-main-header",
+    "hide-top-header",
+    "hide-footer",
+    "hide-logo"
+  ],
+  "class_families": {
+    "lightbox-content-": "custom-lightbox-popups",
+    "lightbox-trigger-": "custom-lightbox-popups",
+    "reveal-content-": "custom-reveals",
+    "reveal-only-content-": "custom-reveals",
+    "reveal-only-trigger-": "custom-reveals",
+    "reveal-trigger-": "custom-reveals",
+    "tooltip-content-": "tooltips",
+    "tooltip-trigger-": "tooltips",
+    "showit-": "hide-show-content-based-on-time-date",
+    "hideit-": "hide-show-content-based-on-time-date"
+  },
+  "documentation": [
+    {
+      "title": "Row Layouts",
+      "url": "https://divihacks.com/docs/row-layouts/",
+      "decision": "P01"
+    },
+    {
+      "title": "Center Alignment",
+      "url": "https://divihacks.com/docs/center-alignment/",
+      "decision": "P02"
+    },
+    {
+      "title": "Mobile Menus",
+      "url": "https://divihacks.com/docs/mobile-menu-styles/",
+      "decision": "P03"
+    },
+    {
+      "title": "Force Footer to Bottom",
+      "url": "https://divihacks.com/docs/other-alignment/#force-footer",
+      "decision": "P04"
+    },
+    {
+      "title": "Sticky Element",
+      "url": "https://divihacks.com/docs/sticky-element/",
+      "decision": "P05"
+    },
+    {
+      "title": "Custom Lightboxes",
+      "url": "https://divihacks.com/docs/custom-lightbox-popups/",
+      "decision": "P06"
+    },
+    {
+      "title": "Auto-Hide Admin Bar",
+      "url": "https://divihacks.com/docs/admin-hacks/#autohide-admin-bar",
+      "decision": "P07"
+    },
+    {
+      "title": "Mobile Parallax",
+      "url": "https://divihacks.com/docs/mobile-parallax",
+      "decision": "P08"
+    },
+    {
+      "title": "User Meta Shortcodes",
+      "url": "https://divihacks.com/docs/admin-hacks/#current-user-shortcodes",
+      "decision": "P09"
+    },
+    {
+      "title": "Coming Soon/Maintenance Mode",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-pages",
+      "decision": "P10"
+    },
+    {
+      "title": "Parallax Elements",
+      "url": "https://divihacks.com/docs/parallax-elements",
+      "decision": "P11"
+    },
+    {
+      "title": "Wider Visual Builder Popup",
+      "url": "https://divihacks.com/docs/admin-hacks/#wider-popup",
+      "decision": "P12"
+    },
+    {
+      "title": "Custom 404 Page",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-pages",
+      "decision": "P13"
+    },
+    {
+      "title": "Custom Login Page & Default Login Customizations",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-login",
+      "decision": "P14"
+    },
+    {
+      "title": "Custom Tab Alignment",
+      "url": "https://divihacks.com/docs/custom-tabs/",
+      "decision": "P15"
+    },
+    {
+      "title": "Exit Intent Popups",
+      "url": "https://divihacks.com/docs/theme-customizations/#exit-popup",
+      "decision": "P16"
+    },
+    {
+      "title": "Hide/Show Elements based on Date & Time",
+      "url": "https://divihacks.com/docs/hide-show-content-based-on-time-date/",
+      "decision": "P17"
+    },
+    {
+      "title": "Closeable Elements",
+      "url": "https://divihacks.com/docs/closeable-elements/",
+      "decision": "P18"
+    },
+    {
+      "title": "Dim the Visual Builder Controls",
+      "url": "https://divihacks.com/docs/admin-hacks/#dim-vb-controls",
+      "decision": "P19"
+    },
+    {
+      "title": "Show the Admin Bar & Menu Inside the Theme Builder",
+      "url": "https://divihacks.com/docs/admin-hacks/#show-adminbar-tb",
+      "decision": "P20"
+    },
+    {
+      "title": "Custom Menu",
+      "url": "https://divihacks.com/docs/custom-menus/",
+      "decision": "P21"
+    },
+    {
+      "title": "Background Effects",
+      "url": "https://divihacks.com/docs/background-effects/",
+      "decision": "P22"
+    },
+    {
+      "title": "Custom SVGs",
+      "url": "https://divihacks.com/docs/custom-svgs/",
+      "decision": "P23"
+    },
+    {
+      "title": "Custom Scrollbars",
+      "url": "https://divihacks.com/docs/custom-scrollbars/",
+      "decision": "P24"
+    },
+    {
+      "title": "Equal-Height Modules",
+      "url": "https://divihacks.com/docs/other-alignment/#equal-height",
+      "decision": "P25"
+    },
+    {
+      "title": "Custom Tables",
+      "url": "https://divihacks.com/docs/custom-tables/",
+      "decision": "P26"
+    },
+    {
+      "title": "Better Password-Protected Page Login Screen",
+      "url": "https://divihacks.com/docs/other-designs/#better-pw",
+      "decision": "P27"
+    },
+    {
+      "title": "Custom Footer",
+      "url": "https://divihacks.com/docs/custom-footer/",
+      "decision": "P28"
+    },
+    {
+      "title": "Open Social Links in New Tab",
+      "url": "https://divihacks.com/docs/admin-hacks/#open-links",
+      "decision": "P29"
+    },
+    {
+      "title": "Mobile Reverse",
+      "url": "https://divihacks.com/docs/other-alignment/#mobile-reverse",
+      "decision": "P30"
+    },
+    {
+      "title": "Full Height Element",
+      "url": "https://divihacks.com/docs/other-alignment/#full-height",
+      "decision": "P31"
+    },
+    {
+      "title": "Parallax Overlays",
+      "url": "https://divihacks.com/docs/parallax-overlays/",
+      "decision": "P32"
+    },
+    {
+      "title": "Blur Backgrounds",
+      "url": "https://divihacks.com/docs/blur-parallax-backgrounds/",
+      "decision": "P33"
+    },
+    {
+      "title": "Text Styles",
+      "url": "https://divihacks.com/docs/text-styles/",
+      "decision": "P34"
+    },
+    {
+      "title": "Module Shapes",
+      "url": "https://divihacks.com/docs/module-shapes/",
+      "decision": "P35"
+    },
+    {
+      "title": "Image Shapes",
+      "url": "https://divihacks.com/docs/image-shapes/",
+      "decision": "P36"
+    },
+    {
+      "title": "Mobile Headers",
+      "url": "https://divihacks.com/docs/mobile-header/",
+      "decision": "P37"
+    },
+    {
+      "title": "Over 1,000 Font Awesome Icons",
+      "url": "https://divihacks.com/docs/icon-hacks/#font-awesome",
+      "decision": "P38"
+    },
+    {
+      "title": "White Label",
+      "url": "https://divihacks.com/docs/admin-hacks/#white-label",
+      "decision": "P39"
+    },
+    {
+      "title": "Reveal Footer",
+      "url": "https://divihacks.com/docs/reveal-footer/",
+      "decision": "P40"
+    },
+    {
+      "title": "Device Specific Alignment",
+      "url": "https://divihacks.com/docs/device-specific-alignment/",
+      "decision": "P41"
+    },
+    {
+      "title": "Space Between Classes",
+      "url": "https://divihacks.com/docs/admin-hacks/#space",
+      "decision": "P42"
+    },
+    {
+      "title": "Custom Dividers on any Element",
+      "url": "https://divihacks.com/docs/custom-dividers",
+      "decision": "P43"
+    },
+    {
+      "title": "Edit in Visual Builder",
+      "url": "https://divihacks.com/docs/admin-hacks/#open-vb",
+      "decision": "P44"
+    },
+    {
+      "title": "Replace RSS Icon with Instagram Icon",
+      "url": "https://divihacks.com/docs/icon-hacks/#rss-icon",
+      "decision": "P45"
+    },
+    {
+      "title": "Turn the blurb into a perfect circle.",
+      "url": "https://divihacks.com/docs/other-designs/#circle-blurb",
+      "decision": "P46"
+    },
+    {
+      "title": "Heading Banner",
+      "url": "https://divihacks.com/docs/other-designs/#heading-banner",
+      "decision": "P47"
+    },
+    {
+      "title": "Instagram Filters",
+      "url": "https://divihacks.com/docs/instagram-filters/",
+      "decision": "P48"
+    },
+    {
+      "title": "Elegant Sidebar Shadow",
+      "url": "https://divihacks.com/docs/other-designs/#elegant-sidebar",
+      "decision": "P49"
+    },
+    {
+      "title": "Instagram Icon Gradient",
+      "url": "https://divihacks.com/docs/icon-hacks/#instagram-gradient",
+      "decision": "P50"
+    },
+    {
+      "title": "Animations",
+      "url": "https://divihacks.com/docs/animations/",
+      "decision": "P51"
+    },
+    {
+      "title": "Menu Animations",
+      "url": "https://divihacks.com/docs/menu-animations/",
+      "decision": "P52"
+    },
+    {
+      "title": "Blurb Effects",
+      "url": "https://divihacks.com/docs/blurb-effects/",
+      "decision": "P53"
+    },
+    {
+      "title": "Blog Styles",
+      "url": "https://divihacks.com/docs/blog-styles/",
+      "decision": "P54"
+    },
+    {
+      "title": "Hide/Show Content if Logged In/Out",
+      "url": "https://divihacks.com/docs/admin-hacks/#hide-show",
+      "decision": "P55"
+    },
+    {
+      "title": "Element Shadows",
+      "url": "https://divihacks.com/docs/other-designs/#element-shadows",
+      "decision": "P56"
+    },
+    {
+      "title": "Divi Theme Options Tweaks",
+      "url": "https://divihacks.com/docs/admin-hacks/#theme-options",
+      "decision": "P57"
+    },
+    {
+      "title": "Modules Inside Modules",
+      "url": "https://divihacks.com/docs/admin-hacks/#modules",
+      "decision": "P58"
+    },
+    {
+      "title": "Collapse Mobile Submenus",
+      "url": "https://divihacks.com/docs/collapse-mobile-submenus/",
+      "decision": "P59"
+    },
+    {
+      "title": "Device-Specific Classes",
+      "url": "https://divihacks.com/docs/admin-hacks/#device-classes",
+      "decision": "P60"
+    },
+    {
+      "title": "Mobile-Friendly Backend Builder",
+      "url": "https://divihacks.com/docs/admin-hacks/#mobile-friendly",
+      "decision": "P61"
+    },
+    {
+      "title": "Visual Builder Module Hover Helper",
+      "url": "https://divihacks.com/docs/admin-hacks/#module-hover",
+      "decision": "P62"
+    },
+    {
+      "title": "Section Divider Shadows",
+      "url": "https://divihacks.com/docs/section-divider-shadows/",
+      "decision": "P63"
+    },
+    {
+      "title": "Add Quick Links to Admin Bar",
+      "url": "https://divihacks.com/docs/admin-hacks/#quick-links",
+      "decision": "P64"
+    },
+    {
+      "title": "Columns in Dropdowns",
+      "url": "https://divihacks.com/docs/theme-customizations/#columns",
+      "decision": "P65"
+    },
+    {
+      "title": "Font Awesome Icons in Menus",
+      "url": "https://divihacks.com/docs/theme-customizations/#icons",
+      "decision": "P66"
+    },
+    {
+      "title": "Duplicate Post types",
+      "url": "https://divihacks.com/docs/admin-hacks/#duplicate",
+      "decision": "P67"
+    },
+    {
+      "title": "Hide Headers, Footer, & Logo on a Page-by-Page Basis",
+      "url": "https://divihacks.com/docs/admin-hacks/#hide-header",
+      "decision": "P68"
+    },
+    {
+      "title": "SVG Uploads",
+      "url": "https://divihacks.com/docs/admin-hacks/#svg",
+      "decision": "P69"
+    },
+    {
+      "title": "Extended Theme Customizer",
+      "url": "https://divihacks.com/docs/theme-customizations/#more",
+      "decision": "P70"
+    },
+    {
+      "title": "Custom Reveals",
+      "url": "https://divihacks.com/docs/custom-reveals/",
+      "decision": "E02"
+    },
+    {
+      "title": "Tooltips",
+      "url": "https://divihacks.com/docs/tooltips/",
+      "decision": "E01"
+    }
+  ],
+  "compatibility_css_classes": {
+    "text-effects": [
+      "cutout",
+      "cutout-parallax",
+      "emboss",
+      "inset",
+      "left-shadow",
+      "outline",
+      "pop-dark-text",
+      "pop-light-text",
+      "right-shadow"
+    ],
+    "image-filters": [
+      "filter-1977",
+      "filter-aden",
+      "filter-amaro",
+      "filter-ashby",
+      "filter-brannan",
+      "filter-brooklyn",
+      "filter-charmes",
+      "filter-clarendon",
+      "filter-crema",
+      "filter-dogpatch",
+      "filter-earlybird",
+      "filter-gingham",
+      "filter-ginza",
+      "filter-hefe",
+      "filter-helena",
+      "filter-hudson",
+      "filter-inkwell",
+      "filter-juno",
+      "filter-kelvin",
+      "filter-lark",
+      "filter-lofi",
+      "filter-ludwig",
+      "filter-maven",
+      "filter-mayfair",
+      "filter-moon",
+      "filter-nashville",
+      "filter-perpetua",
+      "filter-poprocket",
+      "filter-reyes",
+      "filter-rise",
+      "filter-sierra",
+      "filter-skyline",
+      "filter-slumber",
+      "filter-stinson",
+      "filter-sutro",
+      "filter-toaster",
+      "filter-valencia",
+      "filter-vesper",
+      "filter-walden",
+      "filter-willow",
+      "filter-xpro-ii"
+    ],
+    "module-decoration": [
+      "bottom-corners-shadow",
+      "bottom-left-shadow",
+      "bottom-right-shadow",
+      "fractal",
+      "frame-border",
+      "horizontal-bend-shadow",
+      "inset-bevel",
+      "round-bevel",
+      "vertical-bend-shadow"
+    ],
+    "blurb-styles": [
+      "circle-blurb",
+      "heading-banner"
+    ],
+    "testimonial-styles": [
+      "event-box"
+    ],
+    "table-styles": [
+      "custom-table"
+    ]
+  },
+  "decisions": {
+    "P01": {
+      "title": "Row Layouts",
+      "route": "Native",
+      "action": "Rebuild each affected row with responsive Divi Flex or Grid. Map column widths, gaps, wrapping, and breakpoint order. Set Flex on the inner column for horizontal-modules.",
+      "url": "https://divihacks.com/docs/row-layouts/"
+    },
+    "P02": {
+      "title": "Center Alignment",
+      "route": "Native",
+      "action": "Use the parent container’s Flex alignment. Match the vertical alignment and container height at each affected breakpoint.",
+      "url": "https://divihacks.com/docs/center-alignment/"
+    },
+    "P03": {
+      "title": "Mobile Menus",
+      "route": "Pro import available",
+      "action": "Compare the legacy choices with your Divi Powers Mobile Menu settings. The existing Pro importer carries slide-in or full-screen style and submenu collapse into unconfigured replacement settings. Match colors, icons, spacing, and breakpoints manually.",
+      "url": "https://divihacks.com/docs/mobile-menu-styles/"
+    },
+    "P04": {
+      "title": "Force Footer to Bottom",
+      "route": "Manual",
+      "action": "Use a site-shell layout with a viewport minimum height and a growing content region. Test short pages with the shared footer. Avoid a global override of Divi wrappers.",
+      "url": "https://divihacks.com/docs/other-alignment/#force-footer"
+    },
+    "P05": {
+      "title": "Sticky Element",
+      "route": "Native",
+      "action": "Use Advanced → Scroll Effects → Sticky Position. Recreate the offset and stop boundary, then test stacking and device exclusions.",
+      "url": "https://divihacks.com/docs/sticky-element/"
+    },
+    "P06": {
+      "title": "Custom Lightboxes",
+      "route": "Powers",
+      "action": "Rebuild each legacy trigger and content pair with Triggers & Targets in modal mode. Verify focus, Escape, overlay dismissal, and video or form behavior. A class-pair converter is pending.",
+      "url": "https://divihacks.com/docs/custom-lightbox-popups/"
+    },
+    "P07": {
+      "title": "Auto-Hide Admin Bar",
+      "route": "Powers",
+      "action": "Use the existing Free Auto-hide Admin Bar power if the behavior is wanted. Verify focus-based reveal and toolbar access, then retire the old hover-only script.",
+      "url": "https://divihacks.com/docs/admin-hacks/#autohide-admin-bar"
+    },
+    "P08": {
+      "title": "Mobile Parallax",
+      "route": "Manual",
+      "action": "Keep native background parallax where it works on the target device. Use a responsive static background or Divi scroll motion where mobile behavior differs. Avoid the legacy global override.",
+      "url": "https://divihacks.com/docs/mobile-parallax"
+    },
+    "P09": {
+      "title": "User Meta Shortcodes",
+      "route": "Existing shortcode aliases",
+      "action": "Enable Current User Shortcodes in Divi Powers if needed. Keep the detected user shortcode names and verify output when signed in and signed out.",
+      "url": "https://divihacks.com/docs/admin-hacks/#current-user-shortcodes"
+    },
+    "P10": {
+      "title": "Coming Soon/Maintenance Mode",
+      "route": "Manual",
+      "action": "Use a dedicated maintenance workflow with a visitor page, administrator bypass, and correct HTTP status. Verify exclusions and cache behavior before cutover.",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-pages"
+    },
+    "P11": {
+      "title": "Parallax Elements",
+      "route": "Native",
+      "action": "Rebuild motion with Divi Scroll Effects. Compare speed, direction, viewport range, and reduced-motion behavior. Complex sequences can use Pro Scroll Stories where appropriate.",
+      "url": "https://divihacks.com/docs/parallax-elements"
+    },
+    "P12": {
+      "title": "Wider Visual Builder Popup",
+      "route": "Retire",
+      "action": "Use Divi 5’s editor UI. Drop CSS that changes the legacy Add Module dialog dimensions.",
+      "url": "https://divihacks.com/docs/admin-hacks/#wider-popup"
+    },
+    "P13": {
+      "title": "Custom 404 Page",
+      "route": "Native",
+      "action": "Assign a 404 template in Theme Builder and recreate the existing design. Verify that a missing URL still returns 404.",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-pages"
+    },
+    "P14": {
+      "title": "Custom Login Page & Default Login Customizations",
+      "route": "Powers",
+      "action": "Rebuild with Pro Custom Login or Member Experience and review any default-login styling separately. Test login, resets, logout, redirects, and admin access. Automatic import is pending.",
+      "url": "https://divihacks.com/docs/theme-customizations/#custom-login"
+    },
+    "P15": {
+      "title": "Custom Tab Alignment",
+      "route": "Compatibility CSS",
+      "action": "Enable the Custom Tabs stylesheet to preserve saved placement and alignment classes on a Divi Tabs module. Verify phone stacking and tab switching. Custom tab links or other behavior outside placement and alignment need separate review.",
+      "url": "https://divihacks.com/docs/custom-tabs/"
+    },
+    "P16": {
+      "title": "Exit Intent Popups",
+      "route": "Powers",
+      "action": "Rebuild with a Triggers & Targets exit-intent trigger and modal. Verify frequency, dismiss behavior, and whether phones require a separate trigger. Automatic import is pending.",
+      "url": "https://divihacks.com/docs/theme-customizations/#exit-popup"
+    },
+    "P17": {
+      "title": "Hide/Show Elements based on Date & Time",
+      "route": "Native",
+      "action": "Recreate start and end rules as Divi Conditions. Confirm site timezone, recurring rules, and cache behavior around start and end times.",
+      "url": "https://divihacks.com/docs/hide-show-content-based-on-time-date/"
+    },
+    "P18": {
+      "title": "Closeable Elements",
+      "route": "Powers",
+      "action": "Use Dismissible Elements. Match page, session, timed, or persistent dismissal and verify keyboard focus. Automatic import is pending.",
+      "url": "https://divihacks.com/docs/closeable-elements/"
+    },
+    "P19": {
+      "title": "Dim the Visual Builder Controls",
+      "route": "Retire",
+      "action": "Drop overrides that change opacity or visibility of old Visual Builder controls. Use the current editor controls.",
+      "url": "https://divihacks.com/docs/admin-hacks/#dim-vb-controls"
+    },
+    "P20": {
+      "title": "Show the Admin Bar & Menu Inside the Theme Builder",
+      "route": "Retire",
+      "action": "Drop the legacy edge-hover admin menu injection. Use the standard Dashboard and Theme Builder navigation.",
+      "url": "https://divihacks.com/docs/admin-hacks/#show-adminbar-tb"
+    },
+    "P21": {
+      "title": "Custom Menu",
+      "route": "Compatibility CSS",
+      "action": "Enable Custom Menu Module Styles and keep the saved custom-menu class and variables on the Divi Menu module. Verify desktop link styling, mobile navigation, and any custom menu breakpoint.",
+      "url": "https://divihacks.com/docs/custom-menus/"
+    },
+    "P22": {
+      "title": "Background Effects",
+      "route": "Manual",
+      "action": "Use Divi filters, transforms, and hover states when the effect applies to the whole element. A background-only effect may require a dedicated background layer with scoped CSS. Preserve the original transition.",
+      "url": "https://divihacks.com/docs/background-effects/"
+    },
+    "P23": {
+      "title": "Custom SVGs",
+      "route": "Native",
+      "action": "Use the Divi 5 SVG module with reviewed SVG content. Recreate fill, stroke, dimensions, and animation. Keep the media-upload policy separate.",
+      "url": "https://divihacks.com/docs/custom-svgs/"
+    },
+    "P24": {
+      "title": "Custom Scrollbars",
+      "route": "Retire",
+      "action": "Remove site-wide custom scrollbar overrides. Preserve visible focus and native scrolling. An essential custom scroll region can be restyled locally.",
+      "url": "https://divihacks.com/docs/custom-scrollbars/"
+    },
+    "P25": {
+      "title": "Equal-Height Modules",
+      "route": "Native",
+      "action": "Use Flex Align Items Stretch or consistent Grid tracks on a shared parent. Check equal height after wrapping and at each breakpoint.",
+      "url": "https://divihacks.com/docs/other-alignment/#equal-height"
+    },
+    "P26": {
+      "title": "Custom Tables",
+      "route": "Compatibility CSS + manual review",
+      "action": "Enable Table Colors, Borders, and Gradients and keep the table classes. The stylesheet restores table styling and horizontal scrolling. If the original table used stacked labels on phones, recreate that behavior separately.",
+      "url": "https://divihacks.com/docs/custom-tables/"
+    },
+    "P27": {
+      "title": "Better Password-Protected Page Login Screen",
+      "route": "Divi Powers",
+      "action": "Open Password Screen settings to customize the form visitors see. With Free, turn on Apply custom styles, choose your colors and sizing, and save. With Pro Custom Login enabled, create a Password Screen draft, edit it in Divi, publish it, then select it and save your page assignments. Test with a correct and an incorrect password after turning off the legacy hack.",
+      "url": "https://divihacks.com/docs/other-designs/#better-pw"
+    },
+    "P28": {
+      "title": "Custom Footer",
+      "route": "Native",
+      "action": "Build or import the footer into Theme Builder. Assign it globally or by template and verify exclusions.",
+      "url": "https://divihacks.com/docs/custom-footer/"
+    },
+    "P29": {
+      "title": "Open Social Links in New Tab",
+      "route": "Native",
+      "action": "Set new-tab behavior on the actual Social Follow or link settings where available. Preserve keyboard usability and check rel attributes.",
+      "url": "https://divihacks.com/docs/admin-hacks/#open-links"
+    },
+    "P30": {
+      "title": "Mobile Reverse",
+      "route": "Native",
+      "action": "Set the row’s responsive Flex direction to Column Reverse where the legacy class reversed stacked columns. Keep desktop settings and verify reading and focus order.",
+      "url": "https://divihacks.com/docs/other-alignment/#mobile-reverse"
+    },
+    "P31": {
+      "title": "Full Height Element",
+      "route": "Manual",
+      "action": "Use responsive minimum height where appropriate. For subtract-header or subtract-footer variants, use a scoped calculation with measured, responsive offsets and verify that content can grow.",
+      "url": "https://divihacks.com/docs/other-alignment/#full-height"
+    },
+    "P32": {
+      "title": "Parallax Overlays",
+      "route": "Compatibility CSS",
+      "action": "Enable Parallax Gradient Overlays. Keep the original overlay class and Divi background and gradient settings. Compare standard, reflected, or rotated gradients while scrolling on desktop and phone.",
+      "url": "https://divihacks.com/docs/parallax-overlays/"
+    },
+    "P33": {
+      "title": "Blur Backgrounds",
+      "route": "Compatibility CSS",
+      "action": "Enable Background Blur and retain the blur class. Check that the background blurs and the foreground stays sharp on desktop and phone.",
+      "url": "https://divihacks.com/docs/blur-parallax-backgrounds/"
+    },
+    "P34": {
+      "title": "Text Styles",
+      "route": "Compatibility CSS",
+      "action": "Enable Legacy Text Effects and retain the saved shadow, outline, emboss, or cutout classes and CSS variables. Compare the appearance and layer stacking on affected modules.",
+      "url": "https://divihacks.com/docs/text-styles/"
+    },
+    "P35": {
+      "title": "Module Shapes",
+      "route": "Compatibility CSS",
+      "action": "Enable Module Background Shapes and keep the original shape classes on the owning Divi elements. The scoped stylesheet restores the shaped background layer. Test existing backgrounds, stacking, and overflow.",
+      "url": "https://divihacks.com/docs/module-shapes/"
+    },
+    "P36": {
+      "title": "Image Shapes",
+      "route": "Compatibility CSS",
+      "action": "Enable Image Shapes and Crops and preserve the image-shape classes. Reviewed clip-path values apply on the image. Verify crop and focal point on staging.",
+      "url": "https://divihacks.com/docs/image-shapes/"
+    },
+    "P37": {
+      "title": "Mobile Headers",
+      "route": "Native",
+      "action": "Build the responsive header in Theme Builder. Use native sticky or fixed positioning and visibility as needed. Use Pro Mobile Menu only for the menu behavior that needs it.",
+      "url": "https://divihacks.com/docs/mobile-header/"
+    },
+    "P38": {
+      "title": "Over 1,000 Font Awesome Icons",
+      "route": "Native",
+      "action": "Use Divi Icon, Icon List, or SVG modules where the glyph matches. Supply a reviewed SVG for exact icons missing from the library. Preserve labels and links.",
+      "url": "https://divihacks.com/docs/icon-hacks/#font-awesome"
+    },
+    "P39": {
+      "title": "White Label",
+      "route": "Retire",
+      "action": "Drop global legacy hiding or relabeling of WP and Divi admin UI. Keep any required client branding in dedicated, supported branding settings.",
+      "url": "https://divihacks.com/docs/admin-hacks/#white-label"
+    },
+    "P40": {
+      "title": "Reveal Footer",
+      "route": "Manual",
+      "action": "Recreate the reveal on the Theme Builder footer with scoped styling or supported motion. Test tall footers, short pages, touch scrolling, and keyboard focus.",
+      "url": "https://divihacks.com/docs/reveal-footer/"
+    },
+    "P41": {
+      "title": "Device Specific Alignment",
+      "route": "Native",
+      "action": "Use responsive Layout, alignment, and text alignment controls on the affected container or module. Compare tablet and phone behavior.",
+      "url": "https://divihacks.com/docs/device-specific-alignment/"
+    },
+    "P42": {
+      "title": "Space Between Classes",
+      "route": "Retire",
+      "action": "Drop the legacy patch that changes class input behavior. Keep valid space-separated class values in Divi’s current Attributes or CSS Class field.",
+      "url": "https://divihacks.com/docs/admin-hacks/#space"
+    },
+    "P43": {
+      "title": "Custom Dividers on any Element",
+      "route": "Compatibility CSS / Divi Powers",
+      "action": "Enable Custom Dividers compatibility and keep the saved shape, edge and flip classes and CSS variables on their original element. To recreate the divider as an editable Power, use Advanced → Custom Dividers and match its shape, edge, flip, color, height, width and margin.",
+      "url": "https://divihacks.com/docs/custom-dividers"
+    },
+    "P44": {
+      "title": "Edit in Visual Builder",
+      "route": "Native",
+      "action": "Use the current Divi Visual Builder entry point from the page or admin. Drop the extra legacy launch action.",
+      "url": "https://divihacks.com/docs/admin-hacks/#open-vb"
+    },
+    "P45": {
+      "title": "Replace RSS Icon with Instagram Icon",
+      "route": "Retire",
+      "action": "Replace RSS-to-Instagram icon swapping with an actual Instagram link in a native Social Follow or Icon module. Verify the destination URL.",
+      "url": "https://divihacks.com/docs/icon-hacks/#rss-icon"
+    },
+    "P46": {
+      "title": "Turn the blurb into a perfect circle.",
+      "route": "Native",
+      "action": "Use a Blurb or Group with equal dimensions, a circular border radius, centered content, and responsive sizing. Verify text remains readable.",
+      "url": "https://divihacks.com/docs/other-designs/#circle-blurb"
+    },
+    "P47": {
+      "title": "Heading Banner",
+      "route": "Compatibility CSS",
+      "action": "Enable Blurb Styles and retain heading-banner on the saved Blurb. Check the title and description layout on mobile.",
+      "url": "https://divihacks.com/docs/other-designs/#heading-banner"
+    },
+    "P48": {
+      "title": "Instagram Filters",
+      "route": "Compatibility CSS",
+      "action": "Enable Instagram-Style Image Filters and retain the saved filter class on the image container. Review the appearance with the legacy stylesheet disabled.",
+      "url": "https://divihacks.com/docs/instagram-filters/"
+    },
+    "P49": {
+      "title": "Elegant Sidebar Shadow",
+      "route": "Retire",
+      "action": "Remove the global sidebar edge-shadow hack. If the design calls for a shadow, apply it directly to the sidebar container in Theme Builder.",
+      "url": "https://divihacks.com/docs/other-designs/#elegant-sidebar"
+    },
+    "P50": {
+      "title": "Instagram Icon Gradient",
+      "route": "Native",
+      "action": "Use a native icon or reviewed SVG with an Instagram gradient treatment. Preserve the destination and an accessible label.",
+      "url": "https://divihacks.com/docs/icon-hacks/#instagram-gradient"
+    },
+    "P51": {
+      "title": "Animations",
+      "route": "Manual",
+      "action": "Use native Animation, Scroll Effects, or Interactions where the trigger and motion match. Recreate any remaining animation as a scoped effect and honor reduced motion.",
+      "url": "https://divihacks.com/docs/animations/"
+    },
+    "P52": {
+      "title": "Menu Animations",
+      "route": "Manual",
+      "action": "Use the current Menu module’s styling and transitions for supported motion. Scope any special submenu animation to the menu and verify hover, focus, and touch.",
+      "url": "https://divihacks.com/docs/menu-animations/"
+    },
+    "P53": {
+      "title": "Blurb Effects",
+      "route": "Manual",
+      "action": "Rebuild with native Blurb or Group styles, hover controls, and Interactions. Compare special overlay effects separately and preserve accessible links.",
+      "url": "https://divihacks.com/docs/blurb-effects/"
+    },
+    "P54": {
+      "title": "Blog Styles",
+      "route": "Native",
+      "action": "Rebuild featured, grid, or short-list designs with Divi 5 Loop Builder or Blog module layouts. Verify query, taxonomy, thumbnails, pagination, and responsive cards.",
+      "url": "https://divihacks.com/docs/blog-styles/"
+    },
+    "P55": {
+      "title": "Hide/Show Content if Logged In/Out",
+      "route": "Native",
+      "action": "Use Divi Conditions for logged-in status or roles. Enforce access to protected content server-side and test signed-out output and caching.",
+      "url": "https://divihacks.com/docs/admin-hacks/#hide-show"
+    },
+    "P56": {
+      "title": "Element Shadows",
+      "route": "Manual",
+      "action": "Use native box shadows for ordinary shadows. Recreate corner, bend, and other decorative shadows with scoped CSS on the intended element.",
+      "url": "https://divihacks.com/docs/other-designs/#element-shadows"
+    },
+    "P57": {
+      "title": "Divi Theme Options Tweaks",
+      "route": "Retire",
+      "action": "Drop old Theme Options editor injections. Use the current Divi CSS fields or a child-theme stylesheet for authored CSS.",
+      "url": "https://divihacks.com/docs/admin-hacks/#theme-options"
+    },
+    "P58": {
+      "title": "Modules Inside Modules",
+      "route": "Native",
+      "action": "Use a Divi Component or Library item for editable layouts. Locate legacy shortcode references and replace them at their actual insertion points. Plain-text fields may need a layout redesign.",
+      "url": "https://divihacks.com/docs/admin-hacks/#modules"
+    },
+    "P59": {
+      "title": "Collapse Mobile Submenus",
+      "route": "Pro import available",
+      "action": "Open Divi Powers → Mobile Menu. The existing Pro importer maps the legacy submenu collapse choice into unconfigured settings. On a phone, test the parent link and separate submenu toggle.",
+      "url": "https://divihacks.com/docs/collapse-mobile-submenus/"
+    },
+    "P60": {
+      "title": "Device-Specific Classes",
+      "route": "Native",
+      "action": "Use responsive settings for viewport behavior and Divi Conditions if actual device type is the requirement. Rewrite custom device-prefixed CSS locally where styling still needs it.",
+      "url": "https://divihacks.com/docs/admin-hacks/#device-classes"
+    },
+    "P61": {
+      "title": "Mobile-Friendly Backend Builder",
+      "route": "Retire",
+      "action": "Drop the legacy backend builder CSS patch. Use the supported Divi 5 editor and responsive preview workflows.",
+      "url": "https://divihacks.com/docs/admin-hacks/#mobile-friendly"
+    },
+    "P62": {
+      "title": "Visual Builder Module Hover Helper",
+      "route": "Retire",
+      "action": "Drop the legacy editor hover CSS and use the current builder interaction modes.",
+      "url": "https://divihacks.com/docs/admin-hacks/#module-hover"
+    },
+    "P63": {
+      "title": "Section Divider Shadows",
+      "route": "Manual",
+      "action": "Keep native section dividers where equivalent. Recreate the shadow on the divider layer with scoped CSS or an SVG filter and check clipping and overlap.",
+      "url": "https://divihacks.com/docs/section-divider-shadows/"
+    },
+    "P64": {
+      "title": "Add Quick Links to Admin Bar",
+      "route": "Powers",
+      "action": "Use the existing Divi Powers admin-bar utilities for supported shortcuts. Enable only the shortcuts needed and check permission and destination coverage manually.",
+      "url": "https://divihacks.com/docs/admin-hacks/#quick-links"
+    },
+    "P65": {
+      "title": "Columns in Dropdowns",
+      "route": "Compatibility CSS",
+      "action": "Enable Menu Dropdown Columns for ordinary nested WordPress links in a Divi Menu module. Keep nav-columns and alignment classes. Test keyboard and mobile navigation. Embedded Divi Library dropdowns still require a renderer.",
+      "url": "https://divihacks.com/docs/theme-customizations/#columns"
+    },
+    "P66": {
+      "title": "Font Awesome Icons in Menus",
+      "route": "Native",
+      "action": "Use native menu icons where available or reviewed icon assets in a custom Theme Builder navigation. Preserve link text and usable focus states.",
+      "url": "https://divihacks.com/docs/theme-customizations/#icons"
+    },
+    "P67": {
+      "title": "Duplicate Post types",
+      "route": "Powers",
+      "action": "Use the existing Free Duplicate Content action for supported posts, pages, and public custom post types. Use Divi Library duplication for layouts where needed. Verify permissions, taxonomy, and metadata.",
+      "url": "https://divihacks.com/docs/admin-hacks/#duplicate"
+    },
+    "P68": {
+      "title": "Hide Headers, Footer, & Logo on a Page-by-Page Basis",
+      "route": "Native",
+      "action": "Assign a page-specific Theme Builder template or adjust the affected header or footer layout. Avoid global rules that hide the logo or wrappers across unrelated pages.",
+      "url": "https://divihacks.com/docs/admin-hacks/#hide-header"
+    },
+    "P69": {
+      "title": "SVG Uploads",
+      "route": "Retire",
+      "action": "Retire the legacy MIME-only SVG upload override. Use a maintained SVG sanitizer with uploader controls when uploads are needed, or use reviewed assets in the native SVG module.",
+      "url": "https://divihacks.com/docs/admin-hacks/#svg"
+    },
+    "P70": {
+      "title": "Extended Theme Customizer",
+      "route": "Manual",
+      "action": "Move compatible header, footer, typography, and menu design into Theme Builder and presets. Review each saved Customizer key individually. Keep separately supported Mobile Menu settings in its importer.",
+      "url": "https://divihacks.com/docs/theme-customizations/#more"
+    },
+    "E01": {
+      "title": "Tooltips",
+      "route": "Powers",
+      "action": "Rebuild each trigger and content pair with Triggers & Targets tooltip or popover mode. Verify focus, keyboard dismissal, and touch access. Automatic conversion is pending.",
+      "url": "https://divihacks.com/docs/tooltips/"
+    },
+    "E02": {
+      "title": "Custom Reveals",
+      "route": "Powers",
+      "action": "Use Triggers & Targets for inline shows and toggles. Preserve trigger and content pairing, initial open state, scroll, and exclusive reveal behavior. Verify missing parity before switching.",
+      "url": "https://divihacks.com/docs/custom-reveals/"
+    },
+    "E03": {
+      "title": "Wrap Elements in Shortcodes",
+      "route": "Retire",
+      "action": "Retire the generic wrapper interpreter. Replace the underlying behavior with end-to-end supported module or shortcode usage where appropriate. Flag each detected wrapper for review."
+    },
+    "E04": {
+      "title": "Stacked Login Form",
+      "route": "Powers",
+      "action": "Build the visual stack with Pro Custom Login or Member Experience. Verify native reset, authentication, and redirect flows."
+    },
+    "E05": {
+      "title": "Per-Page Code",
+      "route": "Retire",
+      "action": "Keep saved code in the audit for review. Move intentional, reviewed CSS to an approved scope. Leave executable JavaScript and HTML out of automatic imports."
+    },
+    "E06": {
+      "title": "Always Show Hover/Responsive Styling Buttons",
+      "route": "Retire",
+      "action": "Drop legacy editor overrides. The current Divi UI owns those controls."
+    },
+    "E07": {
+      "title": "Divi Library Featured Image Column",
+      "route": "Retire",
+      "action": "Omit the list-table augmentation. It affects admin workflow, so no layout migration is required."
+    },
+    "E08": {
+      "title": "Custom Search Results",
+      "route": "Native",
+      "action": "Build a Theme Builder Search Results template and preserve the search query, pagination, and empty state."
+    },
+    "E09": {
+      "title": "Custom Author Archives",
+      "route": "Native",
+      "action": "Use Theme Builder author archive assignments and current-author query data. Check author URLs and pagination."
+    },
+    "E10": {
+      "title": "Custom Post Type Archives",
+      "route": "Native",
+      "action": "Create Theme Builder templates for supported post-type archive assignments. Verify query, ordering, and any type-specific exclusions."
+    },
+    "E11": {
+      "title": "Custom Tag Archives",
+      "route": "Native",
+      "action": "Assign an archive template to the required tags and retain the current-tag query."
+    },
+    "E12": {
+      "title": "Custom Category Archives",
+      "route": "Native",
+      "action": "Assign a category archive template and keep the current-category query, pagination, and hierarchy behavior."
+    },
+    "E13": {
+      "title": "Custom Default Posts Archives",
+      "route": "Native",
+      "action": "Recreate the affected archive or posts page in Theme Builder and preserve its query context. Check date archives and the posts page separately if used."
+    },
+    "E14": {
+      "title": "Preloader",
+      "route": "Pro import available",
+      "action": "Compare the legacy choices with your Divi Powers Preloader settings. The existing Pro importer covers supported built-in settings. Review custom HTML or CSS separately and test navigation and reduced motion."
+    },
+    "E15": {
+      "title": "Custom Dropdowns",
+      "route": "Manual",
+      "action": "Find the Divi Library layout or trigger referenced by this menu item. Rebuild embedded content inside a Divi 5 Dropdown. Test open and closed states, keyboard access, and phone behavior."
+    },
+    "E16": {
+      "title": "Full-Width Posts by Default",
+      "route": "Native",
+      "action": "Use an All Posts body template with a full-width layout. Check existing template overrides."
+    },
+    "E17": {
+      "title": "Current User Body Classes",
+      "route": "Retire",
+      "action": "Retire broad identity attributes on the document body. Move logged-in or role behavior into Divi Conditions and use actual access controls for protected data."
+    },
+    "E18": {
+      "title": "Testimonial Styles",
+      "route": "Compatibility CSS",
+      "action": "Enable Testimonial Styles to preserve event-box on the saved Testimonial module. Check author, content link, and panel height."
+    },
+    "E19": {
+      "title": "Blurb Styles",
+      "route": "Compatibility CSS",
+      "action": "Enable Blurb Styles to preserve supported legacy Blurb classes. Verify title, icon or image, and content spacing."
+    },
+    "E20": {
+      "title": "Module Styles",
+      "route": "Compatibility CSS",
+      "action": "Enable Module Borders, Bevels, and Shadows to preserve supported classes such as frame-border, inset-bevel, and round-bevel. Check shadows and overflow on the owning element."
+    },
+    "E21": {
+      "title": "Archive Grid",
+      "route": "Native",
+      "action": "Use Theme Builder archive templates and a Loop Builder grid. Preserve filters, query context, and pagination."
+    },
+    "E22": {
+      "title": "Remove Sidebar From Archives",
+      "route": "Native",
+      "action": "Use a full-width archive body template and verify category, tag, author, and custom post type assignments."
+    },
+    "E23": {
+      "title": "Device-Specific CSS with duplicate preloader key",
+      "route": "Native",
+      "action": "Recreate device-specific CSS using responsive settings or scoped media queries. The legacy switch shares the Preloader key. Check for device-specific CSS before treating it as active."
+    },
+    "E24": {
+      "title": "App-Style Mobile Header",
+      "route": "Native",
+      "action": "Use a compact mobile-specific header in Theme Builder with native layout and visibility rules. The audited Free source has removed the old App Navigation setting, so that feature is not a migration dependency."
+    },
+    "E25": {
+      "title": "Hover Animations",
+      "route": "Manual",
+      "action": "Use native hover transforms or Interactions for equivalent effects. Keep unmatched keyframes scoped and honor reduced motion."
+    },
+    "E26": {
+      "title": "Blog Grid Corner Shadows",
+      "route": "Manual",
+      "action": "Style the actual blog or Loop card with a scoped shadow. Compare card overflow and responsive reflow."
+    },
+    "E27": {
+      "title": "Admin Dashboard Custom CSS",
+      "route": "Retire",
+      "action": "Retire raw legacy admin CSS output. Review intentional administrative styling independently with appropriate capability and scope. Skip automatic import entirely."
+    },
+    "E28": {
+      "title": "Standalone text-logo settings",
+      "route": "Native",
+      "action": "If the legacy setting is actually active, recreate the text logo with a Theme Builder Heading or Text module and a home link. The shipped script has no direct loader reference in the audited source. Confirm active use before migration."
+    },
+    "E29": {
+      "title": "Archive and search display shortcodes",
+      "route": "Native",
+      "action": "Map author, category, tag, and search labels to the correct dynamic template context. Replace result counts and post type labels individually where the equivalent is available. Flag unresolved shortcode output for layout review."
+    },
+    "E30": {
+      "title": "Licensing and update settings",
+      "route": "Retire",
+      "action": "Exclude legacy license keys, credentials, updater state, and telemetry from migration. Keep settings detection limited to the names needed for the audit."
+    }
+  },
+  "guide_decisions": {
+    "row-layouts": "P01",
+    "center-alignment": "P02",
+    "mobile-menu-styles": "P03",
+    "sticky-element": "P05",
+    "custom-lightbox-popups": "P06",
+    "mobile-parallax": "P08",
+    "parallax-elements": "P11",
+    "custom-tabs": "P15",
+    "hide-show-content-based-on-time-date": "P17",
+    "closeable-elements": "P18",
+    "custom-menus": "P21",
+    "background-effects": "P22",
+    "custom-svgs": "P23",
+    "custom-scrollbars": "P24",
+    "custom-tables": "P26",
+    "custom-footer": "P28",
+    "parallax-overlays": "P32",
+    "blur-parallax-backgrounds": "P33",
+    "text-styles": "P34",
+    "module-shapes": "P35",
+    "image-shapes": "P36",
+    "mobile-header": "P37",
+    "reveal-footer": "P40",
+    "device-specific-alignment": "P41",
+    "custom-dividers": "P43",
+    "instagram-filters": "P48",
+    "animations": "P51",
+    "menu-animations": "P52",
+    "blurb-effects": "P53",
+    "blog-styles": "P54",
+    "collapse-mobile-submenus": "P59",
+    "section-divider-shadows": "P63",
+    "custom-reveals": "E02",
+    "tooltips": "E01"
+  },
+  "token_decisions": {
+    "post_password": ["P27"],
+    "align-justify": [
+      "P15"
+    ],
+    "always-visitable": [
+      "P37",
+      "P03"
+    ],
+    "animate-bounce": [
+      "P51"
+    ],
+    "animate-bounceIn": [
+      "P51"
+    ],
+    "animate-bounceInDown": [
+      "P51"
+    ],
+    "animate-bounceInLeft": [
+      "P51"
+    ],
+    "animate-bounceInRight": [
+      "P51"
+    ],
+    "animate-bounceInUp": [
+      "P51"
+    ],
+    "animate-flash": [
+      "P51"
+    ],
+    "animate-headShake": [
+      "P51"
+    ],
+    "animate-hinge": [
+      "P51"
+    ],
+    "animate-jackInTheBox": [
+      "P51"
+    ],
+    "animate-jello": [
+      "P51"
+    ],
+    "animate-lightSpeedIn": [
+      "P51"
+    ],
+    "animate-pulse": [
+      "P51"
+    ],
+    "animate-rubberBand": [
+      "P51"
+    ],
+    "animate-shake": [
+      "P51"
+    ],
+    "animate-swing": [
+      "P51"
+    ],
+    "animate-tada": [
+      "P51"
+    ],
+    "animate-wobble": [
+      "P51"
+    ],
+    "arrow-bottom-onbottom": [
+      "P43"
+    ],
+    "arrow-bottom-ontop": [
+      "P43"
+    ],
+    "arrow-top-onbottom": [
+      "P43"
+    ],
+    "arrow-top-ontop": [
+      "P43"
+    ],
+    "arrow2-bottom-onbottom": [
+      "P43"
+    ],
+    "arrow2-bottom-ontop": [
+      "P43"
+    ],
+    "arrow2-top-onbottom": [
+      "P43"
+    ],
+    "arrow2-top-ontop": [
+      "P43"
+    ],
+    "arrow3-bottom-onbottom": [
+      "P43"
+    ],
+    "arrow3-bottom-ontop": [
+      "P43"
+    ],
+    "arrow3-top-onbottom": [
+      "P43"
+    ],
+    "arrow3-top-ontop": [
+      "P43"
+    ],
+    "asymmetric-bottom-onbottom": [
+      "P43"
+    ],
+    "asymmetric-bottom-ontop": [
+      "P43"
+    ],
+    "asymmetric-top-onbottom": [
+      "P43"
+    ],
+    "asymmetric-top-ontop": [
+      "P43"
+    ],
+    "asymmetric2-bottom-onbottom": [
+      "P43"
+    ],
+    "asymmetric2-bottom-ontop": [
+      "P43"
+    ],
+    "asymmetric2-top-onbottom": [
+      "P43"
+    ],
+    "asymmetric2-top-ontop": [
+      "P43"
+    ],
+    "asymmetric3-bottom-onbottom": [
+      "P43"
+    ],
+    "asymmetric3-bottom-ontop": [
+      "P43"
+    ],
+    "asymmetric3-top-onbottom": [
+      "P43"
+    ],
+    "asymmetric3-top-ontop": [
+      "P43"
+    ],
+    "asymmetric4-bottom-onbottom": [
+      "P43"
+    ],
+    "asymmetric4-bottom-ontop": [
+      "P43"
+    ],
+    "asymmetric4-top-onbottom": [
+      "P43"
+    ],
+    "asymmetric4-top-ontop": [
+      "P43"
+    ],
+    "blur1": [
+      "P33"
+    ],
+    "blur2": [
+      "P33"
+    ],
+    "blur3": [
+      "P33"
+    ],
+    "blur4": [
+      "P33"
+    ],
+    "blur5": [
+      "P33"
+    ],
+    "blur6": [
+      "P33"
+    ],
+    "book-bottom-onbottom": [
+      "P43"
+    ],
+    "book-bottom-ontop": [
+      "P43"
+    ],
+    "book-top-onbottom": [
+      "P43"
+    ],
+    "book-top-ontop": [
+      "P43"
+    ],
+    "bottom-corners-shadow": [
+      "P56",
+      "E20"
+    ],
+    "bottom-divider-shadow-10": [
+      "P63"
+    ],
+    "bottom-divider-shadow-10-flip": [
+      "P63"
+    ],
+    "bottom-divider-shadow-3": [
+      "P63"
+    ],
+    "bottom-divider-shadow-3-flip": [
+      "P63"
+    ],
+    "bottom-divider-shadow-5": [
+      "P63"
+    ],
+    "bottom-divider-shadow-5-flip": [
+      "P63"
+    ],
+    "bottom-flip-x": [
+      "P43"
+    ],
+    "bottom-flip-xy": [
+      "P43"
+    ],
+    "bottom-flip-y": [
+      "P43"
+    ],
+    "bottom-left-shadow": [
+      "P56",
+      "E20"
+    ],
+    "bottom-right-shadow": [
+      "P56",
+      "E20"
+    ],
+    "bumps-bottom-onbottom": [
+      "P43"
+    ],
+    "bumps-bottom-ontop": [
+      "P43"
+    ],
+    "bumps-top-onbottom": [
+      "P43"
+    ],
+    "bumps-top-ontop": [
+      "P43"
+    ],
+    "castle-bottom-onbottom": [
+      "P43"
+    ],
+    "castle-bottom-ontop": [
+      "P43"
+    ],
+    "castle-top-onbottom": [
+      "P43"
+    ],
+    "castle-top-ontop": [
+      "P43"
+    ],
+    "checkers-bottom-onbottom": [
+      "P43"
+    ],
+    "checkers-bottom-ontop": [
+      "P43"
+    ],
+    "checkers-top-onbottom": [
+      "P43"
+    ],
+    "checkers-top-ontop": [
+      "P43"
+    ],
+    "chevron-down": [
+      "P35"
+    ],
+    "chevron-left": [
+      "P35"
+    ],
+    "chevron-right": [
+      "P35"
+    ],
+    "chevron-up": [
+      "P35"
+    ],
+    "clouds-bottom-onbottom": [
+      "P43"
+    ],
+    "clouds-bottom-ontop": [
+      "P43"
+    ],
+    "clouds-top-onbottom": [
+      "P43"
+    ],
+    "clouds-top-ontop": [
+      "P43"
+    ],
+    "clouds2-bottom-onbottom": [
+      "P43"
+    ],
+    "clouds2-bottom-ontop": [
+      "P43"
+    ],
+    "clouds2-top-onbottom": [
+      "P43"
+    ],
+    "clouds2-top-ontop": [
+      "P43"
+    ],
+    "clouds3-bottom-onbottom": [
+      "P43"
+    ],
+    "clouds3-bottom-ontop": [
+      "P43"
+    ],
+    "clouds3-top-onbottom": [
+      "P43"
+    ],
+    "clouds3-top-ontop": [
+      "P43"
+    ],
+    "clouds4-bottom-onbottom": [
+      "P43"
+    ],
+    "clouds4-bottom-ontop": [
+      "P43"
+    ],
+    "clouds4-top-onbottom": [
+      "P43"
+    ],
+    "clouds4-top-ontop": [
+      "P43"
+    ],
+    "corners-bottom-onbottom": [
+      "P43"
+    ],
+    "corners-bottom-ontop": [
+      "P43"
+    ],
+    "corners-top-onbottom": [
+      "P43"
+    ],
+    "corners-top-ontop": [
+      "P43"
+    ],
+    "curve-bottom-onbottom": [
+      "P43"
+    ],
+    "curve-bottom-ontop": [
+      "P43"
+    ],
+    "curve-top-onbottom": [
+      "P43"
+    ],
+    "curve-top-ontop": [
+      "P43"
+    ],
+    "curve2-bottom-onbottom": [
+      "P43"
+    ],
+    "curve2-bottom-ontop": [
+      "P43"
+    ],
+    "curve2-top-onbottom": [
+      "P43"
+    ],
+    "curve2-top-ontop": [
+      "P43"
+    ],
+    "custom-column-1": [
+      "P01"
+    ],
+    "custom-column-10": [
+      "P01"
+    ],
+    "custom-column-11": [
+      "P01"
+    ],
+    "custom-column-12": [
+      "P01"
+    ],
+    "custom-column-2": [
+      "P01"
+    ],
+    "custom-column-3": [
+      "P01"
+    ],
+    "custom-column-4": [
+      "P01"
+    ],
+    "custom-column-5": [
+      "P01"
+    ],
+    "custom-column-6": [
+      "P01"
+    ],
+    "custom-column-7": [
+      "P01"
+    ],
+    "custom-column-8": [
+      "P01"
+    ],
+    "custom-column-9": [
+      "P01"
+    ],
+    "custom-menu": [
+      "P21"
+    ],
+    "custom-row": [
+      "P01"
+    ],
+    "custom-svg": [
+      "P23"
+    ],
+    "custom-table": [
+      "P26"
+    ],
+    "custom-tabs": [
+      "P15"
+    ],
+    "cutout": [
+      "P34"
+    ],
+    "cutout-parallax": [
+      "P34"
+    ],
+    "dh-bottom-divider-arrow-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-arrow-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-asymmetric-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-asymmetric-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-book-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-book-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-bumps-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-bumps-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-castle-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-castle-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-checkers-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-checkers-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-clouds-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-clouds-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-corners-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-corners-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-curve-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-curve-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-fade-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-fade-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-graph-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-graph-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-lines-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-lines-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-mountains-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-mountains-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-points-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-points-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-ramp-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-ramp-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-slant-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-slant-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-torn": [
+      "P43"
+    ],
+    "dh-bottom-divider-triangle-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-triangle-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-wave-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-wave-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-waves-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-waves-top": [
+      "P43"
+    ],
+    "dh-bottom-divider-zigzag-bottom": [
+      "P43"
+    ],
+    "dh-bottom-divider-zigzag-top": [
+      "P43"
+    ],
+    "dh-top-divider-arrow-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-arrow-top": [
+      "P43"
+    ],
+    "dh-top-divider-asymmetric-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-asymmetric-top": [
+      "P43"
+    ],
+    "dh-top-divider-book-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-book-top": [
+      "P43"
+    ],
+    "dh-top-divider-bumps-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-bumps-top": [
+      "P43"
+    ],
+    "dh-top-divider-castle-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-castle-top": [
+      "P43"
+    ],
+    "dh-top-divider-checkers-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-checkers-top": [
+      "P43"
+    ],
+    "dh-top-divider-clouds-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-clouds-top": [
+      "P43"
+    ],
+    "dh-top-divider-corners-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-corners-top": [
+      "P43"
+    ],
+    "dh-top-divider-curve-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-curve-top": [
+      "P43"
+    ],
+    "dh-top-divider-fade-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-fade-top": [
+      "P43"
+    ],
+    "dh-top-divider-graph-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-graph-top": [
+      "P43"
+    ],
+    "dh-top-divider-lines-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-lines-top": [
+      "P43"
+    ],
+    "dh-top-divider-mountains-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-mountains-top": [
+      "P43"
+    ],
+    "dh-top-divider-points-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-points-top": [
+      "P43"
+    ],
+    "dh-top-divider-ramp-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-ramp-top": [
+      "P43"
+    ],
+    "dh-top-divider-slant-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-slant-top": [
+      "P43"
+    ],
+    "dh-top-divider-torn": [
+      "P43"
+    ],
+    "dh-top-divider-triangle-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-triangle-top": [
+      "P43"
+    ],
+    "dh-top-divider-wave-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-wave-top": [
+      "P43"
+    ],
+    "dh-top-divider-waves-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-waves-top": [
+      "P43"
+    ],
+    "dh-top-divider-zigzag-bottom": [
+      "P43"
+    ],
+    "dh-top-divider-zigzag-top": [
+      "P43"
+    ],
+    "diamond": [
+      "P35"
+    ],
+    "emboss": [
+      "P34"
+    ],
+    "fade-bottom-onbottom": [
+      "P43"
+    ],
+    "fade-bottom-ontop": [
+      "P43"
+    ],
+    "fade-top-onbottom": [
+      "P43"
+    ],
+    "fade-top-ontop": [
+      "P43"
+    ],
+    "featured-grid-style": [
+      "P54"
+    ],
+    "filter-1977": [
+      "P48"
+    ],
+    "filter-aden": [
+      "P48"
+    ],
+    "filter-amaro": [
+      "P48"
+    ],
+    "filter-ashby": [
+      "P48"
+    ],
+    "filter-brannan": [
+      "P48"
+    ],
+    "filter-brooklyn": [
+      "P48"
+    ],
+    "filter-charmes": [
+      "P48"
+    ],
+    "filter-clarendon": [
+      "P48"
+    ],
+    "filter-crema": [
+      "P48"
+    ],
+    "filter-dogpatch": [
+      "P48"
+    ],
+    "filter-earlybird": [
+      "P48"
+    ],
+    "filter-gingham": [
+      "P48"
+    ],
+    "filter-ginza": [
+      "P48"
+    ],
+    "filter-hefe": [
+      "P48"
+    ],
+    "filter-helena": [
+      "P48"
+    ],
+    "filter-hudson": [
+      "P48"
+    ],
+    "filter-inkwell": [
+      "P48"
+    ],
+    "filter-juno": [
+      "P48"
+    ],
+    "filter-kelvin": [
+      "P48"
+    ],
+    "filter-lark": [
+      "P48"
+    ],
+    "filter-lofi": [
+      "P48"
+    ],
+    "filter-ludwig": [
+      "P48"
+    ],
+    "filter-maven": [
+      "P48"
+    ],
+    "filter-mayfair": [
+      "P48"
+    ],
+    "filter-moon": [
+      "P48"
+    ],
+    "filter-nashville": [
+      "P48"
+    ],
+    "filter-perpetua": [
+      "P48"
+    ],
+    "filter-poprocket": [
+      "P48"
+    ],
+    "filter-reyes": [
+      "P48"
+    ],
+    "filter-rise": [
+      "P48"
+    ],
+    "filter-sierra": [
+      "P48"
+    ],
+    "filter-skyline": [
+      "P48"
+    ],
+    "filter-slumber": [
+      "P48"
+    ],
+    "filter-stinson": [
+      "P48"
+    ],
+    "filter-sutro": [
+      "P48"
+    ],
+    "filter-toaster": [
+      "P48"
+    ],
+    "filter-valencia": [
+      "P48"
+    ],
+    "filter-vesper": [
+      "P48"
+    ],
+    "filter-walden": [
+      "P48"
+    ],
+    "filter-willow": [
+      "P48"
+    ],
+    "filter-xpro-ii": [
+      "P48"
+    ],
+    "fractal": [
+      "E19",
+      "E20"
+    ],
+    "frame-border": [
+      "E20"
+    ],
+    "gradient-overlay": [
+      "P32"
+    ],
+    "gradient-overlay-reflect": [
+      "P32"
+    ],
+    "gradient-overlay-rotate-180": [
+      "P32"
+    ],
+    "gradient-overlay-rotate-270": [
+      "P32"
+    ],
+    "gradient-overlay-rotate-90": [
+      "P32"
+    ],
+    "graph-bottom-onbottom": [
+      "P43"
+    ],
+    "graph-bottom-ontop": [
+      "P43"
+    ],
+    "graph-top-onbottom": [
+      "P43"
+    ],
+    "graph-top-ontop": [
+      "P43"
+    ],
+    "graph2-bottom-onbottom": [
+      "P43"
+    ],
+    "graph2-bottom-ontop": [
+      "P43"
+    ],
+    "graph2-top-onbottom": [
+      "P43"
+    ],
+    "graph2-top-ontop": [
+      "P43"
+    ],
+    "graph3-bottom-onbottom": [
+      "P43"
+    ],
+    "graph3-bottom-ontop": [
+      "P43"
+    ],
+    "graph3-top-onbottom": [
+      "P43"
+    ],
+    "graph3-top-ontop": [
+      "P43"
+    ],
+    "graph4-bottom-onbottom": [
+      "P43"
+    ],
+    "graph4-bottom-ontop": [
+      "P43"
+    ],
+    "graph4-top-onbottom": [
+      "P43"
+    ],
+    "graph4-top-ontop": [
+      "P43"
+    ],
+    "horizonal-hexagon": [
+      "P35"
+    ],
+    "horizontal-bend-shadow": [
+      "P56",
+      "E20"
+    ],
+    "horizontal-gradient-row": [
+      "P26"
+    ],
+    "horizontal-modules": [
+      "P01"
+    ],
+    "horizontal-skew-left": [
+      "P35"
+    ],
+    "horizontal-skew-right": [
+      "P35"
+    ],
+    "hover-bounce": [
+      "P51"
+    ],
+    "hover-flash": [
+      "P51"
+    ],
+    "hover-grow": [
+      "P51"
+    ],
+    "hover-jello": [
+      "P51"
+    ],
+    "hover-pulse": [
+      "P51"
+    ],
+    "hover-rubberBand": [
+      "P51"
+    ],
+    "hover-shake": [
+      "P51"
+    ],
+    "hover-swing": [
+      "P51"
+    ],
+    "hover-tada": [
+      "P51"
+    ],
+    "hover-wobble": [
+      "P51"
+    ],
+    "image-chevron-down": [
+      "P36"
+    ],
+    "image-chevron-left": [
+      "P36"
+    ],
+    "image-chevron-right": [
+      "P36"
+    ],
+    "image-chevron-up": [
+      "P36"
+    ],
+    "image-diamond": [
+      "P36"
+    ],
+    "image-horizontal-skew-left": [
+      "P36"
+    ],
+    "image-horizontal-skew-right": [
+      "P36"
+    ],
+    "image-point-down": [
+      "P36"
+    ],
+    "image-point-left": [
+      "P36"
+    ],
+    "image-point-right": [
+      "P36"
+    ],
+    "image-point-up": [
+      "P36"
+    ],
+    "image-polygon-bottom-left": [
+      "P36"
+    ],
+    "image-polygon-bottom-right": [
+      "P36"
+    ],
+    "image-polygon-top-left": [
+      "P36"
+    ],
+    "image-polygon-top-right": [
+      "P36"
+    ],
+    "image-slant-down-left": [
+      "P36"
+    ],
+    "image-slant-down-right": [
+      "P36"
+    ],
+    "image-slant-left-bottom": [
+      "P36"
+    ],
+    "image-slant-left-top": [
+      "P36"
+    ],
+    "image-slant-right-bottom": [
+      "P36"
+    ],
+    "image-slant-right-top": [
+      "P36"
+    ],
+    "image-slant-up-left": [
+      "P36"
+    ],
+    "image-slant-up-right": [
+      "P36"
+    ],
+    "image-star": [
+      "P36"
+    ],
+    "image-vertical-hexagon": [
+      "P36"
+    ],
+    "image-vertical-skew-left": [
+      "P36"
+    ],
+    "image-vertical-skew-right": [
+      "P36"
+    ],
+    "image-warp-square": [
+      "P36"
+    ],
+    "image-wide-bottom-trapezoid": [
+      "P36"
+    ],
+    "image-wide-left-trapezoid": [
+      "P36"
+    ],
+    "image-wide-right-trapezoid": [
+      "P36"
+    ],
+    "image-wide-top-trapezoid": [
+      "P36"
+    ],
+    "inset": [
+      "P34"
+    ],
+    "inset-bevel": [
+      "E20"
+    ],
+    "left-shadow": [
+      "P34"
+    ],
+    "lines-bottom-onbottom": [
+      "P43"
+    ],
+    "lines-bottom-ontop": [
+      "P43"
+    ],
+    "lines-top-onbottom": [
+      "P43"
+    ],
+    "lines-top-ontop": [
+      "P43"
+    ],
+    "mobile-menu-fullscreen": [
+      "P37",
+      "P03"
+    ],
+    "mobile-menu-slide-in": [
+      "P37",
+      "P03"
+    ],
+    "mobile-parallax": [
+      "P08"
+    ],
+    "mountains-bottom-onbottom": [
+      "P43"
+    ],
+    "mountains-bottom-ontop": [
+      "P43"
+    ],
+    "mountains-top-onbottom": [
+      "P43"
+    ],
+    "mountains-top-ontop": [
+      "P43"
+    ],
+    "mountains2-bottom-onbottom": [
+      "P43"
+    ],
+    "mountains2-bottom-ontop": [
+      "P43"
+    ],
+    "mountains2-top-onbottom": [
+      "P43"
+    ],
+    "mountains2-top-ontop": [
+      "P43"
+    ],
+    "outline": [
+      "P34"
+    ],
+    "parallax-fast": [
+      "P11"
+    ],
+    "parallax-fast-left": [
+      "P11"
+    ],
+    "parallax-fast-right": [
+      "P11"
+    ],
+    "parallax-faster": [
+      "P11"
+    ],
+    "parallax-slow": [
+      "P11"
+    ],
+    "parallax-slow-left": [
+      "P11"
+    ],
+    "parallax-slow-right": [
+      "P11"
+    ],
+    "parallax-slower": [
+      "P11"
+    ],
+    "phone-col-1": [
+      "P01"
+    ],
+    "phone-col-10": [
+      "P01"
+    ],
+    "phone-col-11": [
+      "P01"
+    ],
+    "phone-col-12": [
+      "P01"
+    ],
+    "phone-col-2": [
+      "P01"
+    ],
+    "phone-col-3": [
+      "P01"
+    ],
+    "phone-col-4": [
+      "P01"
+    ],
+    "phone-col-5": [
+      "P01"
+    ],
+    "phone-col-6": [
+      "P01"
+    ],
+    "phone-col-7": [
+      "P01"
+    ],
+    "phone-col-8": [
+      "P01"
+    ],
+    "phone-col-9": [
+      "P01"
+    ],
+    "phone-module-align-center": [
+      "P41"
+    ],
+    "phone-module-align-left": [
+      "P41"
+    ],
+    "phone-module-align-right": [
+      "P41"
+    ],
+    "phone-row-align-center": [
+      "P41"
+    ],
+    "phone-row-align-left": [
+      "P41"
+    ],
+    "phone-row-align-right": [
+      "P41"
+    ],
+    "phone-text-align-center": [
+      "P41"
+    ],
+    "phone-text-align-left": [
+      "P41"
+    ],
+    "phone-text-align-right": [
+      "P41"
+    ],
+    "point-down": [
+      "P35"
+    ],
+    "point-left": [
+      "P35"
+    ],
+    "point-right": [
+      "P35"
+    ],
+    "point-up": [
+      "P35"
+    ],
+    "points-bottom-onbottom": [
+      "P43"
+    ],
+    "points-bottom-ontop": [
+      "P43"
+    ],
+    "points-top-onbottom": [
+      "P43"
+    ],
+    "points-top-ontop": [
+      "P43"
+    ],
+    "polygon-bottom-left": [
+      "P35"
+    ],
+    "polygon-bottom-right": [
+      "P35"
+    ],
+    "polygon-top-left": [
+      "P35"
+    ],
+    "polygon-top-right": [
+      "P35"
+    ],
+    "pop-dark-text": [
+      "P34"
+    ],
+    "pop-light-text": [
+      "P34"
+    ],
+    "ramp-bottom-onbottom": [
+      "P43"
+    ],
+    "ramp-bottom-ontop": [
+      "P43"
+    ],
+    "ramp-top-onbottom": [
+      "P43"
+    ],
+    "ramp-top-ontop": [
+      "P43"
+    ],
+    "ramp2-bottom-onbottom": [
+      "P43"
+    ],
+    "ramp2-bottom-ontop": [
+      "P43"
+    ],
+    "ramp2-top-onbottom": [
+      "P43"
+    ],
+    "ramp2-top-ontop": [
+      "P43"
+    ],
+    "reveal-footer": [
+      "P40"
+    ],
+    "right-shadow": [
+      "P34"
+    ],
+    "round-bevel": [
+      "E20"
+    ],
+    "short-list-style": [
+      "P54"
+    ],
+    "slant-bottom-onbottom": [
+      "P43"
+    ],
+    "slant-bottom-ontop": [
+      "P43"
+    ],
+    "slant-down-left": [
+      "P35"
+    ],
+    "slant-down-right": [
+      "P35"
+    ],
+    "slant-left-bottom": [
+      "P35"
+    ],
+    "slant-left-top": [
+      "P35"
+    ],
+    "slant-right-bottom": [
+      "P35"
+    ],
+    "slant-right-top": [
+      "P35"
+    ],
+    "slant-top-onbottom": [
+      "P43"
+    ],
+    "slant-top-ontop": [
+      "P43"
+    ],
+    "slant-up-left": [
+      "P35"
+    ],
+    "slant-up-right": [
+      "P35"
+    ],
+    "slant2-bottom-onbottom": [
+      "P43"
+    ],
+    "slant2-bottom-ontop": [
+      "P43"
+    ],
+    "slant2-top-onbottom": [
+      "P43"
+    ],
+    "slant2-top-ontop": [
+      "P43"
+    ],
+    "speech-bubble-left": [
+      "P35"
+    ],
+    "speech-bubble-left-bottom": [
+      "P35"
+    ],
+    "speech-bubble-left-top": [
+      "P35"
+    ],
+    "speech-bubble-right": [
+      "P35"
+    ],
+    "speech-bubble-right-bottom": [
+      "P35"
+    ],
+    "speech-bubble-right-top": [
+      "P35"
+    ],
+    "square-grid-style": [
+      "P54"
+    ],
+    "stack": [
+      "E04",
+      "E15"
+    ],
+    "star": [
+      "P35"
+    ],
+    "sticky-column": [
+      "P05"
+    ],
+    "sticky-element": [
+      "P05"
+    ],
+    "sticky-header": [
+      "P05"
+    ],
+    "sticky-module": [
+      "P05"
+    ],
+    "sticky-row": [
+      "P05"
+    ],
+    "sticky-section": [
+      "P05"
+    ],
+    "tablet-col-1": [
+      "P01"
+    ],
+    "tablet-col-10": [
+      "P01"
+    ],
+    "tablet-col-11": [
+      "P01"
+    ],
+    "tablet-col-12": [
+      "P01"
+    ],
+    "tablet-col-2": [
+      "P01"
+    ],
+    "tablet-col-3": [
+      "P01"
+    ],
+    "tablet-col-4": [
+      "P01"
+    ],
+    "tablet-col-5": [
+      "P01"
+    ],
+    "tablet-col-6": [
+      "P01"
+    ],
+    "tablet-col-7": [
+      "P01"
+    ],
+    "tablet-col-8": [
+      "P01"
+    ],
+    "tablet-col-9": [
+      "P01"
+    ],
+    "tablet-module-align-center": [
+      "P41"
+    ],
+    "tablet-module-align-left": [
+      "P41"
+    ],
+    "tablet-module-align-right": [
+      "P41"
+    ],
+    "tablet-row-align-center": [
+      "P41"
+    ],
+    "tablet-row-align-left": [
+      "P41"
+    ],
+    "tablet-row-align-right": [
+      "P41"
+    ],
+    "tablet-text-align-center": [
+      "P41"
+    ],
+    "tablet-text-align-left": [
+      "P41"
+    ],
+    "tablet-text-align-right": [
+      "P41"
+    ],
+    "tabs-on-left": [
+      "P15"
+    ],
+    "tabs-on-right": [
+      "P15"
+    ],
+    "top-divider-shadow-10": [
+      "P63"
+    ],
+    "top-divider-shadow-10-flip": [
+      "P63"
+    ],
+    "top-divider-shadow-3": [
+      "P63"
+    ],
+    "top-divider-shadow-3-flip": [
+      "P63"
+    ],
+    "top-divider-shadow-5": [
+      "P63"
+    ],
+    "top-divider-shadow-5-flip": [
+      "P63"
+    ],
+    "top-flip-x": [
+      "P43"
+    ],
+    "top-flip-xy": [
+      "P43"
+    ],
+    "top-flip-y": [
+      "P43"
+    ],
+    "torn-onbottom": [
+      "P43"
+    ],
+    "torn-ontop": [
+      "P43"
+    ],
+    "triangle-bottom-onbottom": [
+      "P43"
+    ],
+    "triangle-bottom-ontop": [
+      "P43"
+    ],
+    "triangle-top-onbottom": [
+      "P43"
+    ],
+    "triangle-top-ontop": [
+      "P43"
+    ],
+    "triangle2-bottom-onbottom": [
+      "P43"
+    ],
+    "triangle2-bottom-ontop": [
+      "P43"
+    ],
+    "triangle2-top-onbottom": [
+      "P43"
+    ],
+    "triangle2-top-ontop": [
+      "P43"
+    ],
+    "two-column-mobile": [
+      "P01"
+    ],
+    "vertical-bend-shadow": [
+      "P56",
+      "E20"
+    ],
+    "vertical-gradient-row": [
+      "P26"
+    ],
+    "vertical-hexagon": [
+      "P35"
+    ],
+    "vertical-skew-left": [
+      "P35"
+    ],
+    "vertical-skew-right": [
+      "P35"
+    ],
+    "warp-square": [
+      "P35"
+    ],
+    "wave-bottom-onbottom": [
+      "P43"
+    ],
+    "wave-bottom-ontop": [
+      "P43"
+    ],
+    "wave-top-onbottom": [
+      "P43"
+    ],
+    "wave-top-ontop": [
+      "P43"
+    ],
+    "wave2-bottom-onbottom": [
+      "P43"
+    ],
+    "wave2-bottom-ontop": [
+      "P43"
+    ],
+    "wave2-top-onbottom": [
+      "P43"
+    ],
+    "wave2-top-ontop": [
+      "P43"
+    ],
+    "waves-bottom-onbottom": [
+      "P43"
+    ],
+    "waves-bottom-ontop": [
+      "P43"
+    ],
+    "waves-top-onbottom": [
+      "P43"
+    ],
+    "waves-top-ontop": [
+      "P43"
+    ],
+    "waves2-bottom-onbottom": [
+      "P43"
+    ],
+    "waves2-bottom-ontop": [
+      "P43"
+    ],
+    "waves2-top-onbottom": [
+      "P43"
+    ],
+    "waves2-top-ontop": [
+      "P43"
+    ],
+    "wide-bottom-trapezoid": [
+      "P35"
+    ],
+    "wide-left-trapezoid": [
+      "P35"
+    ],
+    "wide-right-trapezoid": [
+      "P35"
+    ],
+    "wide-top-trapezoid": [
+      "P35"
+    ],
+    "zigzag-bottom-onbottom": [
+      "P43"
+    ],
+    "zigzag-bottom-ontop": [
+      "P43"
+    ],
+    "zigzag-top-onbottom": [
+      "P43"
+    ],
+    "zigzag-top-ontop": [
+      "P43"
+    ],
+    "footer-on-bottom": [
+      "P04"
+    ],
+    "equal-1": [
+      "P25"
+    ],
+    "equal-2": [
+      "P25"
+    ],
+    "equal-3": [
+      "P25"
+    ],
+    "equal-4": [
+      "P25"
+    ],
+    "equal-5": [
+      "P25"
+    ],
+    "equal-6": [
+      "P25"
+    ],
+    "equal-7": [
+      "P25"
+    ],
+    "equal-8": [
+      "P25"
+    ],
+    "equal-9": [
+      "P25"
+    ],
+    "equal-10": [
+      "P25"
+    ],
+    "equal-11": [
+      "P25"
+    ],
+    "equal-12": [
+      "P25"
+    ],
+    "mobile-reverse": [
+      "P30"
+    ],
+    "full-height": [
+      "P31"
+    ],
+    "full-height-minus-both-headers": [
+      "P31"
+    ],
+    "full-height-minus-main-footer": [
+      "P31"
+    ],
+    "full-height-minus-main-header": [
+      "P31"
+    ],
+    "full-height-minus-top-header": [
+      "P31"
+    ],
+    "circle-blurb": [
+      "P46",
+      "E19"
+    ],
+    "heading-banner": [
+      "P47",
+      "E19"
+    ],
+    "event-box": [
+      "E18"
+    ],
+    "fa-blurb": [
+      "P38"
+    ],
+    "fa-button": [
+      "P38"
+    ],
+    "fa-flip-horizontal": [
+      "P38"
+    ],
+    "fa-flip-vertical": [
+      "P38"
+    ],
+    "fa-icon-list": [
+      "P38"
+    ],
+    "fa-pull-left": [
+      "P38"
+    ],
+    "fa-pull-right": [
+      "P38"
+    ],
+    "fa-pulse": [
+      "P38"
+    ],
+    "fa-rotate-180": [
+      "P38"
+    ],
+    "fa-rotate-270": [
+      "P38"
+    ],
+    "fa-rotate-90": [
+      "P38"
+    ],
+    "fa-spin": [
+      "P38"
+    ],
+    "exit-popup": [
+      "P16"
+    ],
+    "nav-columns": [
+      "P65"
+    ],
+    "module-in-menu": [
+      "E15"
+    ],
+    "[dh_content": [
+      "P58"
+    ],
+    "[dh_module": [
+      "P58"
+    ],
+    "[author-avatar": [
+      "E29"
+    ],
+    "[author-name": [
+      "E29"
+    ],
+    "[category-description": [
+      "E29"
+    ],
+    "[category-title": [
+      "E29"
+    ],
+    "[cpt-name-plural": [
+      "E29"
+    ],
+    "[cpt-name-singular": [
+      "E29"
+    ],
+    "[dh-archive": [
+      "E29"
+    ],
+    "[posts-found": [
+      "E29"
+    ],
+    "[search-results": [
+      "E29"
+    ],
+    "[search-term": [
+      "E29"
+    ],
+    "[tag-description": [
+      "E29"
+    ],
+    "[tag-title": [
+      "E29"
+    ],
+    "[user-avatar": [
+      "P09"
+    ],
+    "[user-display-name": [
+      "P09"
+    ],
+    "[user-email": [
+      "P09"
+    ],
+    "[user-first-name": [
+      "P09"
+    ],
+    "[user-last-name": [
+      "P09"
+    ],
+    "[user-username": [
+      "P09"
+    ],
+    "--article-background": [
+      "P54"
+    ],
+    "--article-border-bottom": [
+      "P54"
+    ],
+    "--article-border-left": [
+      "P54"
+    ],
+    "--article-border-radius": [
+      "P54"
+    ],
+    "--article-border-right": [
+      "P54"
+    ],
+    "--article-border-top": [
+      "P54"
+    ],
+    "--article-display": [
+      "P54"
+    ],
+    "--article-margin": [
+      "P54"
+    ],
+    "--article-padding": [
+      "P54"
+    ],
+    "--article-shadow": [
+      "P54"
+    ],
+    "--article-width": [
+      "P54"
+    ],
+    "--background-filter": [
+      "P22"
+    ],
+    "--background-hover-filter": [
+      "P22"
+    ],
+    "--background-hover-transform": [
+      "P22"
+    ],
+    "--background-transform": [
+      "P22"
+    ],
+    "--blurb-background": [
+      "E19"
+    ],
+    "--bottom-divider-color": [
+      "P43"
+    ],
+    "--bottom-divider-height": [
+      "P43"
+    ],
+    "--bottom-divider-margin": [
+      "P43"
+    ],
+    "--bottom-divider-shadow": [
+      "P63"
+    ],
+    "--bottom-divider-width": [
+      "P43"
+    ],
+    "--close-button-color": [
+      "P18"
+    ],
+    "--close-button-height": [
+      "P18"
+    ],
+    "--close-button-shadow": [
+      "P18"
+    ],
+    "--close-button-size": [
+      "P18"
+    ],
+    "--close-button-width": [
+      "P18"
+    ],
+    "--close-icon-color": [
+      "P18"
+    ],
+    "--forgot-pass-align": [
+      "P14"
+    ],
+    "--icon-color": [
+      "P21"
+    ],
+    "--icon-hover-color": [
+      "P21"
+    ],
+    "--icon-hover-margin": [
+      "P21"
+    ],
+    "--icon-hover-size": [
+      "P21"
+    ],
+    "--icon-margin": [
+      "P21"
+    ],
+    "--icon-padding-left": [
+      "P21"
+    ],
+    "--icon-padding-right": [
+      "P21"
+    ],
+    "--icon-size": [
+      "P21"
+    ],
+    "--menu-container-background": [
+      "P21"
+    ],
+    "--menu-max-width": [
+      "P21"
+    ],
+    "--menu-width": [
+      "P21"
+    ],
+    "--mob-table-background": [
+      "P26"
+    ],
+    "--mob-table-border": [
+      "P26"
+    ],
+    "--mob-table-border-bottom": [
+      "P26"
+    ],
+    "--mob-table-border-left": [
+      "P26"
+    ],
+    "--mob-table-border-right": [
+      "P26"
+    ],
+    "--mob-table-border-top": [
+      "P26"
+    ],
+    "--mob-table-data-background": [
+      "P26"
+    ],
+    "--mob-table-data-border": [
+      "P26"
+    ],
+    "--mob-table-data-border-bottom": [
+      "P26"
+    ],
+    "--mob-table-data-border-left": [
+      "P26"
+    ],
+    "--mob-table-data-border-right": [
+      "P26"
+    ],
+    "--mob-table-data-border-top": [
+      "P26"
+    ],
+    "--mob-table-data-margin": [
+      "P26"
+    ],
+    "--mob-table-data-padding": [
+      "P26"
+    ],
+    "--mob-table-gradient-end-color": [
+      "P26"
+    ],
+    "--mob-table-gradient-start-color": [
+      "P26"
+    ],
+    "--mob-table-margin": [
+      "P26"
+    ],
+    "--mob-table-padding": [
+      "P26"
+    ],
+    "--mob-table-row-background": [
+      "P26"
+    ],
+    "--mob-table-row-border": [
+      "P26"
+    ],
+    "--mob-table-row-border-bottom": [
+      "P26"
+    ],
+    "--mob-table-row-border-left": [
+      "P26"
+    ],
+    "--mob-table-row-border-right": [
+      "P26"
+    ],
+    "--mob-table-row-border-top": [
+      "P26"
+    ],
+    "--mob-table-row-even-background": [
+      "P26"
+    ],
+    "--mob-table-row-even-color": [
+      "P26"
+    ],
+    "--mob-table-row-gradient-end-color": [
+      "P26"
+    ],
+    "--mob-table-row-gradient-start-color": [
+      "P26"
+    ],
+    "--mob-table-row-margin": [
+      "P26"
+    ],
+    "--mob-table-row-odd-background": [
+      "P26"
+    ],
+    "--mob-table-row-odd-color": [
+      "P26"
+    ],
+    "--mob-table-row-padding": [
+      "P26"
+    ],
+    "--outline-color": [
+      "P34"
+    ],
+    "--overlay-background-color": [
+      "P06"
+    ],
+    "--postmeta-align": [
+      "P54"
+    ],
+    "--postmeta-color": [
+      "P54"
+    ],
+    "--postmeta-link-color": [
+      "P54"
+    ],
+    "--postmeta-link-decoration": [
+      "P54"
+    ],
+    "--postmeta-link-size": [
+      "P54"
+    ],
+    "--postmeta-link-transform": [
+      "P54"
+    ],
+    "--postmeta-link-weight": [
+      "P54"
+    ],
+    "--postmeta-size": [
+      "P54"
+    ],
+    "--postmeta-transform": [
+      "P54"
+    ],
+    "--postmeta-weight": [
+      "P54"
+    ],
+    "--submenu-border-top": [
+      "P21"
+    ],
+    "--svg-color": [
+      "P23"
+    ],
+    "--table-background": [
+      "P26"
+    ],
+    "--table-border": [
+      "P26"
+    ],
+    "--table-border-bottom": [
+      "P26"
+    ],
+    "--table-border-left": [
+      "P26"
+    ],
+    "--table-border-right": [
+      "P26"
+    ],
+    "--table-border-top": [
+      "P26"
+    ],
+    "--table-column-hover-background": [
+      "P26"
+    ],
+    "--table-data-background": [
+      "P26"
+    ],
+    "--table-data-border": [
+      "P26"
+    ],
+    "--table-data-border-bottom": [
+      "P26"
+    ],
+    "--table-data-border-left": [
+      "P26"
+    ],
+    "--table-data-border-right": [
+      "P26"
+    ],
+    "--table-data-border-top": [
+      "P26"
+    ],
+    "--table-data-gradient-end-color": [
+      "P26"
+    ],
+    "--table-data-gradient-start-color": [
+      "P26"
+    ],
+    "--table-data-margin": [
+      "P26"
+    ],
+    "--table-data-padding": [
+      "P26"
+    ],
+    "--table-data-vertical-align": [
+      "P26"
+    ],
+    "--table-gradient-end-color": [
+      "P26"
+    ],
+    "--table-gradient-start-color": [
+      "P26"
+    ],
+    "--table-header-background": [
+      "P26"
+    ],
+    "--table-header-gradient-end-color": [
+      "P26"
+    ],
+    "--table-header-gradient-start-color": [
+      "P26"
+    ],
+    "--table-margin": [
+      "P26"
+    ],
+    "--table-padding": [
+      "P26"
+    ],
+    "--table-row-background": [
+      "P26"
+    ],
+    "--table-row-border": [
+      "P26"
+    ],
+    "--table-row-border-bottom": [
+      "P26"
+    ],
+    "--table-row-border-left": [
+      "P26"
+    ],
+    "--table-row-border-right": [
+      "P26"
+    ],
+    "--table-row-border-top": [
+      "P26"
+    ],
+    "--table-row-even-background": [
+      "P26"
+    ],
+    "--table-row-even-color": [
+      "P26"
+    ],
+    "--table-row-even-gradient-end-color": [
+      "P26"
+    ],
+    "--table-row-even-gradient-start-color": [
+      "P26"
+    ],
+    "--table-row-gradient-end-color": [
+      "P26"
+    ],
+    "--table-row-gradient-start-color": [
+      "P26"
+    ],
+    "--table-row-header-background": [
+      "P26"
+    ],
+    "--table-row-header-border": [
+      "P26"
+    ],
+    "--table-row-header-border-bottom": [
+      "P26"
+    ],
+    "--table-row-header-border-left": [
+      "P26"
+    ],
+    "--table-row-header-border-right": [
+      "P26"
+    ],
+    "--table-row-header-border-top": [
+      "P26"
+    ],
+    "--table-row-hover-background": [
+      "P26"
+    ],
+    "--table-row-margin": [
+      "P26"
+    ],
+    "--table-row-odd-background": [
+      "P26"
+    ],
+    "--table-row-odd-color": [
+      "P26"
+    ],
+    "--table-row-odd-gradient-end-color": [
+      "P26"
+    ],
+    "--table-row-odd-gradient-start-color": [
+      "P26"
+    ],
+    "--table-row-padding": [
+      "P26"
+    ],
+    "--top-divider-color": [
+      "P43"
+    ],
+    "--top-divider-height": [
+      "P43"
+    ],
+    "--top-divider-margin": [
+      "P43"
+    ],
+    "--top-divider-shadow": [
+      "P63"
+    ],
+    "--top-divider-width": [
+      "P43"
+    ],
+    "--transition-duration": [
+      "P51"
+    ],
+    "divi-hacks-stacked-login": [
+      "E04"
+    ],
+    "divi-hacks-bg-effects": [
+      "P22"
+    ],
+    "divi-hacks-custom-svgs": [
+      "P23"
+    ],
+    "divi-hacks-custom-menus": [
+      "P21"
+    ],
+    "divi-hacks-dim-controls": [
+      "P19"
+    ],
+    "divi-hacks-equal-height": [
+      "P25"
+    ],
+    "divi-hacks-show-hovres-buttons": [
+      "E06"
+    ],
+    "divi-hacks-mobile-parallax": [
+      "P08"
+    ],
+    "divi-hacks-parallax": [
+      "P11"
+    ],
+    "divi-hacks-open-links": [
+      "P29"
+    ],
+    "divi-hacks-custom-dividers": [
+      "P43"
+    ],
+    "divi-hacks-wider-popup": [
+      "P12"
+    ],
+    "divi-hacks-password-protected": [
+      "P27"
+    ],
+    "divi-hacks-custom-footer": [
+      "P28"
+    ],
+    "divi-hacks-custom-tables": [
+      "P26"
+    ],
+    "divi-hacks-custom-dropdowns": [
+      "E15"
+    ],
+    "divi-hacks-class-space": [
+      "P42"
+    ],
+    "divi-hacks-device-specific-alignment": [
+      "P41"
+    ],
+    "divi-hacks-reveal-main-footer": [
+      "P40"
+    ],
+    "divi-hacks-reveal-custom-footer": [
+      "P40"
+    ],
+    "divi-hacks-custom-tabs": [
+      "P15"
+    ],
+    "divi-hacks-autohide-admin-bar": [
+      "P07"
+    ],
+    "divi-hacks-full-width-posts": [
+      "E16"
+    ],
+    "divi-hacks-nav-columns": [
+      "P65"
+    ],
+    "divi-hacks-font-awesome-icons": [
+      "P38",
+      "P66"
+    ],
+    "divi-hacks-divider-shadows": [
+      "P63"
+    ],
+    "divi-hacks-collapse-mobile-submenus": [
+      "P59"
+    ],
+    "divi-hacks-row-layouts": [
+      "P01"
+    ],
+    "divi-hacks-vb-module-hover": [
+      "P62"
+    ],
+    "divi-hacks-sticky": [
+      "P05"
+    ],
+    "divi-hacks-mobile-reverse": [
+      "P30"
+    ],
+    "divi-hacks-blurb-effects": [
+      "P53"
+    ],
+    "divi-hacks-testimonial-styles": [
+      "E18"
+    ],
+    "divi-hacks-blurb-styles": [
+      "E19"
+    ],
+    "divi-hacks-module-styles": [
+      "E20"
+    ],
+    "divi-hacks-fixed-mobile-header": [
+      "P37"
+    ],
+    "divi-hacks-text-styles": [
+      "P34"
+    ],
+    "divi-hacks-sidebar-shadow": [
+      "P49"
+    ],
+    "divi-hacks-hide-show": [
+      "P55"
+    ],
+    "divi-hacks-blog-styles": [
+      "P54"
+    ],
+    "divi-hacks-archive-grid": [
+      "E21"
+    ],
+    "divi-hacks-full-width-archive": [
+      "E22"
+    ],
+    "divi-hacks-app-mobile-header": [
+      "E24"
+    ],
+    "divi-hacks-image-shapes": [
+      "P36"
+    ],
+    "divi-hacks-rss-insta": [
+      "P45"
+    ],
+    "divi-hacks-hover": [
+      "P51",
+      "E25",
+      "P53"
+    ],
+    "divi-hacks-shapes": [
+      "P35"
+    ],
+    "divi-hacks-gradient-overlay": [
+      "P32"
+    ],
+    "divi-hacks-insta-gradient": [
+      "P50"
+    ],
+    "divi-hacks-blur-bg": [
+      "P33"
+    ],
+    "divi-hacks-blog-style": [
+      "E26",
+      "P54"
+    ],
+    "divi-hacks-footer-on-bottom": [
+      "P04"
+    ],
+    "divi-hacks-full-height": [
+      "P31"
+    ],
+    "divi-hacks-valign-center": [
+      "P02"
+    ],
+    "divi-hacks-instagram-filters": [
+      "P48"
+    ],
+    "divi-hacks-animate-anything": [
+      "P51"
+    ],
+    "divi-hacks-admin-custom-css": [
+      "E27"
+    ],
+    "divi-hacks-mobile-menu-fullscreen": [
+      "P03"
+    ],
+    "divi-hacks-mobile-menu-slide-in": [
+      "P03"
+    ],
+    "dh-custom-svg": [
+      "P23"
+    ],
+    "dh-admin-css": [
+      "E27"
+    ],
+    "dh-fullwidth-post": [
+      "E16"
+    ],
+    "dh-shortcode-avatar": [
+      "P09"
+    ],
+    "dh-spinner": [
+      "E14"
+    ],
+    "dh_category": [
+      "E12"
+    ],
+    "dh_sticky": [
+      "P05"
+    ],
+    "divi-hacks-animenu-1": [
+      "P52"
+    ],
+    "divi-hacks-animenu-2": [
+      "P52"
+    ],
+    "divi-hacks-animenu-3": [
+      "P52"
+    ],
+    "dh-excerpt": [
+      "P54"
+    ],
+    "dh-sidebar": [
+      "E22"
+    ],
+    "divi-hacks-before-header": [
+      "P68"
+    ],
+    "--mob-label-color": [
+      "P26"
+    ],
+    "--mob-label-font-family": [
+      "P26"
+    ],
+    "--mob-label-font-weight": [
+      "P26"
+    ],
+    "--mob-label-max-width": [
+      "P26"
+    ],
+    "--mob-label-min-width": [
+      "P26"
+    ],
+    "--mob-label-text-align": [
+      "P26"
+    ],
+    "--mob-label-width": [
+      "P26"
+    ],
+    "valign-center": [
+      "P02"
+    ],
+    "valign-center-section": [
+      "P02"
+    ],
+    "valign-center-row": [
+      "P02"
+    ],
+    "valign-center-column": [
+      "P02"
+    ],
+    "valign-center-module": [
+      "P02"
+    ],
+    "closeable": [
+      "P18"
+    ],
+    "bg-effects": [
+      "P22"
+    ],
+    "hide-if-login": [
+      "P55"
+    ],
+    "hide-if-logout": [
+      "P55"
+    ],
+    "hide-main-header": [
+      "P68"
+    ],
+    "hide-top-header": [
+      "P68"
+    ],
+    "hide-footer": [
+      "P68"
+    ],
+    "hide-logo": [
+      "P68"
+    ],
+    "Hide Main Header": [
+      "P68"
+    ],
+    "Hide Top Header": [
+      "P68"
+    ],
+    "Hide Footer": [
+      "P68"
+    ],
+    "Hide Logo": [
+      "P68"
+    ],
+    "Head Code": [
+      "E05"
+    ],
+    "Body Code": [
+      "E05"
+    ]
+  },
+  "setting_decisions": {
+    "dh-404-page": [
+      "P13"
+    ],
+    "dh-archive-page": [
+      "E13"
+    ],
+    "dh-author-page": [
+      "E09"
+    ],
+    "dh-author-page-info": [
+      "E09"
+    ],
+    "dh-category-page": [
+      "E12"
+    ],
+    "dh-category-page-info": [
+      "E12"
+    ],
+    "dh-cptarchive-page": [
+      "E10"
+    ],
+    "dh-cptarchive-page-info": [
+      "E10"
+    ],
+    "dh-login-page": [
+      "P14"
+    ],
+    "dh-maintenance-mode-page": [
+      "P10"
+    ],
+    "dh-search-page": [
+      "E08"
+    ],
+    "dh-tag-page": [
+      "E11"
+    ],
+    "dh-tag-page-info": [
+      "E11"
+    ],
+    "dh_404_enabler_switch": [
+      "P13"
+    ],
+    "dh_add-links": [
+      "P64"
+    ],
+    "dh_admin-dashboard-custom-css": [
+      "E27"
+    ],
+    "dh_adminbar-theme-builder": [
+      "P20"
+    ],
+    "dh_animate-anything": [
+      "P51"
+    ],
+    "dh_app-mobile-header": [
+      "E24"
+    ],
+    "dh_archive-grid": [
+      "E21"
+    ],
+    "dh_archive_enabler_switch": [
+      "E13"
+    ],
+    "dh_author-archive": [
+      "E09"
+    ],
+    "dh_author_enabler_switch": [
+      "E09"
+    ],
+    "dh_autohide-admin-bar": [
+      "P07"
+    ],
+    "dh_bg-effects": [
+      "P22"
+    ],
+    "dh_blog-styles": [
+      "P54"
+    ],
+    "dh_blur-parallax-bg": [
+      "P33"
+    ],
+    "dh_blurb-effects": [
+      "P53"
+    ],
+    "dh_blurb-styles": [
+      "E19"
+    ],
+    "dh_body_font_weight": [
+      "P70"
+    ],
+    "dh_button_border_width": [
+      "P70"
+    ],
+    "dh_category-archive": [
+      "E12"
+    ],
+    "dh_category_enabler_switch": [
+      "E12"
+    ],
+    "dh_class-space": [
+      "P42"
+    ],
+    "dh_closeable-elements": [
+      "P18"
+    ],
+    "dh_collapse-mobile-submenus": [
+      "P59"
+    ],
+    "dh_cpt-archive": [
+      "E10"
+    ],
+    "dh_cptarchive_enabler_switch": [
+      "E10"
+    ],
+    "dh_current-user-shortcodes": [
+      "P09"
+    ],
+    "dh_custom-dividers": [
+      "P43"
+    ],
+    "dh_custom-dropdowns": [
+      "E15"
+    ],
+    "dh_custom-footer": [
+      "P28"
+    ],
+    "dh_custom-menu-styles": [
+      "P21"
+    ],
+    "dh_custom-menus": [
+      "P21"
+    ],
+    "dh_custom-reveals": [
+      "E02"
+    ],
+    "dh_custom-svgs": [
+      "P23"
+    ],
+    "dh_custom-tab-alignment": [
+      "P15"
+    ],
+    "dh_custom-tables": [
+      "P26"
+    ],
+    "dh_custom_h1": [
+      "P70"
+    ],
+    "dh_custom_h2": [
+      "P70"
+    ],
+    "dh_custom_h3": [
+      "P70"
+    ],
+    "dh_custom_h4": [
+      "P70"
+    ],
+    "dh_custom_h5": [
+      "P70"
+    ],
+    "dh_custom_h6": [
+      "P70"
+    ],
+    "dh_custom_heading_fonts": [
+      "P70"
+    ],
+    "dh_custom_icon_enabler_switch": [
+      "P38"
+    ],
+    "dh_custom_logo_text": [
+      "E28"
+    ],
+    "dh_custom_menu_animations": [
+      "P52"
+    ],
+    "dh_custom_mobile_menu": [
+      "P03"
+    ],
+    "dh_custom_preloader_bg_css": [
+      "E14"
+    ],
+    "dh_custom_preloader_icon": [
+      "E14"
+    ],
+    "dh_custom_text_logo_css": [
+      "E28"
+    ],
+    "dh_custom_text_logo_css_hover": [
+      "E28"
+    ],
+    "dh_desktop_styles": [
+      "P60"
+    ],
+    "dh_device-classes": [
+      "P60"
+    ],
+    "dh_device-specific-alignment": [
+      "P41"
+    ],
+    "dh_dh-shortcode": [
+      "E07",
+      "P58"
+    ],
+    "dh_dim-controls": [
+      "P19"
+    ],
+    "dh_disable_default_menu_hover": [
+      "P70"
+    ],
+    "dh_divider-shadows": [
+      "P63"
+    ],
+    "dh_docs_menu": [
+      "P64"
+    ],
+    "dh_dropdown_icon_color": [
+      "P70"
+    ],
+    "dh_duplicate-items": [
+      "P67"
+    ],
+    "dh_duplication_switch": [
+      "P67"
+    ],
+    "dh_edit_in_vb_switch": [
+      "P44"
+    ],
+    "dh_element-shapes": [
+      "P35"
+    ],
+    "dh_equal-height": [
+      "P25"
+    ],
+    "dh_exit_popup_animation": [
+      "P16"
+    ],
+    "dh_exit_popup_enabler_switch": [
+      "P16"
+    ],
+    "dh_exit_popup_expire_in": [
+      "P16"
+    ],
+    "dh_exit_popup_layout": [
+      "P16"
+    ],
+    "dh_exit_popup_overlay_color": [
+      "P16"
+    ],
+    "dh_featimage_switch": [
+      "E07"
+    ],
+    "dh_fixed-header": [
+      "P37"
+    ],
+    "dh_font-awesome-icons": [
+      "P38",
+      "P66"
+    ],
+    "dh_footer-on-bottom": [
+      "P04"
+    ],
+    "dh_footer_bg": [
+      "P28"
+    ],
+    "dh_footer_bottom_bar_alignment": [
+      "P28"
+    ],
+    "dh_footer_link_divider": [
+      "P28"
+    ],
+    "dh_footer_link_one_open": [
+      "P28"
+    ],
+    "dh_footer_link_one_url": [
+      "P28"
+    ],
+    "dh_footer_link_two_open": [
+      "P28"
+    ],
+    "dh_footer_link_two_url": [
+      "P28"
+    ],
+    "dh_footer_links_before_link_one": [
+      "P28"
+    ],
+    "dh_footer_links_before_link_two": [
+      "P28"
+    ],
+    "dh_footer_links_copyright": [
+      "P28"
+    ],
+    "dh_footer_links_enabler_switch": [
+      "P28"
+    ],
+    "dh_footer_links_link_one": [
+      "P28"
+    ],
+    "dh_footer_links_link_two": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_alignment": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_bg": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_bg_position": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_bg_repeat": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_bg_size": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_current_item_color": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_gradient_1": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_gradient_2": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_gradient_direction": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_icon_color": [
+      "P28"
+    ],
+    "dh_footer_menu_bar_nav_icon_size": [
+      "P28"
+    ],
+    "dh_fourohfour-page": [
+      "P13"
+    ],
+    "dh_full-height-section": [
+      "P31"
+    ],
+    "dh_full-width-archive": [
+      "E22"
+    ],
+    "dh_full-width-posts": [
+      "E16"
+    ],
+    "dh_gradient-overlay-parallax": [
+      "P32"
+    ],
+    "dh_h1_color": [
+      "P70"
+    ],
+    "dh_h2_color": [
+      "P70"
+    ],
+    "dh_h3_color": [
+      "P70"
+    ],
+    "dh_h4_color": [
+      "P70"
+    ],
+    "dh_h5_color": [
+      "P70"
+    ],
+    "dh_h6_color": [
+      "P70"
+    ],
+    "dh_header_bg": [
+      "P70"
+    ],
+    "dh_header_gradient_direction": [
+      "P70"
+    ],
+    "dh_helpful_links_switch": [
+      "P64"
+    ],
+    "dh_hide-show": [
+      "P55"
+    ],
+    "dh_hover-animations": [
+      "E25",
+      "P51"
+    ],
+    "dh_image-shapes": [
+      "P36"
+    ],
+    "dh_import_fonts": [
+      "P70"
+    ],
+    "dh_instagram-filters": [
+      "P48"
+    ],
+    "dh_lightbox-anything": [
+      "P06"
+    ],
+    "dh_login-page": [
+      "P14"
+    ],
+    "dh_login_bg_color": [
+      "P14"
+    ],
+    "dh_login_bg_image": [
+      "P14"
+    ],
+    "dh_login_bg_size": [
+      "P14"
+    ],
+    "dh_login_button_bg": [
+      "P14"
+    ],
+    "dh_login_button_border": [
+      "P14"
+    ],
+    "dh_login_button_color": [
+      "P14"
+    ],
+    "dh_login_button_hover_bg": [
+      "P14"
+    ],
+    "dh_login_button_hover_border": [
+      "P14"
+    ],
+    "dh_login_custom_css": [
+      "P14"
+    ],
+    "dh_login_enabler_switch": [
+      "P14"
+    ],
+    "dh_login_field_bg": [
+      "P14"
+    ],
+    "dh_login_field_color": [
+      "P14"
+    ],
+    "dh_login_field_label": [
+      "P14"
+    ],
+    "dh_login_form_bg_color": [
+      "P14"
+    ],
+    "dh_login_form_bg_image": [
+      "P14"
+    ],
+    "dh_login_label_custom_css": [
+      "P14"
+    ],
+    "dh_login_logo": [
+      "P14"
+    ],
+    "dh_login_style": [
+      "P14"
+    ],
+    "dh_login_text_color": [
+      "P14"
+    ],
+    "dh_login_text_color_hover": [
+      "P14"
+    ],
+    "dh_login_text_field_custom_css": [
+      "P14"
+    ],
+    "dh_logo_bg_color": [
+      "P70"
+    ],
+    "dh_logo_height": [
+      "P70"
+    ],
+    "dh_logo_padding": [
+      "P70"
+    ],
+    "dh_logo_styles": [
+      "P70"
+    ],
+    "dh_main_header_bg_position": [
+      "P70"
+    ],
+    "dh_main_header_bg_repeat": [
+      "P70"
+    ],
+    "dh_main_header_bg_size": [
+      "P70"
+    ],
+    "dh_main_header_gradient_1": [
+      "P70"
+    ],
+    "dh_main_header_gradient_2": [
+      "P70"
+    ],
+    "dh_maintenance-mode": [
+      "P10"
+    ],
+    "dh_maintenance_mode_enabler_switch": [
+      "P10"
+    ],
+    "dh_maintenance_mode_login_link": [
+      "P10"
+    ],
+    "dh_menu_animation_accent_color": [
+      "P52"
+    ],
+    "dh_mh_current_page_styles": [
+      "P70"
+    ],
+    "dh_mh_dropdown_hover_styles": [
+      "P70"
+    ],
+    "dh_mh_dropdown_parent_styles": [
+      "P70"
+    ],
+    "dh_mh_hover_styles": [
+      "P70"
+    ],
+    "dh_mobile-backend": [
+      "P61"
+    ],
+    "dh_mobile-reverse": [
+      "P30"
+    ],
+    "dh_mobile_cart_icon": [
+      "P03"
+    ],
+    "dh_mobile_closed_toggle_icon": [
+      "P03"
+    ],
+    "dh_mobile_menu_bg": [
+      "P03"
+    ],
+    "dh_mobile_menu_current": [
+      "P03"
+    ],
+    "dh_mobile_menu_gradient_1": [
+      "P03"
+    ],
+    "dh_mobile_menu_gradient_2": [
+      "P03"
+    ],
+    "dh_mobile_menu_gradient_direction": [
+      "P03"
+    ],
+    "dh_mobile_menu_letter_spacing": [
+      "P03"
+    ],
+    "dh_mobile_menu_line_height": [
+      "P03"
+    ],
+    "dh_mobile_menu_submenu_line_height": [
+      "P03"
+    ],
+    "dh_mobile_menu_text": [
+      "P03"
+    ],
+    "dh_mobile_open_toggle_icon": [
+      "P03"
+    ],
+    "dh_mobile_styles": [
+      "P60"
+    ],
+    "dh_mobile_submenu_bg_color": [
+      "P03"
+    ],
+    "dh_module-styles": [
+      "E20"
+    ],
+    "dh_nav-columns": [
+      "P65"
+    ],
+    "dh_nav_columns_left_padding": [
+      "P65"
+    ],
+    "dh_nav_columns_line_height": [
+      "P65"
+    ],
+    "dh_nav_columns_right_padding": [
+      "P65"
+    ],
+    "dh_nav_columns_text_align": [
+      "P65"
+    ],
+    "dh_nav_columns_width": [
+      "P65"
+    ],
+    "dh_nav_icon_size": [
+      "P70"
+    ],
+    "dh_new-insta-gradient": [
+      "P50"
+    ],
+    "dh_open-links": [
+      "P29"
+    ],
+    "dh_page-by-page": [
+      "P68"
+    ],
+    "dh_page-code": [
+      "E05"
+    ],
+    "dh_page_exit_popup_enabler_switch": [
+      "P16"
+    ],
+    "dh_parallax": [
+      "P11"
+    ],
+    "dh_parallax-mobile": [
+      "P08"
+    ],
+    "dh_password-protected": [
+      "P27"
+    ],
+    "dh_phone_styles": [
+      "P60"
+    ],
+    "dh_popups": [
+      "P16"
+    ],
+    "dh_post-it-shadow": [
+      "E26"
+    ],
+    "dh_posts-archive": [
+      "E13"
+    ],
+    "dh_preloader": [
+      "E14",
+      "E23"
+    ],
+    "dh_preloader_animation_speed": [
+      "E14"
+    ],
+    "dh_preloader_bg_color": [
+      "E14"
+    ],
+    "dh_preloader_enabler_switch": [
+      "E14"
+    ],
+    "dh_preloader_icon": [
+      "E14"
+    ],
+    "dh_preloader_icon_color": [
+      "E14"
+    ],
+    "dh_preloader_in_animation": [
+      "E14"
+    ],
+    "dh_preloader_out_animation": [
+      "E14"
+    ],
+    "dh_primary_dropdown_line_height": [
+      "P70"
+    ],
+    "dh_primary_dropdown_link_color": [
+      "P70"
+    ],
+    "dh_primary_dropdown_width": [
+      "P70"
+    ],
+    "dh_psecondary_dropdown_link_color": [
+      "P70"
+    ],
+    "dh_reveal-custom-footer": [
+      "P40"
+    ],
+    "dh_reveal-main-footer": [
+      "P40"
+    ],
+    "dh_row-layouts": [
+      "P01"
+    ],
+    "dh_rss-replace-instagram": [
+      "P45"
+    ],
+    "dh_scrollbar_bg_color": [
+      "P24"
+    ],
+    "dh_scrollbar_custom_css": [
+      "P24"
+    ],
+    "dh_scrollbar_width": [
+      "P24"
+    ],
+    "dh_scrollbars": [
+      "P24"
+    ],
+    "dh_scrollbars_enabler_switch": [
+      "P24"
+    ],
+    "dh_search-archive": [
+      "E08"
+    ],
+    "dh_search_enabler_switch": [
+      "E08"
+    ],
+    "dh_secondary_current_item_color": [
+      "P70"
+    ],
+    "dh_secondary_dropdown_line_height": [
+      "P70"
+    ],
+    "dh_secondary_dropdown_link_color": [
+      "P70"
+    ],
+    "dh_secondary_dropdown_width": [
+      "P70"
+    ],
+    "dh_secondary_header_bg": [
+      "P70"
+    ],
+    "dh_secondary_header_bg_position": [
+      "P70"
+    ],
+    "dh_secondary_header_bg_repeat": [
+      "P70"
+    ],
+    "dh_secondary_header_bg_size": [
+      "P70"
+    ],
+    "dh_secondary_header_gradient_1": [
+      "P70"
+    ],
+    "dh_secondary_header_gradient_2": [
+      "P70"
+    ],
+    "dh_secondary_header_gradient_direction": [
+      "P70"
+    ],
+    "dh_secondary_nav_columns_left_padding": [
+      "P65"
+    ],
+    "dh_secondary_nav_columns_line_height": [
+      "P65"
+    ],
+    "dh_secondary_nav_columns_right_padding": [
+      "P65"
+    ],
+    "dh_secondary_nav_columns_text_align": [
+      "P65"
+    ],
+    "dh_secondary_nav_columns_width": [
+      "P65"
+    ],
+    "dh_secondary_nav_icon_size": [
+      "P70"
+    ],
+    "dh_sh_dropdown_hover_styles": [
+      "P70"
+    ],
+    "dh_sh_hover_styles": [
+      "P70"
+    ],
+    "dh_shortcode_switch": [
+      "P58"
+    ],
+    "dh_show-hovres-buttons": [
+      "E06"
+    ],
+    "dh_showhidecontent": [
+      "P17"
+    ],
+    "dh_sidebar-shadow": [
+      "P49"
+    ],
+    "dh_stacked-login": [
+      "E04"
+    ],
+    "dh_sticky": [
+      "P05"
+    ],
+    "dh_sticky_column_offset_desktop": [
+      "P05"
+    ],
+    "dh_sticky_column_offset_mobile": [
+      "P05"
+    ],
+    "dh_sticky_element_offset_desktop": [
+      "P05"
+    ],
+    "dh_sticky_element_offset_mobile": [
+      "P05"
+    ],
+    "dh_sticky_row_offset_desktop": [
+      "P05"
+    ],
+    "dh_sticky_row_offset_mobile": [
+      "P05"
+    ],
+    "dh_sticky_section_offset_desktop": [
+      "P05"
+    ],
+    "dh_sticky_section_offset_mobile": [
+      "P05"
+    ],
+    "dh_svg-uploads": [
+      "P69"
+    ],
+    "dh_tablet_styles": [
+      "P60"
+    ],
+    "dh_tag-archive": [
+      "E11"
+    ],
+    "dh_tag_enabler_switch": [
+      "E11"
+    ],
+    "dh_testimonial-styles": [
+      "E18"
+    ],
+    "dh_text-styles": [
+      "P34"
+    ],
+    "dh_text_logo_alignment": [
+      "E28"
+    ],
+    "dh_text_logo_classes": [
+      "E28"
+    ],
+    "dh_text_logo_enabler_switch": [
+      "E28"
+    ],
+    "dh_text_logo_font": [
+      "E28"
+    ],
+    "dh_text_logo_font_size": [
+      "E28"
+    ],
+    "dh_text_logo_height": [
+      "E28"
+    ],
+    "dh_text_logo_text_color": [
+      "E28"
+    ],
+    "dh_text_logo_text_color_hover": [
+      "E28"
+    ],
+    "dh_text_logo_width": [
+      "E28"
+    ],
+    "dh_text_logo_width_unit": [
+      "E28"
+    ],
+    "dh_th_current_page_styles": [
+      "P70"
+    ],
+    "dh_th_dropdown_parent_styles": [
+      "P70"
+    ],
+    "dh_theme-options": [
+      "P57"
+    ],
+    "dh_tooltips": [
+      "E01"
+    ],
+    "dh_top_header_dropdown_icon_color": [
+      "P70"
+    ],
+    "dh_top_header_menu_bar_icon_color": [
+      "P70"
+    ],
+    "dh_top_icon_color": [
+      "P70"
+    ],
+    "dh_tracker_bg_color": [
+      "P70"
+    ],
+    "dh_tracker_border_radius": [
+      "P70"
+    ],
+    "dh_tracker_custom_css": [
+      "P70"
+    ],
+    "dh_user-classes": [
+      "E17"
+    ],
+    "dh_user_body_classes_switch": [
+      "E17"
+    ],
+    "dh_vb-link": [
+      "P44"
+    ],
+    "dh_vb-module-hover": [
+      "P62"
+    ],
+    "dh_vertical-center-module": [
+      "P70"
+    ],
+    "dh_vertical-center-row": [
+      "P02"
+    ],
+    "dh_vertical-center-section": [
+      "P70"
+    ],
+    "dh_white_label_switch": [
+      "P39"
+    ],
+    "dh_white_label_text": [
+      "P39"
+    ],
+    "dh_whitelabel": [
+      "P39"
+    ],
+    "dh_wider-popup": [
+      "P12"
+    ],
+    "dh_wrap-shortcodes": [
+      "E03"
+    ],
+    "dh_{$key}": [
+      "P70"
+    ]
+  },
+  "switch_only_features": [
+    "P03",
+    "P04",
+    "P07",
+    "P12",
+    "P19",
+    "P20",
+    "P27",
+    "P29",
+    "P37",
+    "P42",
+    "P44",
+    "P49",
+    "P50",
+    "P57",
+    "P59",
+    "P61",
+    "P62",
+    "P64",
+    "P67",
+    "P69",
+    "E06",
+    "E07",
+    "E16",
+    "E17",
+    "E21",
+    "E22",
+    "E24",
+    "E26"
+  ],
+  "post_meta_decisions": {
+    "Hide Main Header": "P68",
+    "Hide Top Header": "P68",
+    "Hide Footer": "P68",
+    "Hide Logo": "P68",
+    "Head Code": "E05",
+    "Body Code": "E05"
+  },
+  "archive_slug_decisions": {
+    "author": "E09",
+    "category": "E12",
+    "cpt": "E10",
+    "tag": "E11"
+  }
+}

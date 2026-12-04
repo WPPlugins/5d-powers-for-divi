@@ -553,12 +553,58 @@
     min, max, minLimit: min, maxLimit: max, step,
   });
 
+  const dividerShapes = window.diviPowersDividerShapes || [];
+  const dividerShapeOptions = {
+    none: { label: __('None', '5d-powers-for-divi') },
+    ...Object.fromEntries(dividerShapes.map((shape) => [
+      shape,
+      { label: shape.replace(/-/g, ' ').replace(/\b[a-z]/g, (letter) => letter.toUpperCase()) },
+    ])),
+  };
+
+  const dividerFields = () => {
+    if (!dividerShapes.length) return {};
+    const fields = {};
+    for (const [edge, edgeLabel] of [
+      ['Top', __('Top divider', '5d-powers-for-divi')],
+      ['Bottom', __('Bottom divider', '5d-powers-for-divi')],
+    ]) {
+      const prefix = 'divider' + edge;
+      const shapeName = prefix + 'Shape';
+      const visible = ({ attrs }) => dividerShapes.includes(getValue(attrs)[shapeName]);
+      const base = edge === 'Top' ? 1300 : 1360;
+      const add = (suffix, label, name, props, priority, condition, description) => {
+        const subName = prefix + suffix;
+        fields[subName] = {
+          attrName: 'diviPowersDismissible.innerContent', subName, label, description,
+          groupSlug: 'diviPowers', priority: base + priority, render: true, features: fieldFeatures,
+          ...(condition ? { visible: condition } : {}),
+          component: { type: 'field', name: 'divi/' + name, props },
+        };
+      };
+      add('Shape', edgeLabel, 'select', { options: dividerShapeOptions, defaultValue: 'none' }, 0);
+      add('Color', __('Color', '5d-powers-for-divi'), 'color-picker', { defaultValue: '#999999' }, 10, visible);
+      add('Width', __('Width', '5d-powers-for-divi'), 'text', { placeholder: '100%' }, 20, visible);
+      add('Height', __('Height', '5d-powers-for-divi'), 'text', { placeholder: __('Shape default', '5d-powers-for-divi') }, 30, visible);
+      add('Offset', __('Offset', '5d-powers-for-divi'), 'text', { placeholder: '0px' }, 40, visible,
+        __('Positive values move the divider outward. Negative values overlap the element.', '5d-powers-for-divi'));
+      add('Flip', __('Flip', '5d-powers-for-divi'), 'select', { options: {
+        none: { label: __('None', '5d-powers-for-divi') },
+        x: { label: __('Horizontal', '5d-powers-for-divi') },
+        y: { label: __('Vertical', '5d-powers-for-divi') },
+        xy: { label: __('Horizontal and Vertical', '5d-powers-for-divi') },
+      }, defaultValue: 'none' }, 50, visible);
+    }
+    return fields;
+  };
+
   const getAttributeDefinition = (moduleName) => ({
     type: 'object',
     settings: {
       innerContent: {
         groupType: 'group-items',
         items: {
+          ...dividerFields(),
           enabled: {
             attrName: 'diviPowersDismissible.innerContent',
             subName: 'enabled',
@@ -1897,6 +1943,29 @@
     }
     return config;
   }
+
+  const renderDividerPreview = (wrapper, params) => {
+    if (!dividerShapes.length || !wrapper?.props) return wrapper;
+    const settings = getValue(params?.attrs);
+    const config = {};
+    for (const edge of ['top', 'bottom']) {
+      const prefix = 'divider' + edge[0].toUpperCase() + edge.slice(1);
+      if (!dividerShapes.includes(settings[prefix + 'Shape'])) continue;
+      config[edge] = Object.fromEntries(['Shape', 'Color', 'Width', 'Height', 'Offset', 'Flip'].map(
+        (key) => [key.toLowerCase(), settings[prefix + key]]
+      ));
+    }
+    if (!Object.keys(config).length) return wrapper;
+    const marker = { 'data-dp-dividers': JSON.stringify(config) };
+    return element.cloneElement(wrapper, typeof wrapper.type === 'string'
+      ? marker
+      : { htmlAttrs: { ...wrapper.props.htmlAttrs, ...marker } });
+  };
+
+  hooks.addFilter('divi.module.wrapper.render', `${namespace}-custom-dividers`, renderDividerPreview);
+  specialModuleHooks.forEach((moduleHook) => {
+    hooks.addFilter(`divi.module.wrapper.render.${moduleHook}`, `${namespace}-custom-dividers`, renderDividerPreview);
+  });
 
   hooks.addFilter('divi.module.wrapper.render', `${namespace}-text-accents`, (wrapper, params) => {
     if (window.diviPowersTextAccents !== true

@@ -21,6 +21,8 @@ final class Divi_Powers_Admin {
 	}
 
 	public function register() {
+		require_once __DIR__ . '/class-divi-powers-hacks-scanner.php';
+		Divi_Powers_Hacks_Scanner::register();
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
@@ -39,6 +41,8 @@ final class Divi_Powers_Admin {
 			'dashicons-superhero-alt',
 			58
 		);
+
+		Divi_Powers_Hacks_Scanner::add_menu();
 
 		if ( ! Divi_Powers_Plugin::is_pro_active() ) {
 			add_submenu_page(

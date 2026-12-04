@@ -1,0 +1,55 @@
+/* Promote the saved background for the Divi Hacks parallax overlay. */
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) :is(.gradient-overlay, .gradient-overlay-reflect, .gradient-overlay-rotate-90, .gradient-overlay-rotate-180, .gradient-overlay-rotate-270):has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient)) {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) :is(.gradient-overlay, .gradient-overlay-reflect, .gradient-overlay-rotate-90, .gradient-overlay-rotate-180, .gradient-overlay-rotate-270):has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient))::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: inherit;
+	pointer-events: none;
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) :is(.gradient-overlay, .gradient-overlay-reflect, .gradient-overlay-rotate-90, .gradient-overlay-rotate-180, .gradient-overlay-rotate-270):has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient)) > :where(.et_pb_row, .et_pb_column, .et_pb_module, .et_pb_text_inner, .et_pb_promo_description, .et_pb_button_wrapper) {
+	position: relative;
+	z-index: 3;
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) :is(.gradient-overlay-reflect, .gradient-overlay-rotate-90, .gradient-overlay-rotate-180, .gradient-overlay-rotate-270):has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient))::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: inherit;
+	pointer-events: none;
+	transform: var(--dp-hacks-overlay-transform);
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) .gradient-overlay-reflect {
+	--dp-hacks-overlay-transform: scaleX(-1);
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) .gradient-overlay-rotate-90 {
+	--dp-hacks-overlay-transform: rotate(90deg);
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) .gradient-overlay-rotate-180 {
+	--dp-hacks-overlay-transform: rotate(180deg);
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) .gradient-overlay-rotate-270 {
+	--dp-hacks-overlay-transform: rotate(270deg);
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) :is(.gradient-overlay-rotate-90, .gradient-overlay-rotate-270):has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient))::after {
+	inset: -50% 0 auto;
+	padding-top: 100%;
+}
+
+body.dp-hacks-css-parallax-overlay:not(.divi-hacks-gradient-overlay) .gradient-overlay-reflect:has(> :is(.et-pb-parallax-wrapper, .et_parallax_bg_wrap)):not(:has(> .et-pb-parallax-wrapper .et_parallax_gradient))::before {
+	z-index: 2;
+}
