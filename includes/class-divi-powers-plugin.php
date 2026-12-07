@@ -123,7 +123,7 @@ final class Divi_Powers_Plugin {
 			'text_accents' => array(
 				'icon'        => 'Aa',
 				'title'       => __( 'Text Accents', '5d-powers-for-divi' ),
-				'description' => __( 'Style and animate selected words in Divi 5 Text modules. Add gradients, hand-drawn accents, and responsive phrase styles from the inline toolbar.', '5d-powers-for-divi' ),
+				'description' => __( 'Style and animate selected words in Divi 5 Text modules. Add gradients, hand-drawn accents, and responsive phrase styles, or rotate phrases with a typewriter effect.', '5d-powers-for-divi' ),
 				'edition'     => 'lite',
 			),
 			'custom_dividers' => array(

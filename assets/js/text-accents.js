@@ -228,6 +228,170 @@
   const entered = new WeakSet();
   let animationObserver;
 
+  const writerAttr = 'data-dp-typewriter';
+  const writerSelector = 'span[' + writerAttr + ']';
+  const writers = new Map();
+
+  function writerSettings(phrase) {
+    let value;
+    try { value = JSON.parse(phrase?.getAttribute(writerAttr)); } catch { return null; }
+    if (!value || !Array.isArray(value.phrases)) return null;
+    const number = (raw, fallback, min, max) => Number.isFinite(raw)
+      ? Math.min(max, Math.max(min, Math.round(raw))) : fallback;
+    return {
+      phrases: value.phrases.filter((text) => typeof text === 'string' && text.trim()).map((text) => text.trim()),
+      speed: number(value.speed, 70, 20, 200),
+      pause: number(value.pause, 1400, 200, 5000),
+      loop: value.loop === true,
+      shuffle: value.shuffle === true,
+    };
+  }
+
+  function shufflePhrases(list, previous) {
+    for (let end = list.length - 1; end > 0; end--) {
+      const swap = Math.floor(Math.random() * (end + 1));
+      [list[end], list[swap]] = [list[swap], list[end]];
+    }
+    if (list.length > 1 && list[0] === previous) {
+      const swap = 1 + Math.floor(Math.random() * (list.length - 1));
+      [list[0], list[swap]] = [list[swap], list[0]];
+    }
+  }
+
+  // Animate a visual copy so assistive technology reads one stable phrase.
+  // Returning the original nodes also preserves inline formatting and links.
+  function playTypewriter(phrase, settings) {
+    if (!settings || motionPreference?.matches || !phrase.textContent.trim() ||
+        phrase.querySelector('a,button,input,select,textarea,[tabindex]')) return () => {};
+    const words = [phrase.textContent, ...settings.phrases];
+    const segmenter = typeof Intl.Segmenter === 'function' && new Intl.Segmenter();
+    const playlist = settings.shuffle ? Array.from(new Set(words)) : words;
+    const characters = playlist.map((word) => segmenter
+      ? Array.from(segmenter.segment(word), (entry) => entry.segment) : Array.from(word));
+    if (settings.shuffle) shufflePhrases(characters);
+    const original = document.createElement('span');
+    original.className = 'dp-typewriter-original';
+    original.append(...Array.from(phrase.childNodes));
+    const visual = document.createElement('span');
+    visual.className = 'dp-typewriter-output';
+    visual.setAttribute('aria-hidden', 'true');
+    const output = document.createTextNode('');
+    visual.append(output);
+    phrase.append(original, visual);
+    let index = 0;
+    let length = 0;
+    let erasing = false;
+    let timer;
+    let paused = false;
+    const control = settings.loop && phrase.id && Array.from(document.querySelectorAll('button[data-dp-pause-typewriter]'))
+      .find((button) => button.dataset.dpPauseTypewriter === phrase.id);
+    const pauseLabel = control && control.textContent;
+    function togglePause() {
+      paused = !paused;
+      clearTimeout(timer);
+      if (paused) {
+        output.data = characters[index].join('');
+        length = characters[index].length;
+        erasing = true;
+      } else {
+        timer = setTimeout(tick, settings.pause);
+      }
+      control.textContent = paused ? control.dataset.resumeLabel || 'Resume animation' : pauseLabel;
+    }
+    if (control) {
+      control.hidden = false;
+      control.addEventListener('click', togglePause);
+    }
+    function stop() {
+      clearTimeout(timer);
+      if (control) {
+        control.removeEventListener('click', togglePause);
+        control.textContent = pauseLabel;
+        control.hidden = true;
+      }
+      if (original.parentNode === phrase) original.replaceWith(...Array.from(original.childNodes));
+      visual.remove();
+    }
+    function tick() {
+      if (!phrase.isConnected || motionPreference?.matches) return stop();
+      const letters = characters[index];
+      length += erasing ? -1 : 1;
+      output.data = letters.slice(0, length).join('');
+      let delay = erasing ? Math.max(16, settings.speed / 2) : settings.speed;
+      if (!erasing && length === letters.length) {
+        if (index === characters.length - 1 && !settings.loop) {
+          visual.classList.add('dp-typewriter-complete');
+          return;
+        }
+        erasing = true;
+        delay = settings.pause;
+      } else if (erasing && length === 0) {
+        erasing = false;
+        index++;
+        if (index === characters.length) {
+          if (settings.shuffle) shufflePhrases(characters, letters);
+          index = 0;
+        }
+      }
+      timer = setTimeout(tick, delay);
+    }
+    tick();
+    return stop;
+  }
+
+  let writerObserver;
+  function replayWriter(phrase) {
+    const state = writers.get(phrase);
+    if (!state) return;
+    state.stop?.();
+    state.stop = playTypewriter(phrase, writerSettings(phrase));
+  }
+
+  function refreshWriters() {
+    if (window.diviPowersTextAccents === true) return;
+    writers.forEach((state, phrase) => {
+      if (phrase.isConnected && state.value === phrase.getAttribute(writerAttr)) return;
+      state.stop?.();
+      writerObserver?.unobserve(phrase);
+      writers.delete(phrase);
+    });
+    document.querySelectorAll(writerSelector).forEach((phrase) => {
+      if (writers.has(phrase) || phrase.isContentEditable || !writerSettings(phrase)) return;
+      writers.set(phrase, { value: phrase.getAttribute(writerAttr) });
+      if (writerObserver) writerObserver.observe(phrase);
+      else replayWriter(phrase);
+    });
+  }
+
+  function startTypewriters() {
+    if (window.diviPowersTextAccents === true) return;
+    if (window.IntersectionObserver) {
+      writerObserver = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          writerObserver.unobserve(target);
+          replayWriter(target);
+        }
+      }));
+    }
+    document.addEventListener('click', (event) => {
+      const replay = event.target.closest?.('button[data-dp-replay-typewriter]');
+      const target = replay && document.getElementById(replay.dataset.dpReplayTypewriter);
+      if (target) {
+        writerObserver?.unobserve(target);
+        replayWriter(target);
+      }
+    });
+    motionPreference?.addEventListener?.('change', () => {
+      writers.forEach((state, phrase) => {
+        state.stop?.();
+        if (!motionPreference.matches) {
+          if (writerObserver) writerObserver.observe(phrase);
+          else replayWriter(phrase);
+        }
+      });
+    });
+  }
+
   function animationSettings(phrase) {
     try {
       return JSON.parse(phrase?.getAttribute(animationAttr) || '{}') || {};
@@ -300,6 +464,7 @@
       refreshPhraseCss();
       refreshWrappedAccents(modules);
       observePhraseAnimations();
+      refreshWriters();
     });
   }
 
@@ -369,13 +534,14 @@
 
   function registerPhraseStyling(editor) {
     editor.addCommand(phraseCommand, (_ui, request) => {
-      const { settings, selection, device, customCss, animation } = request;
+      const { settings, selection, device, customCss, animation, typewriter } = request;
       if (!editor.getBody().contains(selection.commonAncestorContainer)) return;
       editor.selection.setRng(selection);
       const range = editor.selection.getRng();
       let phrase = findPhrase(editor);
+      if (typewriter && (phrase || selection.cloneContents()).querySelector('a,button,input,select,textarea,[tabindex]')) return;
       if (!phrase) {
-        if (editor.selection.isCollapsed() || (!animation?.preset && !Object.keys(settings).length && !customCss)) return;
+        if (editor.selection.isCollapsed() || (!typewriter && !animation?.preset && !Object.keys(settings).length && !customCss)) return;
         const block = (node) => editor.dom.getParent(
           node.nodeType === 1 ? node : node.parentElement,
           (element) => editor.dom.isBlock(element)
@@ -398,7 +564,9 @@
         const fragments = Array.from(editor.getBody().querySelectorAll(phraseSelector)).filter(
           (span) => span.getAttribute('data-dp-phrase') === id
         );
-        fragments.forEach((span) => {
+        if (typewriter !== undefined) {
+          editor.dom.setAttrib(phrase, writerAttr, typewriter ? JSON.stringify(typewriter) : null);
+        } else fragments.forEach((span) => {
           if (animation) {
             editor.dom.setAttrib(span, animationAttr, animation.preset ? JSON.stringify(animation) : '');
             return;
@@ -489,12 +657,6 @@
       } else {
         input.type = field.type;
         input.autocomplete = 'off';
-        if (field.type === 'number') {
-          input.min = field.min;
-          input.max = field.max;
-          input.step = 'any';
-          input.placeholder = translate('Inherit', domain);
-        }
         if (field.type === 'color') {
           clear = document.createElement('button');
           clear.type = 'button';
@@ -514,34 +676,12 @@
       label.append(input);
       const row = document.createElement('div');
       row.append(label);
-      if (field.type === 'number') {
-        const step = (direction) => {
-          const current = input.valueAsNumber;
-          const next = (Number.isFinite(current) ? current : 0) + direction;
-          input.value = String(Math.min(field.max, Math.max(field.min, Number(next.toFixed(10)))));
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        };
-        input.addEventListener('keydown', (event) => {
-          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-          event.preventDefault();
-          event.stopPropagation();
-          step(event.key === 'ArrowUp' ? 1 : -1);
-        });
-        const steppers = document.createElement('span');
-        steppers.className = 'dp-phrase-steppers';
-        [[1, '+', 'Increase'], [-1, '−', 'Decrease']].forEach(([direction, symbol, caption]) => {
-          const control = document.createElement('button');
-          control.type = 'button';
-          control.textContent = symbol;
-          control.setAttribute('aria-label', translate(caption, domain) + ' ' + label.firstChild.textContent);
-          control.addEventListener('click', () => step(direction));
-          steppers.append(control);
-        });
-        row.append(steppers);
-      }
+      const syncSlider = field.type === 'number'
+        ? slider(input, field.min - 1, field.max, 1, field.min - 1, 'px', translate('Inherit', domain))
+        : null;
       if (clear) row.append(clear);
       group.append(row);
-      controls.set(field.key, { input, field, clear });
+      controls.set(field.key, { input, field, clear, syncSlider });
     });
 
     const customLabel = document.createElement('label');
@@ -567,7 +707,7 @@
 
     const load = (phrase) => {
       customCss.value = phrase?.getAttribute(customCssAttribute(currentDevice)) || '';
-      controls.forEach(({ input, field, clear }, key) => {
+      controls.forEach(({ input, field, clear, syncSlider }, key) => {
         const property = currentDevice === 'desktop' ? key : `--dp-${currentDevice}-${key}`;
         const value = phrase?.style.getPropertyValue(property) || '';
         if (input.type === 'color') {
@@ -575,7 +715,8 @@
           input.value = input.dataset.value || '#000000';
           clear.disabled = !input.dataset.value;
         } else {
-          input.value = field.type === 'number' && value ? String(parseFloat(value)) : value;
+          input.value = syncSlider ? (value ? parseFloat(value) : input.min) : value;
+          syncSlider?.();
         }
       });
     };
@@ -590,7 +731,7 @@
         let value = field.type === 'color' ? input.dataset.value : input.value.trim();
         if (value && field.type === 'number') {
           const size = parseFloat(value);
-          value = Number.isFinite(size) ? Math.max(field.min, Math.min(field.max, size)) + 'px' : '';
+          value = size >= field.min ? size + 'px' : '';
         }
         if (value && css.supports(key, value)) settings[key] = value;
       });
@@ -619,22 +760,13 @@
     panel.addEventListener('change', (event) => { if (event.target !== device) queueUpdate(); });
     controls.forEach(({ clear }) => clear?.addEventListener('click', queueUpdate));
 
-    const actions = document.createElement('div');
-    actions.className = 'dp-phrase-settings-actions';
-    [
-      [translate('Back', domain), () => { flush(); back(); }],
-      [translate('Reset phrase styles', domain), () => { load(null); update(); }],
-      [translate('Done', domain), () => { flush(); done(); }],
-    ].forEach(([label, action]) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.addEventListener('click', action);
-      actions.append(button);
-    });
-    panel.append(actions);
+    const actions = [
+      ['back', 'Back', () => { flush(); back(); }],
+      ['reset', 'Reset phrase styles', () => { load(null); update(); }],
+      ['done', 'Done', () => { flush(); done(); }],
+    ];
     return {
-      panel, flush,
+      panel, flush, actions,
       load(phrase) {
         lastBuilderDevice = builderPhraseDevice();
         selectDevice(lastBuilderDevice, phrase || null);
@@ -774,6 +906,256 @@
       move(rect.left + direction[0] * 12, rect.top + direction[1] * 12);
     });
     return handle;
+  }
+
+  function inlineAccentModule(editor) {
+    const data = window.vendor?.wp?.data;
+    const toolbar = data?.select?.('divi/module')?.getInlineEditorToolbar?.(true);
+    if (toolbar?.tinymceEditorId !== editor.id || !toolbar.moduleId) return;
+    const { moduleId: id } = toolbar;
+    const store = data.select('divi/edit-post');
+    if (!store?.getModuleAttrs?.(id)) return;
+    return {
+      read() {
+        const attrs = store.getModuleAttrs(id)?.diviPowersDismissible?.innerContent;
+        const device = builderPhraseDevice();
+        return { ...attrs?.desktop?.value,
+          ...(device !== 'desktop' && attrs?.tablet?.value),
+          ...(device === 'phone' && attrs?.phone?.value) };
+      },
+      write(key, value) {
+        if (!store.getModuleAttrs(id)) return;
+        const device = builderPhraseDevice();
+        data.dispatch('divi/edit-post').editModuleAttribute({
+          id, attrName: `diviPowersDismissible.innerContent.${device}.value.${key}`,
+          subName: key, value, caller: 'user',
+        });
+        schedule();
+      },
+    };
+  }
+
+  function accentSample(name, caption) {
+    const sample = document.createElement('span');
+    sample.className = 'dp-accent-sample dp-accent-sample-' + name;
+    sample.setAttribute('aria-hidden', 'true');
+    sample.textContent = caption;
+    const shape = { underline: 'brush', marker: 'marker', circle: 'circle' }[name];
+    if (shape) {
+      const color = { underline: '#c29aff', marker: '#ffd54a', circle: '#ff7792' }[name];
+      sample.style.setProperty('--dp-accent-sample-art', draw(shape, color, 2));
+    }
+    return sample;
+  }
+
+  function buildInlineAccentSettings(translate, panel, accent, module) {
+    const domain = '5d-powers-for-divi';
+    const tr = (caption) => translate(caption, domain);
+    const values = module.read();
+    const commits = [];
+    const flush = () => commits.forEach((commit) => commit());
+
+    function field(label, value, update, options, range) {
+      const row = document.createElement('label');
+      row.textContent = label;
+      const input = document.createElement(options ? 'select' : 'input');
+      input.className = 'dp-phrase-control';
+      if (options) Object.entries(options).forEach(([key, option]) => input.add(new Option(option.label, key)));
+      row.append(input);
+      if (range) slider(input, range.min, range.max, range.step, value, range.defaultUnit);
+      else input.value = value ?? '';
+      let committed = input.value;
+      const commit = () => {
+        if (input.value === committed || !input.checkValidity()) return;
+        committed = input.value;
+        update(committed.trim());
+      };
+      commits.push(commit);
+      input.addEventListener('change', commit);
+      panel.append(row);
+      return input;
+    }
+
+    function colorField(label, value, update) {
+      const input = field(label, value, (color) => {
+        if (!css.supports('color', color)) return;
+        update(color);
+        if (/^#[0-9a-f]{6}$/i.test(color)) picker.value = color;
+      });
+      input.required = true;
+      const picker = document.createElement('input');
+      picker.type = 'color';
+      picker.className = 'dp-inline-color';
+      picker.setAttribute('aria-label', label + ' · ' + tr('Color picker'));
+      if (/^#[0-9a-f]{6}$/i.test(value)) picker.value = value;
+      picker.addEventListener('change', () => {
+        input.value = picker.value;
+        input.dispatchEvent(new Event('change'));
+      });
+      input.before(picker);
+    }
+
+    if (accent === 'gradient') {
+      const gradient = () => {
+        const value = module.read().gradient;
+        return typeof value === 'string' || Array.isArray(value) ? { stops: value } : value || {};
+      };
+      const initial = gradient();
+      const stops = Array.isArray(initial.stops) && initial.stops.length >= 2
+        ? initial.stops : [{ color: '#a500ff', position: '0' }, { color: '#ff4c70', position: '100' }];
+      const changeGradient = (update) => module.write('gradient', {
+        type: 'linear', direction: '90deg', directionRadial: 'center', length: '100%',
+        ...gradient(), stops, ...update, enabled: 'on',
+      });
+      const preview = document.createElement('div');
+      preview.className = 'dp-inline-gradient-preview';
+      const paint = () => {
+        const current = gradient();
+        preview.style.backgroundImage = window.divi?.styleLibrary?.gradientBackgroundStyleDeclaration?.({
+          type: 'linear', direction: '90deg', directionRadial: 'center', length: '100%',
+          ...current, stops: stops.map((stop) => ({ ...stop, position: String(parseFloat(stop.position)) })),
+        }) || '';
+      };
+      panel.append(preview);
+      paint();
+      stops.forEach((stop, index) => {
+        colorField(tr('Stop color') + ' ' + (index + 1), stop.color, (color) => {
+          stops[index] = { ...stops[index], color };
+          changeGradient({});
+          paint();
+        });
+      });
+      if (!initial.type || initial.type === 'linear') {
+        field(tr('Angle (°)'), parseFloat(initial.direction || '90deg'), (value) => {
+          changeGradient({ direction: value + 'deg' });
+          paint();
+        }, undefined, { min: 0, max: 360, step: 1, defaultUnit: '°' });
+      }
+      const apply = document.createElement('button');
+      apply.type = 'button';
+      apply.textContent = tr('Apply gradient');
+      apply.addEventListener('click', () => { changeGradient({}); paint(); });
+      if (!initial.stops || initial.enabled === 'off') panel.append(apply);
+      return flush;
+    }
+
+    const fields = window.vendor.wp.hooks.applyFilters('diviPowers.textAccentFields', {});
+    const group = accent === 'hollow' ? 'outline' : accent;
+    const prefix = 'accent' + group[0].toUpperCase() + group.slice(1);
+    Object.entries(fields).filter(([key]) => key.startsWith(prefix) && key !== 'accentOutlineTransparent')
+      .sort(([, left], [, right]) => left.priority - right.priority)
+      .forEach(([key, { label, component }]) => {
+        const props = component.props || {};
+        const number = component.name === 'divi/range';
+        const fallback = props.defaultValue ?? defaults[key];
+        const stored = (values[key] === '' ? undefined : values[key]) ?? fallback ?? Object.keys(props.options || {})[0];
+        if (component.name === 'divi/color-picker') {
+          colorField(label, stored, (value) => module.write(key, value));
+          return;
+        }
+        field(label, number ? parseFloat(stored) : stored,
+          (value) => module.write(key, number ? value + props.defaultUnit : value),
+          props.options, number ? props : undefined);
+      });
+    if (accent === 'outline') {
+      field(tr('Text fill'), values.accentOutlineTransparent || 'off',
+        (value) => module.write('accentOutlineTransparent', value), {
+          off: { label: tr('Filled') }, on: { label: tr('Transparent') },
+        });
+    }
+    return flush;
+  }
+
+  function slider(input, min, max, step, value, unit = '', emptyLabel = '') {
+    input.type = 'range';
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.classList.add('dp-inline-slider');
+    input.value = value;
+    const output = document.createElement('output');
+    const sync = () => {
+      output.textContent = emptyLabel && Number(input.value) === Number(min) ? emptyLabel : input.value + unit;
+      input.setAttribute('aria-valuetext', output.textContent);
+    };
+    input.addEventListener('input', sync);
+    input.parentElement.classList.add('dp-inline-slider-label');
+    input.parentElement.append(output);
+    sync();
+    return sync;
+  }
+
+  const popupIcons = {
+    back: 'M19 12H5m7-7-7 7 7 7',
+    reset: 'M4 11a8 8 0 1 1 2 7m-2-7V4m0 7h7',
+    done: 'm5 12 4 4L19 6',
+    remove: 'M6 6l12 12M18 6 6 18',
+    replay: 'm8 5 12 7-12 7Z',
+  };
+
+  function popupAction(icon, label, action) {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.setAttribute('aria-label', label);
+    control.title = label;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', popupIcons[icon]);
+    svg.append(path);
+    control.append(svg);
+    control.addEventListener('click', action);
+    return control;
+  }
+
+  function buildWriterForm(translate, domain) {
+    const writerPanel = document.createElement('div');
+    writerPanel.className = 'dp-phrase-settings dp-typewriter-panel';
+    writerPanel.hidden = true;
+    const preview = document.createElement('strong');
+    preview.className = 'dp-typewriter-preview';
+    const writerField = (caption, input) => {
+      const label = document.createElement('label');
+      label.append(translate(caption, domain), input);
+      writerPanel.append(label);
+      return input;
+    };
+    writerPanel.append(preview);
+    const additional = writerField('Additional phrases (one per line)', document.createElement('textarea'));
+    additional.rows = 3;
+    additional.className = 'dp-phrase-control';
+    const writerNumber = (caption, min, max, step) => {
+      const input = document.createElement('input');
+      Object.assign(input, { type: 'number', min, max, step, required: true, className: 'dp-phrase-control' });
+      return writerField(caption, input);
+    };
+    const speed = writerNumber('Typing speed (ms per character)', 20, 200, 1);
+    const pause = writerNumber('Pause between phrases (ms)', 200, 5000, 1);
+    const repeat = document.createElement('input');
+    repeat.type = 'checkbox';
+    writerField('Loop', repeat);
+    const shuffle = document.createElement('input');
+    shuffle.type = 'checkbox';
+    writerField('Shuffle phrase order', shuffle);
+    const writerStatus = document.createElement('small');
+    writerStatus.setAttribute('role', 'status');
+    writerPanel.append(writerStatus);
+    function readWriter() {
+      if (!speed.reportValidity() || !pause.reportValidity()) return null;
+      return { phrases: additional.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+        speed: speed.valueAsNumber, pause: pause.valueAsNumber, loop: repeat.checked, shuffle: shuffle.checked };
+    }
+    function load(firstPhrase, settings) {
+      preview.textContent = firstPhrase;
+      additional.value = (settings?.phrases || []).join('\n');
+      speed.value = settings?.speed ?? 70;
+      pause.value = settings?.pause ?? 1400;
+      repeat.checked = settings?.loop ?? false;
+      shuffle.checked = settings?.shuffle ?? false;
+      writerStatus.textContent = '';
+    }
+    return { panel: writerPanel, preview, read: readWriter, load, status: writerStatus, additional };
   }
 
   function registerInlineToolbar() {
@@ -936,6 +1318,9 @@
       const topLayer = typeof menu.showPopover === 'function';
       if (topLayer) menu.setAttribute('popover', 'manual');
       menu.hidden = true;
+      menu.setAttribute('role', 'dialog');
+      menu.setAttribute('aria-label', label);
+      button.setAttribute('aria-haspopup', 'dialog');
 
       const bound = (value, limit) => Math.max(8, Math.min(value, limit - 8));
       let manualPosition;
@@ -962,7 +1347,15 @@
           manualPosition = { left, top };
           position(true);
         });
-      menu.append(menuHandle);
+      const popupToolbar = document.createElement('div');
+      popupToolbar.className = 'dp-accent-popup-toolbar';
+      const toolbarActions = document.createElement('div');
+      toolbarActions.className = 'dp-accent-popup-actions';
+      popupToolbar.append(menuHandle, toolbarActions);
+      menu.append(popupToolbar);
+      const setActions = (actions = []) => toolbarActions.replaceChildren(
+        ...actions.map(([icon, caption, action]) => popupAction(icon, translate(caption, domain), action))
+      );
       const sizeObserver = new ResizeObserver(() => {
         if (!menu.hidden) position(true);
       });
@@ -998,7 +1391,9 @@
       };
 
       const close = () => {
+        stopPreview();
         phraseSettings.flush();
+        flushAccentSettings();
         if (topLayer && menu.matches(':popover-open')) menu.hidePopover();
         menu.hidden = true;
         manualPosition = undefined;
@@ -1025,34 +1420,100 @@
       });
 
       const list = document.createElement('div');
+      list.className = 'dp-accent-picker';
+      const grid = document.createElement('div');
+      grid.className = 'dp-accent-grid';
+      list.append(grid);
       menu.append(list);
-      effects.forEach(([name, label]) => {
+
+      const accentPanel = document.createElement('div');
+      accentPanel.className = 'dp-phrase-settings dp-inline-accent-settings';
+      accentPanel.hidden = true;
+      menu.append(accentPanel);
+      let activeAccent;
+      let accentDevice;
+      let flushAccentSettings = () => {};
+
+      function formatSelection(name, remove = false) {
+        if (!bookmark) return false;
+        editor.focus();
+        editor.selection.moveToBookmark(bookmark);
+        if (editor.selection.isCollapsed()) return false;
+        const format = `dp-accent-${name}`;
+        // Divi commits inline formatting from TinyMCE's ExecCommand event.
+        if (remove === Boolean(editor.formatter.match(format))) {
+          editor.execCommand('mceToggleFormat', false, format);
+          editor.nodeChanged();
+          bookmark = editor.selection.getBookmark(2, true);
+          phraseSelection = editor.selection.getRng().cloneRange();
+          schedule();
+        }
+        return true;
+      }
+
+      function showAccentSettings(name, caption, module) {
+        activeAccent = { name, caption, module };
+        accentDevice = builderPhraseDevice();
+        accentPanel.replaceChildren();
+        const title = document.createElement('div');
+        title.className = 'dp-inline-accent-heading';
+        title.tabIndex = -1;
+        title.textContent = caption;
+        const scope = document.createElement('small');
+        scope.textContent = translate('Module settings', domain) + ' · ' + translate(
+          phraseDevices.find(([device]) => device === accentDevice)[1], domain);
+        accentPanel.append(title, scope);
+        flushAccentSettings = buildInlineAccentSettings(translate, accentPanel, name, module);
+        setActions([
+          ['back', 'Back', () => { showList(); grid.querySelector(`[data-accent="${name}"]`)?.focus(); }],
+          ['remove', 'Remove accent', () => {
+            flushAccentSettings();
+            formatSelection(name, true);
+            showList();
+            grid.querySelector(`[data-accent="${name}"]`)?.focus();
+          }],
+          ['done', 'Done', () => { close(); button.focus({ preventScroll: true }); }],
+        ]);
+        list.hidden = true;
+        accentPanel.hidden = false;
+        position(true);
+        title.focus({ preventScroll: true });
+      }
+
+      function makeTile(name, caption, sample) {
         const item = document.createElement('button');
         item.type = 'button';
-        item.textContent = label;
+        item.className = 'dp-accent-tile';
+        item.dataset.accent = name;
+        const label = document.createElement('span');
+        label.textContent = caption;
+        item.append(accentSample(name, sample), label);
+        grid.append(item);
+        return item;
+      }
+
+      effects.filter(([name]) => name !== 'keep-together').forEach(([name, caption]) => {
+        const item = makeTile(name, caption, 'Aa');
         item.addEventListener('click', (event) => {
           event.stopPropagation();
-          if (!bookmark) return;
-          editor.focus();
-          editor.selection.moveToBookmark(bookmark);
-          if (editor.selection.isCollapsed()) return;
-          // Divi commits inline formatting from TinyMCE's ExecCommand event.
-          editor.execCommand('mceToggleFormat', false, `dp-accent-${name}`);
-          editor.nodeChanged();
-          schedule();
-          close();
+          const module = inlineAccentModule(editor);
+          if (!module) {
+            if (!bookmark) return;
+            editor.focus();
+            editor.selection.moveToBookmark(bookmark);
+            if (editor.selection.isCollapsed()) return;
+            editor.execCommand('mceToggleFormat', false, `dp-accent-${name}`);
+            editor.nodeChanged();
+            schedule();
+            close();
+            return;
+          }
+          if (formatSelection(name)) showAccentSettings(name, caption, module);
         });
-        list.append(item);
       });
 
-      const stylePhrase = document.createElement('button');
-      stylePhrase.type = 'button';
-      stylePhrase.textContent = translate('Custom Style', domain);
-      list.append(stylePhrase);
-      const animatePhrase = document.createElement('button');
-      animatePhrase.type = 'button';
-      animatePhrase.textContent = translate('Animate Phrase', domain);
-      list.append(animatePhrase);
+      const stylePhrase = makeTile('custom', translate('Custom Style', domain), 'Aa');
+      const animatePhrase = makeTile('animate', translate('Animate Phrase', domain), 'Aa');
       const animationPanel = document.createElement('div');
       animationPanel.className = 'dp-phrase-settings';
       animationPanel.hidden = true;
@@ -1095,32 +1556,65 @@
         if (request.applied) phraseSelection = request.selection;
         schedule();
       };
-      const animationActions = document.createElement('div');
-      animationActions.className = 'dp-phrase-settings-actions';
-      [['Back', () => showList()], ['Replay', () => {
-        applyAnimation();
-        playPhrase(selectedPhrase());
-      }], ['Done', () => {
-        applyAnimation();
-        close();
-      }]].forEach(([label, action]) => {
-        const control = document.createElement('button');
-        control.type = 'button';
-        control.textContent = translate(label, domain);
-        control.addEventListener('click', action);
-        animationActions.append(control);
-      });
-      animationPanel.append(animationActions);
-      menu.append(animationPanel);
-      animatePhrase.addEventListener('click', () => {
-        const saved = animationSettings(selectedPhrase());
+      const animationActions = [
+        ['back', 'Back', () => showList()],
+        ['reset', 'Reset animation', () => { loadAnimation({}); applyAnimation(); }],
+        ['replay', 'Replay', () => { applyAnimation(); playPhrase(selectedPhrase()); }],
+        ['done', 'Done', () => { applyAnimation(); close(); }],
+      ];
+      const loadAnimation = (saved) => {
         preset.value = saved.preset || '';
         trigger.value = saved.trigger || 'view';
         duration.value = saved.duration || 650;
         delay.value = saved.delay || 0;
+        syncDuration();
+        syncDelay();
+      };
+      const syncDuration = slider(duration, 100, 5000, 50, 650, 'ms');
+      const syncDelay = slider(delay, 0, 5000, 50, 0, 'ms');
+      menu.append(animationPanel);
+      animatePhrase.addEventListener('click', () => {
+        loadAnimation(animationSettings(selectedPhrase()));
+        setActions(animationActions);
         list.hidden = true;
         animationPanel.hidden = false;
         position(true);
+      });
+      const writerTile = makeTile('typewriter', translate('Typewriter', domain), 'Aa▏');
+      const writerForm = buildWriterForm(translate, domain);
+      menu.append(writerForm.panel);
+      let stopPreview = () => {};
+      function saveWriter(typewriter) {
+        if (!phraseSelection || editor.removed) return false;
+        const request = { selection: phraseSelection, settings: {}, typewriter };
+        editor.execCommand(phraseCommand, false, request, { skip_focus: true });
+        if (!request.applied) {
+          writerForm.status.textContent = translate('Select text in one paragraph or heading. Keep links outside the selection.', domain);
+          return false;
+        }
+        phraseSelection = request.selection;
+        return true;
+      }
+      writerTile.addEventListener('click', () => {
+        const current = selectedPhrase();
+        const settings = writerSettings(current);
+        writerForm.load(current?.textContent || phraseSelection?.toString() || '', settings);
+        setActions([
+          ['back', 'Back', () => { showList(); writerTile.focus(); }],
+          ['remove', 'Remove typewriter', () => { if (!settings || saveWriter(null)) showList(); }],
+          ['replay', 'Replay', () => {
+            const value = writerForm.read();
+            if (value) { stopPreview(); stopPreview = playTypewriter(writerForm.preview, value); }
+          }],
+          ['done', 'Done', () => {
+            const value = writerForm.read();
+            if (value && saveWriter(value)) close();
+          }],
+        ]);
+        list.hidden = true;
+        writerForm.panel.hidden = false;
+        position(true);
+        writerForm.additional.focus({ preventScroll: true });
       });
       const dockToggle = document.createElement('button');
       dockToggle.type = 'button';
@@ -1139,12 +1633,59 @@
         toolbarX = toolbarY = 0;
         position(true);
       });
-      list.append(dockToggle);
+      const footer = document.createElement('div');
+      footer.className = 'dp-accent-picker-footer';
+      const wrapLabel = document.createElement('label');
+      const wrap = document.createElement('input');
+      wrap.type = 'checkbox';
+      wrapLabel.append(wrap, translate('Keep phrase together', domain));
+      wrap.addEventListener('change', () => {
+        formatSelection('keep-together', !wrap.checked);
+        updatePicker();
+        wrap.focus({ preventScroll: true });
+      });
+      footer.append(dockToggle, wrapLabel);
+      list.append(footer);
+
+      function updatePicker() {
+        const range = phraseSelection;
+        const current = editor.selection.getRng();
+        const validRange = range && editor.getBody().contains(range.commonAncestorContainer);
+        const restore = validRange && (range.startContainer !== current.startContainer ||
+          range.endContainer !== current.endContainer || range.startOffset !== current.startOffset ||
+          range.endOffset !== current.endOffset);
+        if (restore) editor.selection.setRng(range);
+        const matched = (name) => Boolean(validRange && editor.formatter.match(`dp-accent-${name}`));
+        wrap.disabled = !bookmark;
+        wrap.checked = matched('keep-together');
+        grid.querySelectorAll('button').forEach((item) => {
+          const name = item.dataset.accent;
+          const phrase = selectedPhrase();
+          const enabled = name === 'typewriter' ? Boolean(writerSettings(phrase))
+            : name === 'animate' ? Boolean(animationSettings(phrase).preset)
+            : name === 'custom' ? Boolean(phrase && (phrase.style.length ||
+              phraseDevices.some(([device]) => phrase.hasAttribute(customCssAttribute(device)))))
+              : matched(name);
+          item.disabled = !bookmark;
+          item.dataset.enabled = String(enabled);
+          if (enabled) item.setAttribute('aria-description', translate('Enabled on this selection', domain));
+          else item.removeAttribute('aria-description');
+        });
+        if (restore && editor.getBody().contains(current.commonAncestorContainer)) editor.selection.setRng(current);
+      }
 
       const showList = () => {
+        stopPreview();
+        writerForm.panel.hidden = true;
         phraseSettings.panel.hidden = true;
         animationPanel.hidden = true;
+        flushAccentSettings();
+        flushAccentSettings = () => {};
+        accentPanel.hidden = true;
+        activeAccent = undefined;
         list.hidden = false;
+        setActions();
+        updatePicker();
         if (!menu.hidden) position(true);
       };
       const phraseStatus = document.createElement('div');
@@ -1186,7 +1727,8 @@
       menu.append(phraseSettings.panel);
       stylePhrase.addEventListener('click', () => {
         phraseStatus.textContent = '';
-        phraseSettings.load(findPhrase(editor));
+        phraseSettings.load(selectedPhrase());
+        setActions(phraseSettings.actions);
         list.hidden = true;
         phraseSettings.panel.hidden = false;
         position(true);
@@ -1204,15 +1746,19 @@
         if (bookmark) phraseSelection = editor.selection.getRng().cloneRange();
         showList();
         updateDockLabel();
-        list.querySelectorAll('button').forEach((item) => {
-          if (item !== dockToggle) item.disabled = !bookmark;
-        });
         menu.hidden = false;
         if (topLayer) menu.showPopover();
-        openPopup = { menu, button, toolbarHandle, position, close, syncBreakpoint: phraseSettings.syncBreakpoint };
+        openPopup = { menu, button, toolbarHandle, position, close, syncBreakpoint() {
+          phraseSettings.syncBreakpoint();
+          if (!accentPanel.hidden && activeAccent && accentDevice !== builderPhraseDevice()) {
+            const { name, caption, module } = activeAccent;
+            showAccentSettings(name, caption, module);
+          }
+        } };
         position(true);
         if (!popupFrame) popupFrame = window.requestAnimationFrame(followToolbar);
         button.setAttribute('aria-expanded', 'true');
+        if (!event.detail) grid.querySelector('button:enabled')?.focus({ preventScroll: true });
       });
       buttonRow.prepend(toolbarHandle);
       buttonRow.append(button, menu);
@@ -1241,6 +1787,7 @@
   function start() {
     if (window.diviPowersTextAccents === true && window.vendor?.wp?.hooks) registerInlineToolbar();
     startPhraseAnimations();
+    startTypewriters();
     if (window.ResizeObserver) wrapObserver = new ResizeObserver(schedule);
     document.fonts?.addEventListener('loadingdone', schedule);
     schedule();
@@ -1250,17 +1797,19 @@
       window.matchMedia('(forced-colors: active)').addEventListener?.('change', schedule);
     }
     if (window.MutationObserver) {
-      const relevant = `${scope}, style, link[rel="stylesheet"]`;
+      const relevant = `${scope}, ${writerSelector}, style, link[rel="stylesheet"]`;
       new MutationObserver((changes) => {
-        if (changes.some(({ target, addedNodes, type }) => {
+        if (changes.some(({ target, addedNodes, removedNodes, type, attributeName }) => {
           const node = target.nodeType === 1 ? target : target.parentElement;
+          if (node?.closest('.dp-typewriter-output')) return false;
           if (node?.closest(relevant)) return true;
-          return type === 'childList' && Array.from(addedNodes).some((child) =>
+          if (attributeName === writerAttr) return true;
+          return type === 'childList' && [...addedNodes, ...removedNodes].some((child) =>
             child.nodeType === 1 && (child.matches(relevant) || child.querySelector(relevant)));
         })) schedule();
       }).observe(document.documentElement, {
         subtree: true, childList: true, characterData: true, attributes: true,
-        attributeFilter: ['class', 'data-dp-text-accents', animationAttr, ...phraseDevices.map(([device]) => customCssAttribute(device))],
+        attributeFilter: ['class', 'data-dp-text-accents', animationAttr, writerAttr, ...phraseDevices.map(([device]) => customCssAttribute(device))],
       });
     }
   }

@@ -1,5 +1,27 @@
 # 5D Powers for Divi changelog
 
+## 0.23.14
+
+* Add a Typewriter effect to selected words in a Divi Text module. Enter one phrase per line, preview with Replay, and adjust typing speed and pause.
+* Loop and shuffle phrases in the inline editor. Shuffle shows each distinct phrase once per pass. Visitors who prefer reduced motion see the original words.
+* The Text Accents picker now shows visual previews, active effects, and inline controls.
+
+## 0.23.14-beta.4
+
+* Typewriter can shuffle phrase order and reshuffle after each pass when looping. Added support for a linked pause and resume button.
+
+## 0.23.14-beta.3
+
+* Added a Typewriter tile to Text Accents with phrase rotation, adjustable timing, replay, optional looping, and reduced-motion support.
+
+## 0.23.14-beta.2
+
+- Refined the inline Text Accents picker with sliders, active formatting indicators, and a compact toolbar.
+
+## 0.23.14-beta.1
+
+- Added a three-column Text Accents picker with visual previews and accent settings in the inline editor.
+
 ## 0.23.13
 
 - Added the Divi Hacks Migrator with a guided scan, affected locations, and feature-specific migration actions.

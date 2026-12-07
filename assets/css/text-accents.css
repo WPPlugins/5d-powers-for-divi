@@ -127,12 +127,6 @@
   z-index: 999999;
 }
 
-.dp-accent-toolbar-menu .dp-inline-dock-toggle {
-  margin-top: 4px;
-  border-top: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 0;
-}
-
 .et_vb_toolbar .dp-accent-toolbar-menu {
   position: fixed;
   z-index: 2147483647;
@@ -189,8 +183,74 @@ span[data-dp-phrase] {
   box-decoration-break: clone;
 }
 
-.et_vb_toolbar .dp-accent-toolbar-menu > div:first-child {
+.dp-accent-picker {
+  width: min(366px, calc(100vw - 28px));
+}
+
+.dp-accent-grid {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.et_vb_toolbar .dp-accent-toolbar-menu .dp-accent-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 1px solid #48586d;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.dp-accent-sample {
+  display: grid;
+  place-items: center;
+  min-height: 31px;
+  padding: 0 6px;
+  font: 700 22px/1 system-ui, sans-serif;
+}
+
+.dp-accent-sample-gradient {
+  background: linear-gradient(100deg, #bbadff, #ff91ad);
+  background-clip: text;
+  color: transparent;
+}
+
+.dp-accent-sample:is(.dp-accent-sample-underline, .dp-accent-sample-marker, .dp-accent-sample-circle) {
+  background: var(--dp-accent-sample-art) center / 100% 100% no-repeat;
+}
+
+.dp-accent-sample.dp-accent-sample-underline {
+  background-position: center bottom;
+  background-size: 100% 4px;
+}
+
+.dp-accent-sample.dp-accent-sample-marker {
+  color: #202a36;
+  background-size: 100% 65%;
+}
+
+.dp-accent-sample:is(.dp-accent-sample-outline, .dp-accent-sample-hollow) {
+  -webkit-text-stroke: 1px #d0a5ff;
+}
+
+.dp-accent-sample-hollow { color: transparent; }
+.dp-accent-sample-custom { font-family: Georgia, serif; font-style: italic; }
+.dp-accent-sample-animate { text-shadow: -3px 2px #a88cff, -6px 4px #665a91; }
+
+.dp-inline-accent-heading { font-weight: 700; font-size: 15px; }
+.dp-inline-accent-settings > small { display: block; margin-bottom: 8px; }
+.dp-inline-gradient-preview { height: 10px; border-radius: 3px; }
+
+@media (forced-colors: active) {
+  .dp-accent-sample-gradient,
+  .dp-accent-sample-hollow { color: ButtonText; }
 }
 
 .et_vb_toolbar .dp-accent-toolbar-menu > div[hidden] {
@@ -246,30 +306,8 @@ span[data-dp-phrase] {
 }
 
 .dp-phrase-settings input[type="color"] { width: 42px; }
-.dp-phrase-settings-actions {
-  position: sticky;
-  bottom: -6px;
-  display: flex;
-  justify-content: space-between;
-  gap: 2px;
-  padding-top: 5px;
-  background: #202a36;
-}
 
-.dp-phrase-settings input[type="number"] {
-  appearance: textfield;
-  width: 64px;
-}
-.dp-phrase-settings input::-webkit-inner-spin-button,
-.dp-phrase-settings input::-webkit-outer-spin-button { appearance: none; }
-.dp-phrase-steppers { display: inline-flex; gap: 1px; }
-.et_vb_toolbar .dp-accent-toolbar-menu .dp-phrase-steppers button {
-  padding: 4px 5px;
-  text-align: center;
-}
-
-/* Divi renders the inline toolbar in a body-level portal. Put that portal,
-   rather than only its child controls, above the site's sticky header. */
+/* Lift Divi’s body-level inline toolbar above sticky site headers. */
 [data-dp-inline-toolbar-docked] .et_vb_toolbar {
   position: fixed !important;
   inset: 0;
@@ -354,11 +392,135 @@ span[data-dp-phrase-animation]:is([data-dp-phrase-animation*='"preset":"fade"'],
   cursor: grabbing;
 }
 
-.dp-accent-toolbar-menu > .dp-inline-drag {
+.dp-inline-accent-settings label:has(.dp-inline-color) {
+  grid-template-columns: 1fr auto minmax(72px, 100px);
+}
+
+.dp-inline-accent-settings input.dp-inline-color {
+  width: 26px;
+  height: 25px;
+  padding: 1px;
+  background: transparent;
+  border: 1px solid #77859a;
+  border-radius: 3px;
+}
+
+.dp-accent-popup-toolbar,
+.dp-accent-popup-actions,
+.dp-accent-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.dp-accent-popup-toolbar {
   position: sticky;
   top: -6px;
   z-index: 1;
-  background: #202a36 !important;
-  text-align: center !important;
-  border-bottom: 1px solid rgb(255 255 255 / 16%) !important;
+  margin-bottom: 5px;
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+  background: #202a36;
 }
+
+.dp-accent-popup-toolbar svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dp-accent-picker-footer {
+  flex-wrap: wrap;
+  margin-top: 6px;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.dp-accent-picker-footer label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+  padding: 7px 4px;
+  font: 12px/1.4 system-ui, sans-serif;
+}
+
+.dp-accent-picker-footer input,
+.dp-inline-slider-label .dp-inline-slider {
+  accent-color: #b6a0ff;
+}
+
+.et_vb_toolbar .dp-accent-toolbar-menu .dp-accent-tile[data-enabled="true"] {
+  position: relative;
+  border-color: #b6a0ff;
+  background: #3c315c;
+}
+
+.dp-accent-tile[data-enabled="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 5px 6px auto auto;
+  width: 7px;
+  height: 4px;
+  border-left: 2px solid #e3d8ff;
+  border-bottom: 2px solid #e3d8ff;
+  transform: rotate(-45deg);
+}
+
+.dp-phrase-settings label.dp-inline-slider-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(42px, 80px) minmax(38px, auto);
+  column-gap: 6px;
+}
+
+.dp-inline-slider-label .dp-inline-slider {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.dp-inline-slider-label output {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.dp-typewriter-original {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dp-typewriter-output:not(.dp-typewriter-complete)::after {
+  content: "";
+  border-inline-end: .075em solid currentColor;
+  margin-inline-start: .04em;
+}
+.dp-typewriter-panel textarea { width: 100%; min-height: 4.5em; resize: vertical; }
+.dp-typewriter-panel label:has(textarea) { display: block; }
+.dp-typewriter-preview { display: block; min-height: 1.5em; overflow-wrap: anywhere; }
+.dp-typewriter-panel textarea.dp-phrase-control { width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .dp-typewriter-original { position: static !important; width: auto; height: auto; clip-path: none; white-space: inherit; }
+  .dp-typewriter-output { display: none; }
+}
+
+button[data-dp-pause-typewriter]:not([hidden]) {
+  display: inline-block;
+  padding: .25em 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+button[data-dp-pause-typewriter][hidden] { display: none; }

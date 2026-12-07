@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.13
+Stable tag: 0.23.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Pro is a separate add-on that requires Free. [Compare the current Pro plans](htt
 * **Dismissible Elements** — add an accessible close button to announcements, notices, and other Divi elements. Remember the visitor's choice for the page, session, a chosen number of days, or permanently.
 * **Content Switcher & Scroll Navigation** — create A/B content switches, tab-like grouped content, previous/next controls, deep links, one-page navigation, and optional progress indicators without replacing the original Divi elements.
 * **3D Motion** — add pointer tilt, viewport-follow movement, glare, scale, and layered depth with adjustable presets. Reduced-motion preferences are respected.
-* **Text Accents** — style and animate selected phrases in a Divi 5 Text module. Add gradients, underlines, highlights, outlines, and circles, with responsive phrase styling and a Visual Builder preview.
+* **Text Accents** — style and animate selected phrases in a Divi 5 Text module. Add gradients, underlines, highlights, outlines, and circles, or choose Typewriter to rotate through your own phrases. Preview the result in the Visual Builder and turn on Loop or Shuffle phrase order.
 * **Logo & Image Scroller** — turn a supported Divi row or section into a continuously scrolling logo or image strip with direction, speed, spacing, pause, and accessibility controls.
 
 = Layouts and building tools =
@@ -140,6 +140,12 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.14 =
+
+* Add a Typewriter effect to selected words in a Divi Text module. Enter one phrase per line, preview with Replay, and adjust typing speed and pause.
+* Loop and shuffle phrases in the inline editor. Shuffle shows each distinct phrase once per pass. Visitors who prefer reduced motion see the original words.
+* The Text Accents picker now shows visual previews, active effects, and inline controls.
 
 = 0.23.13 =
 * Added the Divi Hacks Migrator with a guided scan, affected locations, and feature-specific migration actions.
