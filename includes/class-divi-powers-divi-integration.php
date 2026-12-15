@@ -59,6 +59,7 @@ final class Divi_Powers_Divi_Integration {
 
 		add_action( 'divi_visual_builder_assets_before_enqueue_scripts', array( $this, 'register_builder_assets' ) );
 		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
+			add_action( 'divi_visual_builder_assets_before_enqueue_scripts', array( $this, 'enqueue_accent_shortcut' ), 1 );
 			add_action( 'divi_visual_builder_assets_before_enqueue_app_window_styles', array( $this, 'enqueue_text_accents_style' ) );
 		}
 
@@ -82,6 +83,14 @@ final class Divi_Powers_Divi_Integration {
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ), 30 );
 		add_action( 'wp_footer', array( $this, 'enqueue_late_frontend_assets' ), 1 );
+	}
+
+	/** Load the key listener before Divi attaches its own shortcut handlers. */
+	public function enqueue_accent_shortcut() {
+		if ( function_exists( 'et_builder_d5_enabled' ) && et_builder_d5_enabled()
+			&& function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) {
+			wp_enqueue_script( 'divi-powers-accent-shortcut', DIVI_POWERS_URL . 'assets/js/accent-shortcut.js', array(), DIVI_POWERS_VERSION, false );
+		}
 	}
 
 	/**
@@ -691,11 +700,12 @@ final class Divi_Powers_Divi_Integration {
 		$last_closing_tag = strrpos( $html, '</' );
 		if ( false === $last_closing_tag ) {
 			return sprintf(
-				'<span class="divi-powers-void-wrapper divi-powers-dismissible" data-divi-powers-dismissible="1" data-divi-powers-persistence="%1$s" data-divi-powers-days="%2$d">%3$s%4$s</span>',
+				'<span class="divi-powers-void-wrapper divi-powers-dismissible" data-divi-powers-dismissible="1" data-divi-powers-persistence="%1$s" data-divi-powers-days="%2$d"%5$s>%3$s%4$s</span>',
 				esc_attr( $config['persistence'] ),
 				absint( $config['days'] ),
 				$html,
-				$button
+				$button,
+				$this->shared_dismissal_attribute( $config )
 			);
 		}
 
@@ -880,6 +890,17 @@ final class Divi_Powers_Divi_Integration {
 				$attributes['data-divi-powers-auto-inactivity'] = (string) $config['auto_inactivity'];
 				$attributes['data-divi-powers-auto-hash']       = $config['auto_hash'];
 				$attributes['data-divi-powers-auto-custom']     = $config['auto_custom'];
+				$attributes['data-divi-powers-rule-desktop'] = (string) $config['auto_desktop'];
+				$attributes['data-divi-powers-rule-mobile'] = (string) $config['auto_mobile'];
+				$attributes['data-divi-powers-rule-exit'] = (string) $config['auto_exit'];
+				$attributes['data-divi-powers-rule-exitdelay'] = (string) $config['auto_exitdelay'];
+				$attributes['data-divi-powers-rule-remember'] = (string) $config['auto_remember'];
+				$attributes['data-divi-powers-rule-scope'] = (string) $config['auto_scope'];
+				$attributes['data-divi-powers-rule-duration'] = (string) $config['auto_duration'];
+				$attributes['data-divi-powers-rule-days'] = (string) $config['auto_dismiss_days'];
+				$attributes['data-divi-powers-rule-manual'] = (string) $config['auto_manual'];
+				$attributes['data-divi-powers-rule-signup'] = (string) $config['auto_signup'];
+				$attributes['data-divi-powers-rule-commerce'] = (string) $config['auto_commerce'];
 				$attributes['data-divi-powers-auto-frequency']  = $config['auto_frequency'];
 				$attributes['data-divi-powers-auto-days']       = (string) $config['auto_days'];
 				$attributes['data-divi-powers-auto-max']        = (string) $config['auto_max'];
@@ -1274,11 +1295,15 @@ final class Divi_Powers_Divi_Integration {
 	 * @return string
 	 */
 	private function add_dismissible_wrapper_attributes( $html, $config ) {
+		$shared_attr = $this->shared_dismissal_attribute( $config );
 		if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 			$processor = new WP_HTML_Tag_Processor( $html );
 			if ( $processor->next_tag() ) {
 				$processor->add_class( 'divi-powers-dismissible' );
 				$processor->set_attribute( 'data-divi-powers-dismissible', '1' );
+				if ( '' !== $shared_attr ) {
+					$processor->set_attribute( 'data-divi-powers-shared-dismissal', $config['shared_id'] );
+				}
 				$processor->set_attribute( 'data-divi-powers-persistence', $config['persistence'] );
 				$processor->set_attribute( 'data-divi-powers-days', (string) $config['days'] );
 				return $processor->get_updated_html();
@@ -1286,9 +1311,10 @@ final class Divi_Powers_Divi_Integration {
 		}
 
 		$replacement = sprintf(
-			'$1 class="$2 divi-powers-dismissible" data-divi-powers-dismissible="1" data-divi-powers-persistence="%1$s" data-divi-powers-days="%2$d"$3>',
+			'$1 class="$2 divi-powers-dismissible" data-divi-powers-dismissible="1" data-divi-powers-persistence="%1$s" data-divi-powers-days="%2$d"%3$s$3>',
 			esc_attr( $config['persistence'] ),
-			absint( $config['days'] )
+			absint( $config['days'] ),
+			$shared_attr
 		);
 
 		return (string) preg_replace( '/^(<[^\s>]+)(?:\s+class="([^"]*)")?([^>]*)>/', $replacement, $html, 1 );
@@ -1720,6 +1746,11 @@ final class Divi_Powers_Divi_Integration {
 		);
 	}
 
+	private function shared_dismissal_attribute( $config ) {
+		return isset( $config['shared_id'] ) && '' !== $config['shared_id']
+			? ' data-divi-powers-shared-dismissal="' . esc_attr( $config['shared_id'] ) . '"' : '';
+	}
+
 	/**
 	 * Read Dismissible configuration.
 	 *
@@ -1744,12 +1775,18 @@ final class Divi_Powers_Divi_Integration {
 			$label = __( 'Dismiss this element', '5d-powers-for-divi' );
 		}
 
+		$shared_id = isset( $value['sharedDismissalId'] ) && is_string( $value['sharedDismissalId'] ) ? trim( $value['sharedDismissalId'] ) : '';
+		if ( 'page' === $persistence || ! preg_match( '/^[a-zA-Z0-9_-]{1,80}$/D', $shared_id ) ) {
+			$shared_id = '';
+		}
+
 		$days = isset( $value['days'] ) ? absint( $value['days'] ) : 7;
 		$days = max( 1, min( 3650, $days ) );
 
 		return array(
 			'enabled'     => isset( $value['enabled'] ) ? sanitize_key( (string) $value['enabled'] ) : 'off',
 			'persistence' => $persistence,
+			'shared_id'   => strtolower( $shared_id ),
 			'days'        => $days,
 			'position'    => $position,
 			'label'       => $label,
@@ -1801,7 +1838,7 @@ final class Divi_Powers_Divi_Integration {
 		$scroll_offset = max( 0, min( 2000, isset( $value['triggerScrollOffset'] ) ? absint( $value['triggerScrollOffset'] ) : 0 ) );
 
 		$auto_event = isset( $value['autoTriggerEvent'] ) ? sanitize_key( (string) $value['autoTriggerEvent'] ) : 'load';
-		if ( ! in_array( $auto_event, array( 'load', 'delay', 'scroll', 'viewport', 'pass', 'inactivity', 'exit', 'hash', 'custom' ), true ) ) {
+		if ( ! in_array( $auto_event, array( 'load', 'delay', 'scroll', 'viewport', 'pass', 'inactivity', 'exit', 'hash', 'custom', 'smart' ), true ) ) {
 			$auto_event = 'load';
 		}
 		$auto_action = isset( $value['autoTriggerAction'] ) ? sanitize_key( (string) $value['autoTriggerAction'] ) : 'show';
@@ -1838,6 +1875,17 @@ final class Divi_Powers_Divi_Integration {
 			'auto_inactivity' => max( 1, min( 3600, isset( $value['autoTriggerInactivity'] ) ? absint( $value['autoTriggerInactivity'] ) : 10 ) ),
 			'auto_hash'       => sanitize_title( ltrim( sanitize_text_field( (string) ( $value['autoTriggerHash'] ?? '' ) ), '#' ) ),
 			'auto_custom'     => substr( (string) $auto_custom, 0, 100 ),
+			'auto_desktop' => in_array( $value['autoRuleDesktop'] ?? '', array( 'delay', 'scroll', 'both', 'either', 'never' ), true ) ? $value['autoRuleDesktop'] : 'delay',
+			'auto_mobile' => in_array( $value['autoRuleMobile'] ?? '', array( 'delay', 'scroll', 'both', 'either', 'never' ), true ) ? $value['autoRuleMobile'] : 'both',
+			'auto_exit' => $this->normalize_toggle( $value['autoRuleExit'] ?? 'off', 'off' ),
+			'auto_exitdelay' => max( 0, min( 3600, absint( $value['autoRuleExitDelay'] ?? 15 ) ) ),
+			'auto_remember' => $this->normalize_toggle( $value['autoRuleRemember'] ?? 'off', 'off' ),
+			'auto_scope' => in_array( $value['autoRuleScope'] ?? '', array( 'page', 'site' ), true ) ? $value['autoRuleScope'] : 'page',
+			'auto_duration' => in_array( $value['autoRuleDuration'] ?? '', array( 'session', 'days', 'forever' ), true ) ? $value['autoRuleDuration'] : 'session',
+			'auto_dismiss_days' => max( 1, min( 3650, absint( $value['autoRuleDays'] ?? 7 ) ) ),
+			'auto_manual' => in_array( $value['autoRuleManual'] ?? '', array( 'yes', 'no' ), true ) ? $value['autoRuleManual'] : 'yes',
+			'auto_signup' => $this->normalize_toggle( $value['autoRuleSignup'] ?? 'off', 'off' ),
+			'auto_commerce' => $this->normalize_toggle( $value['autoRuleCommerce'] ?? 'off', 'off' ),
 			'auto_frequency'  => $auto_frequency,
 			'auto_days'       => max( 1, min( 3650, isset( $value['autoTriggerDays'] ) ? absint( $value['autoTriggerDays'] ) : 7 ) ),
 			'auto_max'        => max( 0, min( 1000, isset( $value['autoTriggerMaxDisplays'] ) ? absint( $value['autoTriggerMaxDisplays'] ) : 0 ) ),
@@ -2143,6 +2191,7 @@ final class Divi_Powers_Divi_Integration {
 					'items'     => array(
 						'enabled'              => $this->server_field( 'enabled', __( 'Dismissible Element', '5d-powers-for-divi' ), 'divi/toggle', 10 ),
 						'persistence'          => $this->server_field( 'persistence', __( 'Remember Dismissal', '5d-powers-for-divi' ), 'divi/select', 20 ),
+						'sharedDismissalId'    => $this->server_field( 'sharedDismissalId', __( 'Shared Dismissal ID', '5d-powers-for-divi' ), 'divi/text', 25 ),
 						'days'                 => $this->server_field( 'days', __( 'Remember For Days', '5d-powers-for-divi' ), 'divi/text', 30 ),
 						'position'             => $this->server_field( 'position', __( 'Close Button Position', '5d-powers-for-divi' ), 'divi/select', 40 ),
 						'label'                => $this->server_field( 'label', __( 'Accessible Button Label', '5d-powers-for-divi' ), 'divi/text', 50 ),
@@ -2188,6 +2237,17 @@ final class Divi_Powers_Divi_Integration {
 						'autoTriggerInactivity'    => $this->server_field( 'autoTriggerInactivity', __( 'Inactivity Time (seconds)', '5d-powers-for-divi' ), 'divi/text', 360 ),
 						'autoTriggerHash'          => $this->server_field( 'autoTriggerHash', __( 'URL Hash', '5d-powers-for-divi' ), 'divi/text', 370 ),
 						'autoTriggerCustomEvent'   => $this->server_field( 'autoTriggerCustomEvent', __( 'Custom Event Name', '5d-powers-for-divi' ), 'divi/text', 380 ),
+						'autoRuleDesktop' => $this->server_field( 'autoRuleDesktop', __( 'Desktop Rule', '5d-powers-for-divi' ), 'divi/select', 394 ),
+						'autoRuleMobile' => $this->server_field( 'autoRuleMobile', __( 'Phone and Tablet Rule', '5d-powers-for-divi' ), 'divi/select', 395 ),
+						'autoRuleExit' => $this->server_field( 'autoRuleExit', __( 'Also Show on Desktop Exit Intent', '5d-powers-for-divi' ), 'divi/toggle', 396 ),
+						'autoRuleExitDelay' => $this->server_field( 'autoRuleExitDelay', __( 'Minimum Seconds Before Exit Intent', '5d-powers-for-divi' ), 'divi/text', 397 ),
+						'autoRuleRemember' => $this->server_field( 'autoRuleRemember', __( 'Remember Popup Dismissal', '5d-powers-for-divi' ), 'divi/toggle', 398 ),
+						'autoRuleScope' => $this->server_field( 'autoRuleScope', __( 'Dismissal Scope', '5d-powers-for-divi' ), 'divi/select', 399 ),
+						'autoRuleDuration' => $this->server_field( 'autoRuleDuration', __( 'Remember For', '5d-powers-for-divi' ), 'divi/select', 400 ),
+						'autoRuleDays' => $this->server_field( 'autoRuleDays', __( 'Dismissal Duration in Days', '5d-powers-for-divi' ), 'divi/text', 401 ),
+						'autoRuleManual' => $this->server_field( 'autoRuleManual', __( 'Allow Manual Reopening', '5d-powers-for-divi' ), 'divi/select', 402 ),
+						'autoRuleSignup' => $this->server_field( 'autoRuleSignup', __( 'Stop Showing After Signup', '5d-powers-for-divi' ), 'divi/toggle', 403 ),
+						'autoRuleCommerce' => $this->server_field( 'autoRuleCommerce', __( 'Hide on Cart, Checkout and Account Pages', '5d-powers-for-divi' ), 'divi/toggle', 404 ),
 						'autoTriggerFrequency'     => $this->server_field( 'autoTriggerFrequency', __( 'Trigger Frequency', '5d-powers-for-divi' ), 'divi/select', 390 ),
 						'autoTriggerDays'          => $this->server_field( 'autoTriggerDays', __( 'Frequency in Days', '5d-powers-for-divi' ), 'divi/text', 391 ),
 						'autoTriggerMaxDisplays'   => $this->server_field( 'autoTriggerMaxDisplays', __( 'Maximum Activations', '5d-powers-for-divi' ), 'divi/text', 392 ),
@@ -2306,6 +2366,7 @@ final class Divi_Powers_Divi_Integration {
 
 		$descriptions = array(
 			'enabled'              => __( 'Turn this on to add a close button to the selected Divi element. The element can also remember the visitor’s dismissal using the options below.', '5d-powers-for-divi' ),
+			'sharedDismissalId'    => __( 'Leave blank to remember this notice per page. To share dismissal across pages in this browser, use the same ID and duration on each copy. Use letters, numbers, hyphens or underscores (up to 80 characters).', '5d-powers-for-divi' ),
 			'persistence'          => __( 'Choose how long 5D Powers for Divi remembers the dismissal. Page View resets on refresh, Browser Session resets when the session ends, Number of Days uses the duration below, and Browser Data keeps it hidden until site storage is cleared.', '5d-powers-for-divi' ),
 			'days'                 => __( 'Enter how many days the dismissed element should stay hidden. This field is used only when Remember Dismissal is set to Number of Days. Allowed range: 1–3650.', '5d-powers-for-divi' ),
 			'position'             => __( 'Choose whether the dismiss button is placed in the top-left or top-right corner of this element.', '5d-powers-for-divi' ),
@@ -2353,6 +2414,17 @@ final class Divi_Powers_Divi_Integration {
 			'autoTriggerInactivity'    => __( 'Activate after 1–3600 seconds without visitor activity.', '5d-powers-for-divi' ),
 			'autoTriggerHash'          => __( 'Enter the URL hash without #, or leave blank to use the target Power ID.', '5d-powers-for-divi' ),
 			'autoTriggerCustomEvent'   => __( 'Listen for a custom event dispatched on document.', '5d-powers-for-divi' ),
+				'autoRuleDesktop' => __( 'Choose how time and scroll work together on desktop.', '5d-powers-for-divi' ),
+				'autoRuleMobile' => __( 'Touch devices use this rule. Exit intent is desktop only.', '5d-powers-for-divi' ),
+				'autoRuleExit' => __( 'Open when the pointer leaves through the top after the minimum time.', '5d-powers-for-divi' ),
+				'autoRuleExitDelay' => __( 'Enter 0 to 3600 seconds.', '5d-powers-for-divi' ),
+				'autoRuleRemember' => __( 'Pause automatic prompts when this Power ID closes, including after a manual opening.', '5d-powers-for-divi' ),
+				'autoRuleScope' => __( 'Match this Power ID across pages in the same browser.', '5d-powers-for-divi' ),
+				'autoRuleDuration' => __( 'Choose how long to pause automatic prompts after closing.', '5d-powers-for-divi' ),
+				'autoRuleDays' => __( 'Enter 1 to 3650 days.', '5d-powers-for-divi' ),
+				'autoRuleManual' => __( 'Let a visitor reopen a dismissed popup from its trigger.', '5d-powers-for-divi' ),
+				'autoRuleSignup' => __( 'Hide this target and its triggers across the site after a Divi Email Optin success in this browser.', '5d-powers-for-divi' ),
+				'autoRuleCommerce' => __( 'Skip the target and its triggers on WooCommerce shopping and account screens.', '5d-powers-for-divi' ),
 			'autoTriggerFrequency'     => __( 'Choose page-view, session, days, or browser-data frequency.', '5d-powers-for-divi' ),
 			'autoTriggerDays'          => __( 'Set a 1–3650 day interval.', '5d-powers-for-divi' ),
 			'autoTriggerMaxDisplays'   => __( 'Set 0 for unlimited or a 1–1000 lifetime browser cap.', '5d-powers-for-divi' ),

@@ -134,7 +134,7 @@ final class Divi_Powers_Site_Utilities {
 		$admin_bar->add_node(
 			array(
 				'id'    => 'divi-powers-quick-links',
-				'title' => __( '5D Powers for Divi', '5d-powers-for-divi' ),
+				'title' => __( 'Divi Powers', '5d-powers-for-divi' ),
 				'href'  => admin_url( 'admin.php?page=divi-powers' ),
 			)
 		);
@@ -154,7 +154,7 @@ final class Divi_Powers_Site_Utilities {
 			$this->add_admin_bar_node( $admin_bar, 'divi-powers-theme-options', __( 'Divi Theme Options', '5d-powers-for-divi' ), admin_url( 'admin.php?page=et_divi_options' ) );
 			$this->add_admin_bar_node( $admin_bar, 'divi-powers-theme-builder', __( 'Divi Theme Builder', '5d-powers-for-divi' ), admin_url( 'admin.php?page=et_theme_builder' ) );
 			$this->add_admin_bar_node( $admin_bar, 'divi-powers-library', __( 'Divi Library', '5d-powers-for-divi' ), admin_url( 'edit.php?post_type=et_pb_layout' ) );
-			$this->add_admin_bar_node( $admin_bar, 'divi-powers-settings', __( '5D Powers for Divi Settings', '5d-powers-for-divi' ), admin_url( 'admin.php?page=divi-powers' ) );
+			$this->add_admin_bar_node( $admin_bar, 'divi-powers-settings', __( 'Divi Powers Settings', '5d-powers-for-divi' ), admin_url( 'admin.php?page=divi-powers' ) );
 		}
 	}
 

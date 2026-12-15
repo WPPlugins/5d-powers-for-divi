@@ -49,12 +49,12 @@ final class Divi_Powers_Media_Upload {
 			),
 			array(
 				'name' => 'divi_powers_upload_media',
-				'description' => 'Upload user-approved JPEG, PNG, or WebP bytes to this site\'s public Media Library. Send strict base64 (no data URL), the source SHA-256, and a unique idempotency key; retry the exact same request/key after a timeout. Keys are scoped to this user/site and retained at least 24 hours. Requires a read/write connection, upload_files, and edit_post for post_id. Images are decoded and re-encoded, so the stored checksum can differ. Returns attachment ID, URL, MIME, dimensions and source/stored SHA-256. Does not change page content; use divi_powers_save_page_layout or divi_powers_create_page_draft for placement. No SVG, URL imports, or local file paths.',
+				'description' => 'Upload user-approved JPEG, PNG, or WebP bytes to this site\'s public Media Library. Send strict base64 (no data URL), the source SHA-256, and a unique idempotency key; retry the exact same request/key after a timeout. Keys are scoped to this user/site and retained at least 24 hours. Requires a read/write connection and upload_files. Omit post_id or use integer 0 for an unattached image. Positive IDs require edit_post. Images are decoded and re-encoded, so the stored checksum can differ. Returns attachment ID, URL, MIME, dimensions and source/stored SHA-256. Does not change page content; use divi_powers_save_page_layout or divi_powers_create_page_draft for placement. No SVG, URL imports, or local file paths.',
 				'inputSchema' => array(
 					'type' => 'object',
 					'additionalProperties' => false,
 					'properties' => array(
-						'post_id' => array( 'type' => 'integer', 'minimum' => 1 ),
+						'post_id' => array( 'type' => 'integer', 'minimum' => 0, 'description' => 'Omit or pass 0 for an unattached Media Library upload.' ),
 						'filename' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 120 ),
 						'mime_type' => array( 'type' => 'string', 'enum' => array( 'image/jpeg', 'image/png', 'image/webp' ) ),
 						'data_base64' => array( 'type' => 'string', 'minLength' => 4, 'maxLength' => 5592408 ),
@@ -62,7 +62,7 @@ final class Divi_Powers_Media_Upload {
 						'idempotency_key' => array( 'type' => 'string', 'pattern' => '^[A-Za-z0-9_-]{16,128}$' ),
 						'alt_text' => array( 'type' => 'string', 'maxLength' => 1000 ),
 					),
-					'required' => array( 'post_id', 'filename', 'mime_type', 'data_base64', 'sha256', 'idempotency_key' ),
+					'required' => array( 'filename', 'mime_type', 'data_base64', 'sha256', 'idempotency_key' ),
 				),
 				'accessLevel' => 'write',
 				'annotations' => array( 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false ),
@@ -89,8 +89,11 @@ final class Divi_Powers_Media_Upload {
 		if ( ! $enabled || ! in_array( $role, array( 'readwrite', 'admin' ), true ) || ! get_current_user_id() || ! current_user_can( 'upload_files' ) ) {
 			return $this->error( 'access_denied', 'A read/write connection and WordPress upload_files capability are required.' );
 		}
-		if ( ! isset( $args['post_id'] ) || ! is_int( $args['post_id'] ) || $args['post_id'] < 1 || ! get_post( $args['post_id'] ) || ! current_user_can( 'edit_post', $args['post_id'] ) ) {
-			return $this->error( 'post_denied', 'An editable target post_id is required.' );
+		// Normalize before fingerprinting so omitted and explicit zero retry identically.
+		$args += array( 'post_id' => 0 );
+		$parent = $args['post_id'];
+		if ( ! is_int( $parent ) || $parent < 0 || ( $parent > 0 && ( ! get_post( $parent ) || ! current_user_can( 'edit_post', $parent ) ) ) ) {
+			return $this->error( 'post_denied', 'Use an editable post ID, omit post_id or pass integer 0 for an unattached upload.' );
 		}
 		return $this->upload( $args );
 	}
@@ -110,6 +113,8 @@ final class Divi_Powers_Media_Upload {
 			'max_pixels' => self::MAX_PIXELS,
 			'idempotency_retention_seconds' => self::RETENTION,
 			'public_attachment' => true,
+			'standalone_upload' => true,
+			'post_id_required' => false,
 			'page_placement' => 'existing_stage_and_apply',
 			'transport' => 'single_request_base64',
 			'animation_supported' => false,

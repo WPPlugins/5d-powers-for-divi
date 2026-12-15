@@ -1,5 +1,158 @@
 # 5D Powers for Divi changelog
 
+## 0.23.18
+
+* Copy a prompt from the AI Connection drawer and customize it in your preferred assistant. Move between editable fields with Next placeholder.
+* Start with a website mockup, review the image and ask a connected assistant to build an editable Divi draft.
+* Upload a JPEG, PNG or WebP file directly to the WordPress Media Library without choosing a page. You can still attach the image to a post you can edit.
+* Check your account's connection activity from the drawer. The optional on-site Builder AI settings are separate from the remote connection.
+
+## 0.23.18-beta.3
+* Upload images directly to the Media Library through the AI connection. Omit post_id or use 0 to leave the image unattached. Attaching to a post still requires permission to edit it.
+
+## 0.23.18-beta.2
+
+* Start with a website mockup, approve the image and build an editable Divi draft. Customize prompt starters using double-click or Next placeholder.
+
+## 0.23.18-beta.1
+
+* Copy prompts for any assistant, connect remote MCP clients and check authorization in the drawer. Remove the Builder AI promotion from Page Settings.
+
+## 0.23.17
+
+* Save inline text and Text Accents on the first Command-S or Ctrl-S. Keep typing and formatting separate in Undo and Redo.
+* Preserve stacked effects, animation settings and responsive styles when editing or removing an accent.
+* Improve wrapped accents and Circle sizing. New circles default to 150% scale with a 200% maximum.
+* Find Divi Powers by its funnel icon in the WordPress menu. Update the AI Connection and Password Screen settings layout.
+
+## 0.23.17-beta.41
+
+- Use the Divi Powers menu name and funnel icon. Align AI Connection and Password Screen with the shared settings design.
+
+## 0.23.17-beta.40
+
+* Save inline Text edits on the first Command-S or Ctrl-S in the Visual Builder.
+
+## 0.23.17-beta.38
+
+* Preserve accent-setting Undo after saving by traversing only complete duplicate layout snapshots; keep unrelated page, template and component changes separate.
+
+## 0.23.17-beta.37
+
+* Undo and redo recorded inline accent settings before traversing native text history, preserving the connected module and responsive setting scope.
+
+## 0.23.17-beta.36
+
+* Bind accent saves to the connected Text editor after history changes and restore selection before tile-grid saves.
+
+## 0.23.17-beta.35
+
+* Preserve nested animation and phrase metadata when removing an accent class.
+
+## 0.23.17-beta.34
+
+* Commit pending native typing before Redo even while TinyMCE reports no Redo availability; preserve new replacement text and ordinary Redo.
+
+## 0.23.17-beta.31
+
+* Finish module accent settings through the same selection and focus path as Done before saving.
+
+## 0.23.17-beta.29
+
+* Retain the active settings control when restoring a selection during slider and color changes.
+
+## 0.23.17-beta.28
+
+* Keep keyboard focus in the same Text module if Divi redraws its toolbar after closing Text Accents.
+
+## 0.23.17-beta.27
+
+* Preserve inline text after repeated Undo and Redo when updating module-level accent settings.
+
+## 0.23.17-beta.26
+
+* Refresh variable-driven Text Accent colors immediately when Divi changes the native color mode on a module or its parent.
+
+## 0.23.17-beta.25
+
+* Route Save after pending accent Undo and Redo through the existing Divi Save button while the editor redraws.
+
+## 0.23.17-beta.24
+
+* Save pending Animate Phrase and Typewriter changes when using Command-S, Ctrl-S or the Divi Save button before Done.
+
+## 0.23.17-beta.23
+
+* Keep inline typing and Text Accents formatting in separate Undo steps.
+* Preserve native typing Redo across the matching Divi accent history refresh, scoped to the same canvas, Text module and responsive content source.
+
+## 0.23.17-beta.22
+
+* Prevent oversized circles from adding horizontal scrolling in Safari.
+* Handle Undo for pending tile replacements before Done.
+
+## 0.23.17-beta.14
+
+* Hand-drawn Circle now defaults to 150% scale and supports up to 200%. Previously saved scale values are preserved.
+
+## 0.23.17-beta.13
+
+* Move focus into Text Accents when opening it with the pencil so Escape returns to the toolbar.
+
+## 0.23.17-beta.12
+
+* Return focus to the edited text when Divi removes the toolbar after Escape or Done.
+
+## 0.23.17-beta.11
+
+* Refresh inherited Text Accents colors when a theme class or color scheme changes.
+
+## 0.23.17-beta.10
+
+* Handle Escape earlier while the Text Accents picker is open and return focus to its toolbar button.
+
+## 0.23.17-beta.9
+
+* Restore the selected phrase before inline accent module-setting updates and when leaving the settings panel. Prevent an empty Windows document selection from reaching Divi's inline-toolbar positioning during color and slider edits.
+
+## 0.23.17-beta.8
+
+* Keep the Text Accents tiles open after removing an accent. Commit the edit when the picker closes or the page is saved.
+
+## 0.23.17-beta.7
+
+* Handle Command-S and Ctrl-S earlier when Text Accents is open so Divi can save the completed edit. Leave shortcuts outside the picker unchanged.
+
+## 0.23.17-beta.6
+
+* Commit completed Text Accents edits when returning to the tiles, including after removing one of several accents. Leave keyboard saving to Divi.
+
+## 0.23.17-beta.5
+
+* Commit Text Accents changes before using Divi’s Save button for Command-S or Ctrl-S from the open picker.
+* Reset phone or tablet underline thickness to its inherited value without changing other settings.
+
+## 0.23.17-beta.4
+
+* Draw underline and marker accents on each line when Keep Phrase Together wraps inside a narrow column.
+* Test keyboard Undo and Redo for inline Text Accents when Divi refreshes the editor. Preserve native typing history and avoid rewriting bold when adjusting letter spacing.
+
+## 0.23.16
+
+* Replay interactive phrase animations when hovering over plain accented text. Keep keyboard focus support on links and buttons.
+* Click the purple pencil on an accented phrase to open all nine Text Accents tiles. Save inline changes without retyping text.
+* Keep responsive Custom Style settings when reopening a phrase, including bold text at weight 700.
+* Resize underlines and marker highlights as Typewriter adds and removes letters.
+* Give dismissible banners the same Shared Dismissal ID to remember a close across pages in the same browser. Leave it blank for page-specific dismissal.
+* Preserve banner spacing and a single close button in the Visual Builder. Reset dismissed banners without revealing unrelated hidden elements.
+* Respect Stop Showing After Signup when a Divi Email Optin module is itself the popup target.
+
+## 0.23.15
+
+* Combine delay and scroll with AND or OR, set separate desktop and mobile rules, and add desktop exit intent with a minimum wait.
+* Remember popup dismissal by Power ID on one page or across the site. Control manual reopening, stop prompts after Divi Email Optin success and exclude WooCommerce cart, checkout and account pages.
+* Existing trigger settings remain unchanged. Browser storage stays on the current site and device.
+
 ## 0.23.14
 
 * Add a Typewriter effect to selected words in a Divi Text module. Enter one phrase per line, preview with Replay, and adjust typing speed and pause.

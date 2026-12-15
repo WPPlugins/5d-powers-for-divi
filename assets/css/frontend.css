@@ -3,6 +3,7 @@
   transition: opacity 180ms ease, transform 220ms ease;
 }
 
+[data-divi-powers-paused="1"][hidden],
 .divi-powers-dismissible[hidden],
 .divi-powers-target[hidden] {
   display: none !important;

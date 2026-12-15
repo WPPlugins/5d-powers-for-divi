@@ -322,6 +322,7 @@
         font: 700 25px/1 Arial,sans-serif; pointer-events: none;
         box-shadow: 0 6px 18px rgba(0,0,0,.2);
       }
+      .divi-powers-dismissible--builder-fallback:has(> .divi-powers-dismiss-button)::after { content: none !important; }
       .divi-powers-dismissible--builder-fallback--top-left::after {
         left: 12px; right: auto;
       }
@@ -609,6 +610,15 @@
                 },
               },
             },
+          },
+          sharedDismissalId: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'sharedDismissalId',
+            label: __('Shared Dismissal ID', '5d-powers-for-divi'),
+            description: __('Leave blank to remember this notice per page. To share dismissal across pages in this browser, use the same ID and duration on each copy. Use letters, numbers, hyphens or underscores (up to 80 characters).', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 25, render: true,
+            visible: ({ attrs }) => isDismissible(attrs) && getValue(attrs).persistence !== 'page',
+            features: fieldFeatures,
+            component: { type: 'field', name: 'divi/text', props: { placeholder: 'spring-sale' } },
           },
           days: {
             attrName: 'diviPowersDismissible.innerContent',
@@ -1102,7 +1112,7 @@
             groupSlug: 'diviPowers', priority: 310, render: true,
             visible: ({ attrs }) => isAutomaticTrigger(attrs), features: fieldFeatures,
             component: { type: 'field', name: 'divi/select', props: { options: {
-              load: { label: __('On Page Load', '5d-powers-for-divi') }, delay: { label: __('After a Delay', '5d-powers-for-divi') },
+              smart: { label: __('Smart Display Rules', '5d-powers-for-divi') }, load: { label: __('On Page Load', '5d-powers-for-divi') }, delay: { label: __('After a Delay', '5d-powers-for-divi') },
               scroll: { label: __('At a Scroll Percentage', '5d-powers-for-divi') },
               viewport: { label: __('When a Power ID Enters the Viewport', '5d-powers-for-divi') },
               pass: { label: __('After Passing a Power ID', '5d-powers-for-divi') },
@@ -1126,14 +1136,14 @@
             attrName: 'diviPowersDismissible.innerContent', subName: 'autoTriggerDelay',
             label: __('Delay (seconds)', '5d-powers-for-divi'), description: __('Wait 0–3600 seconds after the page is ready.', '5d-powers-for-divi'),
             groupSlug: 'diviPowers', priority: 330, render: true,
-            visible: ({ attrs }) => isAutomaticEvent(attrs, 'delay'), features: fieldFeatures,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'delay', 'smart'), features: fieldFeatures,
             component: { type: 'field', name: 'divi/text', props: { placeholder: '3' } },
           },
           autoTriggerScrollPercent: {
             attrName: 'diviPowersDismissible.innerContent', subName: 'autoTriggerScrollPercent',
             label: __('Scroll Percentage', '5d-powers-for-divi'), description: __('Activate at 1–100% of the page’s available scroll distance.', '5d-powers-for-divi'),
             groupSlug: 'diviPowers', priority: 340, render: true,
-            visible: ({ attrs }) => isAutomaticEvent(attrs, 'scroll'), features: fieldFeatures,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'scroll', 'smart'), features: fieldFeatures,
             component: { type: 'field', name: 'divi/text', props: { placeholder: '50' } },
           },
           autoTriggerWatchPowerId: {
@@ -1201,6 +1211,83 @@
               phone: { label: __('Phone Only', '5d-powers-for-divi') }, 'desktop-tablet': { label: __('Desktop + Tablet', '5d-powers-for-divi') },
               'tablet-phone': { label: __('Tablet + Phone', '5d-powers-for-divi') },
             } } },
+          },
+          autoRuleDesktop: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleDesktop',
+            label: __('Desktop Rule', '5d-powers-for-divi'), description: __('Choose how time and scroll work together on desktop.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 394, render: true,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'smart'), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/select', props: { options: { delay: { label: __('Delay only', '5d-powers-for-divi') }, scroll: { label: __('Scroll only', '5d-powers-for-divi') }, both: { label: __('Delay AND scroll', '5d-powers-for-divi') }, either: { label: __('Delay OR scroll', '5d-powers-for-divi') }, never: { label: __('Off', '5d-powers-for-divi') } } } },
+          },
+          autoRuleMobile: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleMobile',
+            label: __('Phone and Tablet Rule', '5d-powers-for-divi'), description: __('Touch devices use this rule. Exit intent is desktop only.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 395, render: true,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'smart'), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/select', props: { options: { delay: { label: __('Delay only', '5d-powers-for-divi') }, scroll: { label: __('Scroll only', '5d-powers-for-divi') }, both: { label: __('Delay AND scroll', '5d-powers-for-divi') }, either: { label: __('Delay OR scroll', '5d-powers-for-divi') }, never: { label: __('Off', '5d-powers-for-divi') } } } },
+          },
+          autoRuleExit: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleExit',
+            label: __('Also Show on Desktop Exit Intent', '5d-powers-for-divi'), description: __('Open when the pointer leaves through the top after the minimum time.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 396, render: true,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'smart'), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/toggle' },
+          },
+          autoRuleExitDelay: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleExitDelay',
+            label: __('Minimum Seconds Before Exit Intent', '5d-powers-for-divi'), description: __('Enter 0 to 3600 seconds.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 397, render: true,
+            visible: ({ attrs }) => isAutomaticEvent(attrs, 'smart') && 'on' === getValue(attrs).autoRuleExit, features: fieldFeatures,
+            component: { type: 'field', name: 'divi/text', props: { placeholder: '15' } },
+          },
+          autoRuleRemember: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleRemember',
+            label: __('Remember Popup Dismissal', '5d-powers-for-divi'), description: __('Pause automatic prompts when this Power ID closes, including after a manual opening.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 398, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/toggle' },
+          },
+          autoRuleScope: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleScope',
+            label: __('Dismissal Scope', '5d-powers-for-divi'), description: __('Match this Power ID across pages in the same browser.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 399, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs) && 'on' === getValue(attrs).autoRuleRemember, features: fieldFeatures,
+            component: { type: 'field', name: 'divi/select', props: { options: { page: { label: __('Current Page', '5d-powers-for-divi') }, site: { label: __('Entire Website', '5d-powers-for-divi') } } } },
+          },
+          autoRuleDuration: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleDuration',
+            label: __('Remember For', '5d-powers-for-divi'), description: __('Choose how long to pause automatic prompts after closing.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 400, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs) && 'on' === getValue(attrs).autoRuleRemember, features: fieldFeatures,
+            component: { type: 'field', name: 'divi/select', props: { options: { session: { label: __('Browser Session', '5d-powers-for-divi') }, days: { label: __('Number of Days', '5d-powers-for-divi') }, forever: { label: __('Until Browser Data Is Cleared', '5d-powers-for-divi') } } } },
+          },
+          autoRuleDays: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleDays',
+            label: __('Dismissal Duration in Days', '5d-powers-for-divi'), description: __('Enter 1 to 3650 days.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 401, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs) && 'on' === getValue(attrs).autoRuleRemember && 'days' === getValue(attrs).autoRuleDuration, features: fieldFeatures,
+            component: { type: 'field', name: 'divi/text', props: { placeholder: '7' } },
+          },
+          autoRuleManual: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleManual',
+            label: __('Allow Manual Reopening', '5d-powers-for-divi'), description: __('Let a visitor reopen a dismissed popup from its trigger.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 402, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs) && 'on' === getValue(attrs).autoRuleRemember, features: fieldFeatures,
+            component: { type: 'field', name: 'divi/select', props: { options: { yes: { label: __('Yes', '5d-powers-for-divi') }, no: { label: __('No', '5d-powers-for-divi') } } } },
+          },
+          autoRuleSignup: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleSignup',
+            label: __('Stop Showing After Signup', '5d-powers-for-divi'), description: __('Hide this target and its triggers across the site after a Divi Email Optin success in this browser.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 403, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/toggle' },
+          },
+          autoRuleCommerce: {
+            attrName: 'diviPowersDismissible.innerContent', subName: 'autoRuleCommerce',
+            label: __('Hide on Cart, Checkout and Account Pages', '5d-powers-for-divi'), description: __('Skip the target and its triggers on WooCommerce shopping and account screens.', '5d-powers-for-divi'),
+            groupSlug: 'diviPowers', priority: 404, render: true,
+            visible: ({ attrs }) => isAutomaticTrigger(attrs), features: fieldFeatures,
+            component: { type: 'field', name: 'divi/toggle' },
           },
           contentToggleEnabled: {
             attrName: 'diviPowersDismissible.innerContent',
@@ -1779,7 +1866,7 @@
             accentMarkerScale: textAccentField('accentMarkerScale', __('Marker Scale', '5d-powers-for-divi'), 'range', 1202, accentRange(100, 65, 145, '%')),
             accentMarkerPlacement: textAccentField('accentMarkerPlacement', __('Layer Position', '5d-powers-for-divi'), 'select', 1203, { options: accentPlacement, defaultValue: 'behind' }),
             accentCircleRotate: textAccentField('accentCircleRotate', __('Circle Rotation', '5d-powers-for-divi'), 'range', 1251, accentRange(0, -25, 25, 'deg')),
-            accentCircleScale: textAccentField('accentCircleScale', __('Circle Scale', '5d-powers-for-divi'), 'range', 1252, accentRange(100, 65, 145, '%')),
+            accentCircleScale: textAccentField('accentCircleScale', __('Circle Scale', '5d-powers-for-divi'), 'range', 1252, accentRange(150, 65, 200, '%')),
             accentCirclePlacement: textAccentField('accentCirclePlacement', __('Layer Position', '5d-powers-for-divi'), 'select', 1253, { options: accentPlacement, defaultValue: 'front' }),
           } : {}),
           mailchimpTags: {
@@ -1966,7 +2053,8 @@
       element.createElement('span', { 'aria-hidden': true }, '×')
     );
 
-    const currentClassName = (moduleWrapper.props.className || '')
+    const rawClassName = moduleWrapper.props.className;
+    const currentClassName = (Array.isArray(rawClassName) ? rawClassName.join(' ') : String(rawClassName || ''))
       .replace(/\bdivi-powers-dismissible--builder-fallback(?:--top-left)?\b/g, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -2540,7 +2628,7 @@
         next.add('divi-powers-dismissible--builder-fallback--top-left');
       }
 
-      return Array.from(next);
+      return Array.isArray(classNames) ? Array.from(next) : Array.from(next).join(' ');
     }
   );
 })();

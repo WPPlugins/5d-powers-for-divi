@@ -40,8 +40,12 @@
 
 [data-dp-text-accents] span.dp-circle::after {
   top: 50%;
-  width: calc(100% * var(--dp-circle-scale, 1) + 2 * var(--dp-circle-padding));
-  height: calc(100% * var(--dp-circle-scale, 1) + 2 * var(--dp-circle-padding));
+  /* Center the stroke before transforms so Safari excludes the old right edge from scroll width. */
+  --dp-circle-width: min(calc(100% * var(--dp-circle-scale, 1.5) + 2 * var(--dp-circle-padding)), var(--dp-circle-room, 100%));
+  width: var(--dp-circle-width);
+  left: calc(50% - var(--dp-circle-width) / 2);
+  translate: 0 -50%;
+  height: calc(100% * var(--dp-circle-scale, 1.5) + 2 * var(--dp-circle-padding));
   background-image: var(--dp-circle);
   rotate: var(--dp-circle-rotation, 0deg);
   z-index: var(--dp-circle-z, 1);
@@ -61,7 +65,7 @@
 [data-dp-text-accents] span.dp-circle.dp-underline.dp-marker::after {
   background-image: var(--dp-circle), var(--dp-underline);
   background-position: center, center calc(50% + .5em - var(--dp-underline-offset));
-  background-size: 100% 100%, calc(100% * var(--dp-underline-scale, 1) / var(--dp-circle-scale, 1)) calc(var(--dp-underline-size) * var(--dp-underline-scale, 1));
+  background-size: 100% 100%, calc(100% * var(--dp-underline-scale, 1) / var(--dp-circle-scale, 1.5)) calc(var(--dp-underline-size) * var(--dp-underline-scale, 1));
 }
 
 [data-dp-text-accents] :is(span.dp-outline, span.dp-hollow) {
@@ -524,3 +528,23 @@ button[data-dp-pause-typewriter]:not([hidden]) {
   cursor: pointer;
 }
 button[data-dp-pause-typewriter][hidden] { display: none; }
+
+.et_vb_toolbar .dp-inline-accent-settings button.dp-inherit-thickness {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  padding: 5px 8px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  cursor: pointer;
+}
+.et_vb_toolbar .dp-inline-accent-settings button.dp-inherit-thickness:disabled {
+  opacity: .55;
+  cursor: default;
+}

@@ -129,7 +129,7 @@ final class FiveD_Site_Bridge_Transport {
 	/** Authenticate a logged-in administrator or an administrator-approved OAuth grant. */
 	public function can_access( WP_REST_Request $request ) {
 		if ( ! $this->settings->enabled() ) {
-			return new WP_Error( 'divi_powers_connection_disabled', 'The customer ChatGPT connection is disabled.', array( 'status' => 403 ) );
+			return new WP_Error( 'divi_powers_connection_disabled', 'The remote AI connection is disabled.', array( 'status' => 403 ) );
 		}
 
 		$header = (string) $request->get_header( 'authorization' );

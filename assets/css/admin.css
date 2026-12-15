@@ -594,3 +594,29 @@
 }
 
 
+
+/* Shared settings screens. Leave editor canvases and nested forms alone. */
+.wrap.divi-powers-admin.dp-settings-page,
+.wrap.divi-powers-admin.fived-bridge-wrap { max-width: none; overflow-wrap: anywhere; }
+.dp-settings-page > .divi-powers-hero { flex-wrap: wrap; gap: 16px; }
+.dp-settings-page > .divi-powers-hero > div { flex: 1 1 420px; min-width: 0; }
+.wrap.dp-settings-page > .card,
+.wrap.dp-settings-page > form:not([hidden]),
+.wrap.dp-settings-page > .fived-bridge-card {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 18px 0;
+	padding: clamp(16px, 2vw, 28px);
+	background: #fff;
+	border: 1px solid #dfe3ed;
+	border-radius: 16px;
+}
+.dp-settings-page :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+@media (max-width: 782px) {
+	.wrap.dp-settings-page { margin-right: 10px; }
+	.dp-settings-page > .divi-powers-hero { flex-direction: column; align-items: flex-start; padding: 22px; }
+	.dp-settings-page > .divi-powers-hero > div { flex: auto; }
+}

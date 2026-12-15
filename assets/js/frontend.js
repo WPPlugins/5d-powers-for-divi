@@ -70,7 +70,13 @@
     return `page:${pageIdentity}:index:${index}:${simpleHash(element.outerHTML.slice(0, 500))}`;
   };
 
-  const storageKeyFor = (element, index) => `${STORAGE_PREFIX}${simpleHash(identityFor(element, index))}`;
+  const storageKeyFor = (element, index) => {
+    const shared = (element.dataset.diviPowersSharedDismissal || '').trim().toLowerCase();
+    if (element.dataset.diviPowersPersistence !== 'page' && /^[a-z0-9_-]{1,80}$/.test(shared)) {
+      return STORAGE_PREFIX + 'banner:' + shared;
+    }
+    return `${STORAGE_PREFIX}${simpleHash(identityFor(element, index))}`;
+  };
 
   const readRecord = (storage, key) => {
     if (!storage) {
@@ -142,43 +148,76 @@
     }
   };
 
+  const closingNotices = new WeakMap();
+  const dismissedNotices = new WeakSet();
+  const setNoticeHidden = (element, hidden) => {
+    if (hidden) dismissedNotices.add(element);
+    else if (!dismissedNotices.delete(element)) return;
+    if (!hidden && (element.dataset.diviPowersModal === '1' ||
+        element.dataset.diviPowersFloating === '1' || element.dataset.diviPowersStartHidden === '1')) return;
+    element.hidden = hidden;
+    if (element.dataset.diviPowersTarget === '1') {
+      element.setAttribute('aria-hidden', String(hidden));
+      updateAllTriggerAria();
+    }
+  };
+  const cancelNoticeClose = (element) => {
+    if (closingNotices.has(element)) {
+      window.clearTimeout(closingNotices.get(element));
+      closingNotices.delete(element);
+    }
+    element.classList.remove('divi-powers-is-dismissing');
+  };
+
   const hideDismissible = (element, immediate) => {
+    cancelNoticeClose(element);
     if (immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      element.hidden = true;
+      setNoticeHidden(element, true);
       return;
     }
 
     element.classList.add('divi-powers-is-dismissing');
-    window.setTimeout(() => {
-      element.hidden = true;
+    closingNotices.set(element, window.setTimeout(() => {
+      closingNotices.delete(element);
+      setNoticeHidden(element, true);
       element.classList.remove('divi-powers-is-dismissing');
-    }, 220);
+    }, 220));
   };
 
   const initializeDismissible = () => {
     const elements = document.querySelectorAll('[data-divi-powers-dismissible="1"]');
-
+    const sharedNotices = new Map();
     elements.forEach((element, index) => {
       const key = storageKeyFor(element, index);
+      const shared = key.startsWith(STORAGE_PREFIX + 'banner:');
+      if (shared) {
+        if (!sharedNotices.has(key)) sharedNotices.set(key, []);
+        sharedNotices.get(key).push(element);
+      }
       const button = element.querySelector(':scope > .divi-powers-dismiss-button')
         || element.querySelector('.divi-powers-dismiss-button');
 
-      if (isDismissed(element, key)) {
-        hideDismissible(element, true);
-        return;
-      }
-
-      if (!button) {
-        return;
-      }
+      // Keep the listener even when a reset control can later reveal this notice.
+      if (isDismissed(element, key)) hideDismissible(element, true);
+      if (!button || button.closest('[data-divi-powers-dismissible="1"]') !== element) return;
 
       button.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
         rememberDismissal(element, key);
-        hideDismissible(element, false);
+        const copies = shared ? sharedNotices.get(key) : [element];
+        copies.forEach((copy) => hideDismissible(copy, false));
       });
     });
+    if (sharedNotices.size) {
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        sharedNotices.forEach((copies, key) => copies.forEach((element) => {
+          cancelNoticeClose(element);
+          setNoticeHidden(element, isDismissed(element, key));
+        }));
+      });
+    }
   };
 
   const normalizeId = (value) => String(value || '').trim().toLowerCase();
@@ -233,17 +272,19 @@
   };
 
   const resetDismissedElements = () => {
+    document.querySelectorAll('[data-divi-powers-rule-remember="on"]').forEach((target) => {
+      const state = ruleState.get(target);
+      if (state) state.dismissed = null;
+    });
     const cleared = clearStoragePrefix(safeStorage('session'), STORAGE_PREFIX)
       + clearStoragePrefix(safeStorage('local'), STORAGE_PREFIX);
+    document.querySelectorAll('[data-divi-powers-rule-remember="on"]').forEach((target) => ruleState.get(target)?.sync?.());
     let restored = 0;
 
     document.querySelectorAll('[data-divi-powers-dismissible="1"]').forEach((element) => {
-      if (element.hidden || element.classList.contains('divi-powers-is-dismissing')) {
-        restored += 1;
-      }
-
-      element.hidden = false;
-      element.classList.remove('divi-powers-is-dismissing');
+      if (dismissedNotices.has(element) || closingNotices.has(element)) restored += 1;
+      cancelNoticeClose(element);
+      setNoticeHidden(element, false);
     });
 
     document.dispatchEvent(new CustomEvent('divi-powers:dismissals-reset', {
@@ -1123,6 +1164,7 @@
   };
 
   const showTarget = (target, sourceControl = null, transitionOverride = '', shouldScroll = true, sourceTrigger = null) => {
+    if (ruleBlocked(target, true)) return;
     if (isFloatingTarget(target)) {
       openFloating(target, sourceControl, sourceTrigger);
       return;
@@ -2118,6 +2160,126 @@
     return record.devices === device;
   };
 
+  // Keep dismissal independent of frequency. Manual opens count only when closed.
+  const ruleState = new WeakMap();
+  const ruleKeys = (target) => {
+    const d = target.dataset;
+    const id = encodeURIComponent(normalizeId(d.diviPowersId || target.id));
+    const scope = d.diviPowersRuleScope === 'site' ? 'site' : 'page:' + encodeURIComponent(pageIdentity());
+    return { dismiss: STORAGE_PREFIX + 'popup:' + scope + ':' + id, joined: AUTO_STORAGE_PREFIX + 'signup:' + id };
+  };
+
+  const ruleBlocked = (target, manual = false) => {
+    const d = target.dataset;
+    if (d.diviPowersAutoTrigger !== '1') return false;
+    const state = ruleState.get(target) || {};
+    if (d.diviPowersRuleCommerce === 'on' && document.body.matches('.woocommerce-cart,.woocommerce-checkout,.woocommerce-account,.woocommerce-order-received')) return true;
+    if (d.diviPowersRuleSignup === 'on' && (state.joined || readStorageJson(safeStorage('local'), ruleKeys(target).joined))) return true;
+    if (d.diviPowersRuleRemember !== 'on' || (manual && d.diviPowersRuleManual !== 'no')) return false;
+    const duration = d.diviPowersRuleDuration || 'session';
+    const saved = readStorageJson(safeStorage(duration === 'session' ? 'session' : 'local'), ruleKeys(target).dismiss) || state.dismissed;
+    return !!saved && (saved.until === 0 || saved.until > Date.now());
+  };
+
+  const watchPopup = (target) => {
+    const d = target.dataset;
+    if (ruleState.has(target) || ![d.diviPowersRuleRemember, d.diviPowersRuleSignup, d.diviPowersRuleCommerce].includes('on')) return;
+    const state = {};
+    ruleState.set(target, state);
+    const keys = ruleKeys(target);
+    const sync = () => {
+      const blocked = ruleBlocked(target, true);
+      document.querySelectorAll('[data-divi-powers-trigger="1"]').forEach((trigger) => {
+        if (normalizeId(trigger.dataset.diviPowersTargetId) !== normalizeId(d.diviPowersId)) return;
+        if (blocked && !trigger.hidden) {
+          trigger.dataset.diviPowersPaused = '1';
+          trigger.hidden = true;
+        } else if (!blocked && trigger.dataset.diviPowersPaused) {
+          delete trigger.dataset.diviPowersPaused;
+          trigger.hidden = false;
+        }
+      });
+      if (blocked && !state.open) target.hidden = true;
+    };
+    state.sync = sync;
+    sync();
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('storage', (e) => { if (e.key === keys.joined || e.key === keys.dismiss) sync(); });
+    target.addEventListener('divipowers:targetshown', (e) => {
+      if (e.target === target) state.open = true;
+    });
+    target.addEventListener('divipowers:targethidden', (e) => {
+      if (e.target !== target || !state.open) return;
+      state.open = false;
+      if (d.diviPowersRuleRemember !== 'on') return;
+      const duration = d.diviPowersRuleDuration || 'session';
+      const days = Math.min(3650, Math.max(1, Number(d.diviPowersRuleDays) || 7));
+      state.dismissed = { until: duration === 'days' ? Date.now() + days * 86400000 : 0 };
+      writeStorageJson(safeStorage(duration === 'session' ? 'session' : 'local'), keys.dismiss, state.dismissed);
+      sync();
+    });
+    if (d.diviPowersRuleSignup !== 'on') return;
+    const forms = target.matches('.et_pb_signup') ? [target] : target.querySelectorAll('.et_pb_signup');
+    forms.forEach((form) => {
+      const observer = new MutationObserver(() => {
+        const success = form.querySelector('.et_pb_newsletter_success');
+        const fields = form.querySelector('.et_pb_newsletter_fields');
+        if (!state.open || !success?.getClientRects().length || fields?.getClientRects().length) return;
+        observer.disconnect();
+        state.joined = true;
+        writeStorageJson(safeStorage('local'), keys.joined, true);
+        sync();
+      });
+      observer.observe(form, { childList: true, subtree: true, attributes: true });
+    });
+  };
+
+  const smartReady = (mode, time, scroll) => {
+    switch (mode) {
+      case 'both': return time && scroll;
+      case 'either': return time || scroll;
+      case 'scroll': return scroll;
+      case 'delay': return time;
+      default: return false;
+    }
+  };
+
+  const startSmartRules = (record) => {
+    const d = record.target.dataset;
+    let elapsed = 0, last = performance.now(), reached = false;
+    const clock = () => {
+      const now = performance.now();
+      if (!document.hidden) elapsed += Math.min(1000, now - last);
+      last = now;
+    };
+    const check = (exit) => {
+      clock();
+      if (document.hidden || record.firedInPage) return;
+      if (ruleBlocked(record.target)) { cleanupAutoTrigger(record); return; }
+      if (ruleState.get(record.target)?.open) return;
+      const span = document.documentElement.scrollHeight - window.innerHeight;
+      reached = reached || (span > 0 && window.scrollY * 100 >= span * record.scrollPercent);
+      const desktop = window.matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches;
+      const mode = desktop ? (d.diviPowersRuleDesktop || 'delay') : (d.diviPowersRuleMobile || 'both');
+      if (exit ? (!desktop || d.diviPowersRuleExit !== 'on' || elapsed < Number(d.diviPowersRuleExitdelay || 0) * 1000)
+        : !smartReady(mode, elapsed >= record.delay * 1000, reached)) return;
+      if (activeModal || document.activeElement?.matches('input,textarea,select,[contenteditable=true]') ||
+        document.querySelector('dialog[open],[aria-modal=true]:not([hidden]):not([aria-hidden=true])') ||
+        Array.from(document.querySelectorAll('video')).some((v) => !v.paused && !v.muted)) return;
+      fireAutomaticTrigger(record, { rule: exit ? 'exit' : mode });
+    };
+    const leave = (e) => { if (!e.relatedTarget && e.clientY <= 0) check(true); };
+    const timer = window.setInterval(() => check(false), 500);
+    document.addEventListener('mouseout', leave);
+    document.addEventListener('visibilitychange', clock);
+    record.cleanups.push(() => {
+      window.clearInterval(timer);
+      document.removeEventListener('mouseout', leave);
+      document.removeEventListener('visibilitychange', clock);
+    });
+    check(false);
+  };
+
   const autoTriggerCount = (record) => {
     const stored = readStorageJson(
       safeStorage('local'),
@@ -2169,7 +2331,7 @@
   };
 
   const fireAutomaticTrigger = (record, eventDetail = {}) => {
-    if (!autoTriggerFrequencyAllows(record)) return false;
+    if (ruleBlocked(record.target) || !autoTriggerFrequencyAllows(record)) return false;
 
     if ('hide' === record.action) {
       hideTarget(record.target, null);
@@ -2196,7 +2358,7 @@
     document.querySelectorAll(
       '[data-divi-powers-target="1"][data-divi-powers-auto-trigger="1"]'
     ).forEach((target) => {
-      const event = ['load', 'delay', 'scroll', 'viewport', 'pass', 'inactivity', 'exit', 'hash', 'custom']
+      const event = ['load', 'delay', 'scroll', 'viewport', 'pass', 'inactivity', 'exit', 'hash', 'custom', 'smart']
         .includes(target.dataset.diviPowersAutoEvent)
         ? target.dataset.diviPowersAutoEvent : 'load';
       const action = ['show', 'toggle', 'hide'].includes(target.dataset.diviPowersAutoAction)
@@ -2221,7 +2383,12 @@
         cleanups: [],
       };
 
+      watchPopup(target);
       autoTriggerRecords.push(record);
+      if (event === 'smart') {
+        if (!ruleBlocked(target) && autoTriggerFrequencyAllows(record)) startSmartRules(record);
+        return;
+      }
       if (!autoTriggerFrequencyAllows(record)) return;
 
       if ('load' === event) {
@@ -2384,7 +2551,7 @@
       if (isModalTarget(target) || isFloatingTarget(target)) {
         target.hidden = true;
         target.setAttribute('aria-hidden', 'true');
-      } else if ('1' === target.dataset.diviPowersStartHidden) {
+      } else if (dismissedNotices.has(target) || '1' === target.dataset.diviPowersStartHidden) {
         target.hidden = true;
         target.setAttribute('aria-hidden', 'true');
       } else {

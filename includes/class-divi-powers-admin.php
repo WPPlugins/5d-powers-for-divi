@@ -33,12 +33,12 @@ final class Divi_Powers_Admin {
 
 	public function add_menu() {
 		add_menu_page(
-			__( '5D Powers for Divi', '5d-powers-for-divi' ),
-			__( '5D Powers for Divi', '5d-powers-for-divi' ),
+			__( 'Divi Powers', '5d-powers-for-divi' ),
+			__( 'Divi Powers', '5d-powers-for-divi' ),
 			'manage_options',
 			'divi-powers',
 			array( $this, 'render_page' ),
-			'dashicons-superhero-alt',
+			'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMjEgMjQgNjYgNjYiPjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNMjUgMzZDMjYgMjkgNzkgMjggODMgMzZMODEgNDJRNTMgNDMgMzEgNDlaTTM2IDU0UTQ1IDQ4IDc3IDQ3TDcwIDU5TDQyIDYzWk00NSA2OFE0NiA2NSA2NyA2NEw1OSA3NVE0OCA3NyA0NSA2OFpNNTAgNzhMNTkgNzdMNTcgODNRNTEgODQgNTAgNzhaIi8+PC9zdmc+',
 			58
 		);
 

@@ -73,7 +73,9 @@
     };
     const transform = (effect) => ({
       rotate: number(`accent${effect}Rotate`, -25, 25, 0),
-      scale: number(`accent${effect}Scale`, 65, 145, 100) / 100,
+      scale: effect === 'Circle'
+        ? number('accentCircleScale', 65, 200, 150) / 100
+        : number(`accent${effect}Scale`, 65, 145, 100) / 100,
     });
 
     const underline = ['brush', 'swoosh', 'double', 'wave', 'zigzag', 'dashed', 'block'].includes(value.accentUnderlineStyle)
@@ -123,7 +125,14 @@
       const settings = JSON.parse(raw);
       value = (atBreakpoint('phone') && settings.phone)
         || (atBreakpoint('tablet') && settings.tablet) || settings;
-      const key = JSON.stringify(value);
+      // An inherited palette can change without changing the saved module settings.
+      let key = JSON.stringify(value);
+      if (key.includes('var(--')) {
+        const palette = window.getComputedStyle(module);
+        for (const [, name] of key.matchAll(/var\((--[\w-]+)\)/g)) {
+          key += '|' + palette.getPropertyValue(name).trim();
+        }
+      }
       if (configured.get(module) !== key) configure(module, key, value);
     } catch {
       return;
@@ -159,55 +168,133 @@
   let wrapObserver;
 
   function refreshWrappedAccents(modules) {
-    const rules = [];
+    accentRules.clear();
     const current = new Set();
     modules.forEach((module) => {
-      const accents = Array.from(module.querySelectorAll('span:is(.dp-marker,.dp-underline):not(.dp-circle)'))
+      const accents = Array.from(module.querySelectorAll('span:is(.dp-marker,.dp-underline,.dp-circle)'))
         .filter((span) => span.closest(scope) === module);
       if (!accents.length) return;
       current.add(module);
       if (!watchedModules.has(module)) wrapObserver?.observe(module);
-      accents.forEach((span) => {
-        const rects = Array.from(span.getClientRects()).filter((rect) => rect.width && rect.height);
-        if (new Set(rects.map((rect) => rect.top)).size < 2) return;
-        const style = window.getComputedStyle(span);
-        const origin = style.direction === 'rtl' ? rects[rects.length - 1] : rects[0];
-        const zoom = Number(span.currentCSSZoom) || 1;
-        const path = [];
-        for (let node = span; node !== document.body; node = node.parentElement) {
-          path.unshift(':nth-child(' + (Array.prototype.indexOf.call(node.parentElement.children, node) + 1) + ')');
-        }
-        const number = (key) => parseFloat(style.getPropertyValue('--dp-' + key)) || 0;
-        for (const [effect, pseudo] of [['marker', 'before'], ['underline', 'after']]) {
-          if (!span.classList.contains('dp-' + effect)) continue;
-          const scale = number(effect + '-scale') || 1;
-          const layers = rects.map((rect) => {
-            const width = rect.width / zoom * scale;
-            const lineHeight = rect.height / zoom;
-            const height = effect === 'marker' ? lineHeight * number('marker-height') / 100 * scale : number('underline-size') * scale;
-            const left = (rect.left - origin.left) / zoom - span.clientLeft + (rect.width / zoom - width) / 2;
-            const offset = effect === 'marker' ? lineHeight * (0.5 + number('marker-offset') / 100) : lineHeight - number('underline-offset');
-            const top = (rect.top - rects[0].top) / zoom - span.clientTop + offset - height / 2;
-            return `var(--dp-${effect}) ${left}px ${top}px/${width}px ${height}px no-repeat`;
-          });
-          const width = Math.max(...rects.map((rect) => (rect.right - origin.left) / zoom));
-          const height = (Math.max(...rects.map((rect) => rect.bottom)) - rects[0].top) / zoom;
-          const minX = Math.min(0, ...rects.map((rect) => (rect.left - origin.left) / zoom));
-          const pad = Math.ceil(Math.max(width - minX, height, number('underline-size')) + 24);
-          const background = layers.map((layer) => layer.replace(/ (-?[\d.]+)px (-?[\d.]+)px\//, (_, x, y) =>
-            ` ${Number(x) + pad}px ${Number(y) + pad}px/`)).join(',');
-          rules.push(`body>${path.join('>')}.dp-${effect}::${pseudo}{inset:${-pad}px auto auto ${-pad}px;width:${pad * 3}px;height:${pad * 3}px;translate:none;rotate:none;background:${background}}`);
-        }
-      });
+      accents.forEach(measureAccent);
     });
     watchedModules.forEach((module) => { if (!current.has(module)) wrapObserver?.unobserve(module); });
     watchedModules.clear();
     current.forEach((module) => watchedModules.add(module));
-    if (!wrappedStyle && rules.length) {
+    writeAccentRules();
+  }
+
+  // A typewriter changes line widths even when its module keeps the same height.
+  const accentRules = new Map();
+  const dirtyWriters = new Set();
+  let writerFrame = 0;
+  function queueWriterAccent(span) {
+    if (!span.matches('span:is(.dp-marker,.dp-underline,.dp-circle)') || !span.closest(scope)) return;
+    dirtyWriters.add(span);
+    if (writerFrame) return;
+    writerFrame = requestAnimationFrame(() => {
+      writerFrame = 0;
+      dirtyWriters.forEach(measureAccent);
+      dirtyWriters.clear();
+      writeAccentRules();
+    });
+  }
+
+  function measureAccent(span) {
+    accentRules.delete(span);
+    if (!span.isConnected || !document.body.contains(span)) return;
+    const output = span.querySelector(':scope > .dp-typewriter-output');
+    const rects = Array.from(span.getClientRects()).filter((rect) => rect.width && rect.height);
+    if (!rects.length) return;
+    // Fit only the decoration. Never add inline styles to editable text.
+    if (span.matches?.('.dp-circle')) {
+      const box = rects[0];
+      const zoom = Number(span.currentCSSZoom) || 1;
+      const center = box.left + box.width / 2;
+      const viewport = document.documentElement.clientWidth;
+      if (center <= 0 || center >= viewport) return;
+      const room = 2 * Math.min(center, viewport - center) / zoom;
+      // Limit the first paint to the phrase. WebKit can retain overflow from
+      // an initially oversized decoration even after its width is corrected.
+      const path = [];
+      for (let node = span; node && node !== document.body; node = node.parentElement) {
+        if (!node.parentElement) return;
+        path.unshift(':nth-child(' + (Array.prototype.indexOf.call(node.parentElement.children, node) + 1) + ')');
+      }
+      accentRules.set(span, `body>${path.join('>')}.dp-circle::after{--dp-circle-room:${Math.max(box.width / zoom, room - 1)}px}`);
+      return;
+    }
+    // Keep Phrase Together uses one inline-block even when its text wraps.
+    // Measure glyphs inside that box, retaining the normal single-line art.
+    const together = span.classList.contains('dp-keep-together');
+    let fragments = rects;
+    if (output || together) {
+      const range = document.createRange();
+      range.selectNodeContents(output || span);
+      fragments = Array.from(range.getClientRects()).filter((r) => r.width && r.height);
+      if (together && fragments.length > 1) {
+        // A nested inline element can contribute both its box and its text.
+        // Combine overlapping runs on the same line, including RTL runs.
+        const rows = [];
+        for (const r of fragments.sort((a, b) => a.top - b.top || a.left - b.left)) {
+          const row = rows[rows.length - 1];
+          if (row && row.top + row.height - r.top >= Math.min(row.height, r.height) / 2) {
+            const right = Math.max(row.left + row.width, r.left + r.width);
+            row.left = Math.min(row.left, r.left);
+            row.width = right - row.left;
+            row.height = Math.max(row.height, r.top + r.height - row.top);
+          } else {
+            rows.push({ left: r.left, top: r.top, width: r.width, height: r.height });
+          }
+        }
+        fragments = rows;
+      }
+    }
+    if (!output && new Set(fragments.map((rect) => rect.top)).size < 2) return;
+    const rules = [];
+    const style = window.getComputedStyle(span);
+    const origin = style.direction === 'rtl' ? rects[rects.length - 1] : rects[0];
+    const zoom = Number(span.currentCSSZoom) || 1;
+    const path = [];
+    for (let node = span; node !== document.body; node = node.parentElement) {
+      path.unshift(':nth-child(' + (Array.prototype.indexOf.call(node.parentElement.children, node) + 1) + ')');
+    }
+    const number = (key) => parseFloat(style.getPropertyValue('--dp-' + key)) || 0;
+    for (const [effect, pseudo] of [['marker', 'before'], ['underline', 'after']]) {
+      if (!span.classList.contains('dp-' + effect)) continue;
+      if (!fragments.length) {
+        rules.push(`body>${path.join('>')}:is(.dp-underline,.dp-marker).dp-${effect}::${pseudo}{background:none}`);
+        continue;
+      }
+      const scale = number(effect + '-scale') || 1;
+      const layers = fragments.map((rect) => {
+        const width = rect.width / zoom * scale;
+        const lineHeight = rect.height / zoom;
+        const height = effect === 'marker' ? lineHeight * number('marker-height') / 100 * scale : number('underline-size') * scale;
+        const left = (rect.left - origin.left) / zoom - span.clientLeft + (rect.width / zoom - width) / 2;
+        const offset = effect === 'marker' ? lineHeight * (0.5 + number('marker-offset') / 100) : lineHeight - number('underline-offset');
+        const top = (rect.top - rects[0].top) / zoom - span.clientTop + offset - height / 2;
+        return { left, top, width, height };
+      });
+      // Bound the pseudo-element to the painted strokes to avoid mobile overflow.
+      const x = Math.min(...layers.map((r) => r.left));
+      const y = Math.min(...layers.map((r) => r.top));
+      const width = Math.max(...layers.map((r) => r.left + r.width)) - x;
+      const height = Math.max(...layers.map((r) => r.top + r.height)) - y;
+      const background = layers.map((r) =>
+        `var(--dp-${effect}) ${r.left - x}px ${r.top - y}px/${r.width}px ${r.height}px no-repeat`).join(',');
+      const rotate = layers.length === 1 ? `var(--dp-${effect}-rotation,0deg)` : 'none';
+      rules.push(`body>${path.join('>')}:is(.dp-underline,.dp-marker).dp-${effect}::${pseudo}{inset:${y}px auto auto ${x}px;width:${width}px;height:${height}px;translate:none;rotate:${rotate};background:${background}}`);
+    }
+    accentRules.set(span, rules.join(''));
+  }
+
+  function writeAccentRules() {
+    if (!wrappedStyle && accentRules.size) {
       wrappedStyle = document.createElement('style');
       document.head.append(wrappedStyle);
     }
-    const next = rules.join('');
+    const next = Array.from(accentRules.values()).join('');
     if (wrappedStyle && wrappedStyle.textContent !== next) wrappedStyle.textContent = next;
   }
 
@@ -291,6 +378,7 @@
       clearTimeout(timer);
       if (paused) {
         output.data = characters[index].join('');
+        queueWriterAccent(phrase);
         length = characters[index].length;
         erasing = true;
       } else {
@@ -311,12 +399,14 @@
       }
       if (original.parentNode === phrase) original.replaceWith(...Array.from(original.childNodes));
       visual.remove();
+      queueWriterAccent(phrase);
     }
     function tick() {
       if (!phrase.isConnected || motionPreference?.matches) return stop();
       const letters = characters[index];
       length += erasing ? -1 : 1;
       output.data = letters.slice(0, length).join('');
+      queueWriterAccent(phrase);
       let delay = erasing ? Math.max(16, settings.speed / 2) : settings.speed;
       if (!erasing && length === letters.length) {
         if (index === characters.length - 1 && !settings.loop) {
@@ -428,7 +518,7 @@
     if (!animationObserver) return;
     document.querySelectorAll(animationSelector).forEach((phrase) => {
       const { trigger } = animationSettings(phrase);
-      const linked = phrase.closest('a[href]') || phrase.querySelector('a[href]');
+      const linked = phrase.closest('a[href],button,[tabindex]') || phrase.querySelector('a[href],button,[tabindex]');
       if (!entered.has(phrase) && (trigger !== 'interaction' || !linked)) animationObserver.observe(phrase);
       else animationObserver.unobserve(phrase);
     });
@@ -445,9 +535,14 @@
       }));
     }
     ['pointerover', 'focusin'].forEach((type) => document.addEventListener(type, (event) => {
-      const link = event.target.closest?.('a[href]');
-      if (!link || (event.relatedTarget instanceof Node && link.contains(event.relatedTarget))) return;
-      const phrases = [link.closest(animationSelector), ...link.querySelectorAll(animationSelector)].filter(Boolean);
+      const target = event.target;
+      const control = target.closest?.('a[href],button,[tabindex]');
+      const direct = target.closest?.(animationSelector);
+      // Plain words can be hovered without creating extra keyboard tab stops.
+      // A focusable control also activates any animated phrases inside it.
+      const root = control || direct;
+      if (!root || (event.relatedTarget instanceof Node && root.contains(event.relatedTarget))) return;
+      const phrases = new Set([direct, root.closest(animationSelector), ...root.querySelectorAll(animationSelector)].filter(Boolean));
       phrases.forEach((phrase) => {
         if (animationSettings(phrase).trigger === 'interaction') playPhrase(phrase);
       });
@@ -532,6 +627,27 @@
     return start && start === nearest(range.endContainer) && editor.getBody().contains(start) ? start : null;
   }
 
+  // Divi can miss formatting-only changes made by a custom TinyMCE command.
+  // Commit the editor's serialized content to the currently edited Text module.
+  const pendingAccentEdits = new WeakMap();
+  function notifyAccentEdit(editor) {
+    const body = editor.getBody();
+    if (!body?.isConnected || editor.removed) return;
+    clearAccentTypingRedo(editor);
+    editor.setDirty(true);
+    const module = inlineAccentModule(editor);
+    // Writing to the store can remount TinyMCE. Keep the controls usable
+    // while switching tiles. Closing the picker commits before Save.
+    if (module) pendingAccentEdits.set(editor, module);
+  }
+
+  function commitAccentEdit(editor) {
+    const module = pendingAccentEdits.get(editor);
+    pendingAccentEdits.delete(editor);
+    if (!module || editor.removed || !editor.getBody()?.isConnected) return;
+    finishAccentHistory(editor, module);
+  }
+
   function registerPhraseStyling(editor) {
     editor.addCommand(phraseCommand, (_ui, request) => {
       const { settings, selection, device, customCss, animation, typewriter } = request;
@@ -574,6 +690,12 @@
           editor.dom.setAttrib(span, customCssAttribute(device), customCss);
           const responsive = device !== 'desktop';
           const setStyle = (key, value) => {
+            // The picker displays bold as 700. Keep the original token on
+            // unrelated edits so a Divi refresh cannot change the history key.
+            if (key === 'font-weight' && value === '700') {
+              const property = responsive ? `--dp-${device}-font-weight` : key;
+              if (span.style.getPropertyValue(property).trim() === 'bold') return;
+            }
             if (responsive) span.style.setProperty(`--dp-${device}-${key}`, value);
             else if (key.startsWith('--')) span.style.setProperty(key, value);
             else editor.dom.setStyle(span, key, value);
@@ -597,12 +719,17 @@
             if (hasShadow) properties.push('text-shadow');
             editor.dom.setAttrib(span, 'data-dp-' + device, properties.join(' '));
           }
+          // TinyMCE serializes its cached style. Include CSS variables written
+          // through CSSStyleDeclaration as well as the editor's own changes.
+          if (span.style.length) span.setAttribute('data-mce-style', span.style.cssText);
+          else span.removeAttribute('data-mce-style');
         });
         const nextSelection = editor.getDoc().createRange();
         nextSelection.selectNodeContents(phrase);
         request.selection = nextSelection;
         request.applied = true;
       });
+      if (request.applied) notifyAccentEdit(editor);
     });
   }
 
@@ -709,7 +836,8 @@
       customCss.value = phrase?.getAttribute(customCssAttribute(currentDevice)) || '';
       controls.forEach(({ input, field, clear, syncSlider }, key) => {
         const property = currentDevice === 'desktop' ? key : `--dp-${currentDevice}-${key}`;
-        const value = phrase?.style.getPropertyValue(property) || '';
+        const stored = phrase?.style.getPropertyValue(property).trim() || '';
+        const value = key === 'font-weight' && stored === 'bold' ? '700' : stored;
         if (input.type === 'color') {
           input.dataset.value = storedColor(value);
           input.value = input.dataset.value || '#000000';
@@ -782,7 +910,7 @@
     };
   }
 
-  function registerPhraseEditButton(translate, domain, effects) {
+  function registerPhraseEditButton(translate, domain, effects, openForPhrase) {
     const selector = ['span[data-dp-phrase]', ...effects.map(([name]) => 'span.dp-' + name)].join(',');
     const editable = '[data-et-vb-popover-tinymce]';
     const button = document.createElement('button');
@@ -839,9 +967,11 @@
       if (!phrase?.isConnected) return hide();
       const selected = phrase;
       const root = selected.closest(editable);
+      if (!root) return hide();
       const all = Array.from(root.querySelectorAll(selector));
       const index = all.indexOf(selected);
       const rect = selected.getClientRects()[0];
+      if (!rect || index < 0) return hide();
       const pointer = {
         button: 0, clientX: rect.left + rect.width / 2, clientY: rect.bottom,
         pageX: rect.left + rect.width / 2 + window.scrollX, pageY: rect.bottom + window.scrollY,
@@ -870,6 +1000,19 @@
         editor.selection.setRng(range);
         dispatchPointer('mouseup');
         editor.nodeChanged();
+
+        // Divi mounts the toolbar asynchronously after the selection changes.
+        // Only open for this editor and abandon stale clicks or changed selections.
+        const showPicker = () => {
+          if (token !== activation || editor.removed || !target.isConnected ||
+              window.tinymce?.activeEditor !== editor) return;
+          const selection = editor.selection.getRng();
+          if (selection.collapsed || !selection.intersectsNode(target)) return;
+          if (!openForPhrase(editor) && performance.now() < until) {
+            window.requestAnimationFrame(showPicker);
+          }
+        };
+        window.requestAnimationFrame(showPicker);
       };
       selected.dispatchEvent(new MouseEvent('click', { ...pointer, bubbles: true, cancelable: true }));
       window.requestAnimationFrame(selectPhrase);
@@ -908,14 +1051,340 @@
     return handle;
   }
 
+  // Divi may reinitialize TinyMCE after an inline commit, clearing its local
+  // history. Only fall back to the exact pair of layout entries we created.
+  const accentHistory = new WeakMap();
+  // A layout undo can reset TinyMCE and discard native typing redo levels.
+  // Keep only observed native undo transitions, scoped to this data store,
+  // canvas, module and responsive content source. They become replayable only
+  // after traversing the exact accent layout entry beneath them.
+  const accentTypingRedo = new WeakMap();
+  function inlineHistoryEditor(target) {
+    const body = target?.closest?.('.mce-content-body');
+    return (body?.id && window.tinymce?.get?.(body.id)) || window.tinymce?.activeEditor;
+  }
+  function accentHistoryScope(editor, data) {
+    const id = editor.getBody()?.closest('.et_pb_text')?.getAttribute?.('data-id')
+      || data.select('divi/module')?.getInlineEditorToolbar?.(true)?.moduleId;
+    if (!id || !editor.getBody()?.closest('.et_pb_text_' + CSS.escape(id))) return;
+    const content = data.select('divi/edit-post')?.getModuleAttrs?.(id)?.content?.innerContent;
+    const device = builderPhraseDevice();
+    const sources = device === 'phone' ? ['phone', 'tablet', 'desktop']
+      : device === 'tablet' ? ['tablet', 'desktop'] : ['desktop'];
+    const source = sources.find(key => typeof content?.[key]?.value === 'string' && content[key].value);
+    const position = historyPosition(data);
+    if (!source || !position || content[source].value.includes('@ET-DC@')) return;
+    return { id, source, content, position, key: JSON.stringify([position.args.canvasId, id, source]) };
+  }
+  function typingRedoMap(data) {
+    let entries = accentTypingRedo.get(data);
+    if (!entries) accentTypingRedo.set(data, entries = new Map());
+    return entries;
+  }
+  function clearAccentTypingRedo(editor) {
+    const data = window.vendor?.wp?.data;
+    const scope = data && accentHistoryScope(editor, data);
+    if (scope) accentTypingRedo.get(data)?.delete(scope.key);
+  }
+  function rememberNativeHistory(editor, data, scope, redo) {
+    const before = editor.getContent();
+    const bookmark = editor.selection.getBookmark(2, true);
+    const eventName = redo ? 'Redo' : 'Undo';
+    const observe = () => {
+      editor.off(eventName, observe);
+      if (editor.removed || !editor.getBody()?.isConnected) return;
+      const after = editor.getContent();
+      if (before === after) return;
+      const entries = typingRedoMap(data);
+      let pending = entries.get(scope.key);
+      if (redo) {
+        if (pending?.steps.at(-1)?.before === before && pending.steps.at(-1).after === after) {
+          pending.steps.pop();
+          if (!pending.steps.length) entries.delete(scope.key);
+        } else entries.delete(scope.key);
+        return;
+      }
+      if (!pending || pending.steps.at(-1)?.before !== before) pending = { steps: [] };
+      pending.steps.push({ before: after, after: before, bookmark });
+      if (pending.steps.length > 50) pending.steps.shift();
+      pending.anchor = undefined;
+      pending.crossed = undefined;
+      entries.set(scope.key, pending);
+      if (entries.size > 32) entries.delete(entries.keys().next().value);
+    };
+    editor.on(eventName, observe);
+    window.requestAnimationFrame(() => editor.off(eventName, observe));
+  }
+  function historyPosition(data) {
+    const history = data.select('divi/history');
+    const canvasId = data.select('divi/off-canvas')?.getActiveCanvasId?.();
+    const isCanvasGridView = data.select('divi/app-ui')?.getCanvasGridView?.();
+    if (!history || canvasId == null || isCanvasGridView || history.isPresetSessionActive?.()
+        || history.isComponentSessionActive?.()) return;
+    const args = { canvasId, isCanvasGridView: false };
+    const index = history.getCurrentLayoutIndex?.(args);
+    const items = history.getLayoutItems?.(args);
+    if (!Array.isArray(items) || !items[index]) return;
+    return { history, args, items, index, current: items[index], previous: items[index - 1], next: items[index + 1] };
+  }
+
+  const pickerStart = new WeakMap();
+  function startAccentHistory(editor) {
+    pickerStart.delete(editor);
+    const data = window.vendor?.wp?.data;
+    if (!data) return;
+    editor.undoManager?.add();
+    data.dispatch('divi/edit-post')?.flushPendingHistoryLayoutItems?.();
+    const scope = accentHistoryScope(editor, data);
+    if (!scope) return;
+    const { id, source, content, position } = scope;
+    const html = editor.getContent();
+    pickerStart.set(editor, { id, position, html, sources: [source], storedHtml: content[source].value });
+  }
+
+  // A range input can reach Divi before Done. In that case saveText has
+  // nothing left to write. Verify a single history step and both endpoints.
+  function finishAccentHistory(editor, module) {
+    const start = pickerStart.get(editor);
+    pickerStart.delete(editor);
+    const html = editor.getContent();
+    // Both writes run in this same commit, so the picker does not remount
+    // between typing and formatting. Flush each layout checkpoint separately.
+    if (start && start.html !== start.storedHtml) {
+      const data = window.vendor.wp.data;
+      const content = data.select('divi/edit-post')?.getModuleAttrs?.(start.id)?.content?.innerContent;
+      if (content?.[start.sources[0]]?.value === start.storedHtml) {
+        module.saveText(start.html);
+        start.position = historyPosition(data) || start.position;
+      }
+    }
+    module.saveText(html);
+    if (!start || start.html === html || editor.removed) return;
+    const data = window.vendor.wp.data;
+    const track = () => {
+      const end = historyPosition(data);
+      if (!end || end.previous !== start.position.current || end.args.canvasId !== start.position.args.canvasId) return;
+      const attrs = data.select('divi/edit-post')?.getModuleAttrs?.(start.id)?.content?.innerContent;
+      const source = start.sources.find(key => attrs?.[key]?.value === html);
+      if (!source) return;
+      accentHistory.set(end.current, { id: start.id, source, before: start.html, after: html,
+        canvasId: end.args.canvasId, previous: end.previous });
+    };
+    data.dispatch('divi/edit-post')?.flushPendingHistoryLayoutItems?.();
+    track();
+    window.requestAnimationFrame(track);
+  }
+
+  function recordAccentChange(data, id, source, before, after, write) {
+    const commits = data.dispatch('divi/edit-post');
+    if (typeof commits.flushPendingHistoryLayoutItems !== 'function') return write();
+    commits.flushPendingHistoryLayoutItems();
+    const start = historyPosition(data);
+    write();
+    if (!start) return;
+    commits.flushPendingHistoryLayoutItems();
+    const end = historyPosition(data);
+    if (end && end.previous === start.current && end.args.canvasId === start.args.canvasId) {
+      const edit = { id, source, before, after, canvasId: start.args.canvasId, previous: start.current };
+      accentHistory.set(end.current, edit);
+      return edit;
+    }
+  }
+
+  function recordAccentSettingChange(data, editor, id, device, key, write) {
+    const scope = accentHistoryScope(editor, data);
+    const html = editor.getContent();
+    if (!scope || scope.id !== id || scope.content[scope.source].value !== html) return write();
+    const read = () => JSON.stringify(data.select('divi/edit-post').getModuleAttrs(id)
+      ?.diviPowersDismissible?.innerContent?.[device]?.value?.[key]);
+    const before = read();
+    const edit = recordAccentChange(data, id, scope.source, html, html, write);
+    if (edit) edit.setting = { device, key, before, after: read() };
+  }
+
+  function matchesAccentSettingHistory(editor, data, pos, edit, redo) {
+    if (!edit?.setting || !pos || edit.canvasId !== pos.args.canvasId
+        || edit.previous !== (redo ? pos.current : pos.previous)
+        || !editor.getBody()?.closest('.et_pb_text_' + CSS.escape(edit.id))) return false;
+    const attrs = data.select('divi/edit-post').getModuleAttrs(edit.id);
+    const html = redo ? edit.before : edit.after;
+    const setting = edit.setting;
+    return attrs?.content?.innerContent?.[edit.source]?.value === html && editor.getContent() === html
+      && JSON.stringify(attrs?.diviPowersDismissible?.innerContent?.[setting.device]?.value?.[setting.key])
+        === (redo ? setting.before : setting.after);
+  }
+
+  const accentSnapshotKeys = new WeakMap();
+  function accentSnapshotKey(item) {
+    if (!item?.postContent || typeof item.postContent !== 'object' || item.componentSourceChanges
+        || item.beforeLayout || !['postContent', 'header', 'body', 'footer'].includes(item.layout)) return;
+    // Divi's complete layout snapshots include all page and template modules.
+    // Refuse component/global-content transitions that those snapshots omit.
+    if (item.contentChanges?.some(change => change.contentId?.kind !== 'layout'
+        && !(change.contentId?.kind === 'canvas' && change.contentId.canvasId === item.canvasId))) return;
+    if (!accentSnapshotKeys.has(item)) {
+      try {
+        accentSnapshotKeys.set(item, JSON.stringify([item.canvasId, item.layout, item.isMainCanvas,
+          item.postContent, item.themeBuilderTemplates]));
+      } catch (_) { return; }
+    }
+    return accentSnapshotKeys.get(item);
+  }
+
+  function findAccentSettingHistory(editor, data, pos, redo) {
+    if (!pos) return;
+    const immediate = accentHistory.get(redo ? pos.next : pos.current);
+    if (matchesAccentSettingHistory(editor, data, pos, immediate, redo)) return { edit: immediate, position: pos };
+    if (redo || typeof data.dispatch('divi/history')?.jumpToLayoutItem !== 'function') return;
+    const key = accentSnapshotKey(pos.current);
+    if (!key) return;
+    for (let index = pos.index - 1; index > 0; index--) {
+      const current = pos.items[index];
+      if (accentSnapshotKey(current) !== key) return;
+      const position = { ...pos, index, current, previous: pos.items[index - 1], next: pos.items[index + 1] };
+      const edit = accentHistory.get(current);
+      if (matchesAccentSettingHistory(editor, data, position, edit, false)) {
+        return { edit, position, undoIndex: index - 1 };
+      }
+    }
+  }
+
+  function handleAccentHistory(event) {
+    if (event.defaultPrevented || event.isComposing || event.altKey || !(event.metaKey || event.ctrlKey)) return;
+    const key = event.key?.toLowerCase();
+    if (key !== 'z' && !(key === 'y' && event.ctrlKey && !event.shiftKey)) return;
+    const redo = event.shiftKey || key === 'y';
+    const editor = inlineHistoryEditor(event.target);
+    const body = editor?.getBody?.();
+    if (!body?.isConnected || editor.removed || !editor.inline || !body.contains(event.target)
+        || !body.closest('.et_pb_text') || !editor.undoManager) return;
+    // TinyMCE hasRedo() is false while typing, but redo() can still traverse
+    // the old branch. Commit first, regardless of hasRedo(). A new level
+    // discards that branch; consume this shortcut before TinyMCE or Divi.
+    if (redo && editor.undoManager.add()) {
+      clearAccentTypingRedo(editor);
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    const data = window.vendor?.wp?.data;
+    if (!data) return;
+    const scope = accentHistoryScope(editor, data);
+    if (!scope) return;
+    const pos = historyPosition(data);
+    const settingHistory = findAccentSettingHistory(editor, data, pos, redo);
+    const editPos = settingHistory?.position || pos;
+    const edit = settingHistory?.edit || (pos && accentHistory.get(redo ? pos.next : pos.current));
+    // Module settings do not change TinyMCE's HTML. Traverse their exact
+    // layout checkpoint first, before native Undo rewrites an older buffer.
+    const settingEdit = Boolean(settingHistory);
+    if (!settingEdit && (redo ? editor.undoManager.hasRedo() : editor.undoManager.hasUndo())) {
+      rememberNativeHistory(editor, data, scope, redo);
+      return;
+    }
+    if (!pos) return;
+    const pending = accentTypingRedo.get(data)?.get(scope.key);
+    const typing = pending?.steps.at(-1);
+    if (!settingEdit && redo && pending?.anchor === pos.current && typing?.before === editor.getContent()
+        && scope.content[scope.source].value === typing.before) {
+      const module = inlineAccentModule(editor);
+      if (!module) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      editor.undoManager.ignore(() => editor.setContent(typing.after));
+      editor.focus();
+      editor.selection.moveToBookmark(typing.bookmark);
+      editor.setDirty(true);
+      module.saveText(typing.after);
+      pending.steps.pop();
+      pending.anchor = historyPosition(data)?.current;
+      if (!pending.steps.length) accentTypingRedo.get(data).delete(scope.key);
+      editor.nodeChanged();
+      return;
+    }
+    if (!edit || edit.canvasId !== pos.args.canvasId || edit.previous !== (redo ? editPos.current : editPos.previous)
+        || !body.closest('.et_pb_text_' + CSS.escape(edit.id))) return;
+    if (edit.setting && !settingEdit) return;
+    const content = data.select('divi/edit-post').getModuleAttrs(edit.id)?.content?.innerContent;
+    const expected = redo ? edit.before : edit.after;
+    if (content?.[edit.source]?.value !== expected || editor.getContent() !== expected) return;
+    if (!(redo ? pos.history.hasRedo(pos.args) : pos.history.hasUndo(pos.args))) return;
+    const action = redo ? 'redo' : 'undo';
+    const actions = data.dispatch('divi/history');
+    if (typeof actions?.[action] !== 'function') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (settingHistory?.undoIndex != null) {
+      actions.jumpToLayoutItem({ ...pos.args, layoutIndex: settingHistory.undoIndex, previousLayoutIndex: pos.index });
+    } else actions[action](pos.args);
+    if (pending) {
+      if (!redo && typing?.before === edit.after) pending.crossed = edit;
+      else if (redo && pending.crossed === edit) pending.anchor = pos.next;
+      else accentTypingRedo.get(data).delete(scope.key);
+    }
+  }
+
+  // Divi may have already claimed the key. Close the picker in either case
+  // and leave the single save operation to Divi's native shortcut.
+  function saveFromAccentPicker(event, close) {
+    if (event.isComposing || event.altKey || event.shiftKey || event.repeat
+        || !(event.ctrlKey || event.metaKey) || event.key?.toLowerCase() !== 's') return;
+    close();
+  }
+
+  // Match only the existing Save action for this document, never Publish.
+  function pickerSaveButton(doc, translate) {
+    const buttons = doc.querySelectorAll('.et-vb-page-bar-right-side-save-button .et-vb-page-bar-dropdown-button--fill > button.et-vb-page-bar-action-button');
+    if (buttons.length !== 1) return;
+    const button = buttons[0];
+    if (button.disabled || button.getAttribute('aria-disabled') === 'true' || !button.getClientRects().length) return;
+    if (['Save', translate('Save', 'et_builder')].includes(button.textContent.trim())) return button;
+  }
+
+  function requestPickerSave(request, close, translate) {
+    const key = request.detail?.keyEvent;
+    if (request.defaultPrevented || !key?.isTrusted || key.repeat || key.defaultPrevented) return;
+    let doc;
+    try { doc = window.parent.document; } catch (_) { return; }
+    const button = pickerSaveButton(doc, translate);
+    if (!button) return;
+    request.preventDefault();
+    if (close() === false) return;
+    // The inline editor may remount. Wait for the store and toolbar to settle.
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      if (doc.defaultView === window.parent) pickerSaveButton(doc, translate)?.click();
+    }));
+  }
+
   function inlineAccentModule(editor) {
     const data = window.vendor?.wp?.data;
     const toolbar = data?.select?.('divi/module')?.getInlineEditorToolbar?.(true);
-    if (toolbar?.tinymceEditorId !== editor.id || !toolbar.moduleId) return;
-    const { moduleId: id } = toolbar;
+    const body = editor.getBody();
+    if (!body?.isConnected || !editor.inline || editor.removed) return;
+    // Undo can leave the toolbar bound to the previous TinyMCE instance.
+    // The connected editor's Text module remains the authoritative target.
+    const id = body.closest('.et_pb_text')?.getAttribute('data-id')
+      || (toolbar?.tinymceEditorId === editor.id && toolbar.moduleId);
+    if (!id || !body.closest('.et_pb_text_' + CSS.escape(id))) return;
+    if (!data) return;
     const store = data.select('divi/edit-post');
     if (!store?.getModuleAttrs?.(id)) return;
     return {
+      saveText(value) {
+        const content = store.getModuleAttrs(id)?.content?.innerContent;
+        if (!content || !value || !editor.getBody()?.closest('.et_pb_text')) return;
+        const device = builderPhraseDevice();
+        const sources = device === 'phone' ? ['phone', 'tablet', 'desktop']
+          : device === 'tablet' ? ['tablet', 'desktop'] : ['desktop'];
+        const source = sources.find(key => typeof content[key]?.value === 'string' && content[key].value);
+        if (!source || content[source].value === value || content[source].value.includes('@ET-DC@')) return;
+        recordAccentChange(data, id, source, content[source].value, value, () => {
+          data.dispatch('divi/edit-post').editModuleAttribute({
+            id, attrName: `content.innerContent.${source}.value`,
+            value, caller: 'user',
+          });
+        });
+      },
       read() {
         const attrs = store.getModuleAttrs(id)?.diviPowersDismissible?.innerContent;
         const device = builderPhraseDevice();
@@ -923,12 +1392,41 @@
           ...(device !== 'desktop' && attrs?.tablet?.value),
           ...(device === 'phone' && attrs?.phone?.value) };
       },
+      hasThickness(device) {
+        const settings = store.getModuleAttrs(id)?.diviPowersDismissible?.innerContent?.[device]?.value;
+        return settings?.accentUnderlineSize != null && settings.accentUnderlineSize !== '';
+      },
+      clearThickness(device) {
+        if (!['tablet', 'phone'].includes(device) || device !== builderPhraseDevice()
+            || !this.hasThickness(device)) return false;
+        const actions = data.dispatch('divi/edit-post');
+        if (typeof actions?.removeModuleAttribute !== 'function') return false;
+        actions.removeModuleAttribute(id, `diviPowersDismissible.innerContent.${device}.value.accentUnderlineSize`);
+        schedule();
+        return !this.hasThickness(device);
+      },
       write(key, value) {
         if (!store.getModuleAttrs(id)) return;
+        // A native Undo may leave the inline buffer ahead of Divi. A settings
+        // change redraws the module even when no new formatting was applied.
+        // Reconcile only the unchanged buffer and its original store snapshot.
+        const start = pickerStart.get(editor);
+        if (start?.id === id && start.html !== start.storedHtml && !editor.removed
+            && editor.getBody()?.isConnected && editor.getContent() === start.html) {
+          const scope = accentHistoryScope(editor, data);
+          if (scope?.id === id && scope.source === start.sources[0]
+              && scope.position.args.canvasId === start.position.args.canvasId
+              && scope.content[scope.source].value === start.storedHtml) {
+            this.saveText(start.html);
+          }
+        }
+        clearAccentTypingRedo(editor);
         const device = builderPhraseDevice();
-        data.dispatch('divi/edit-post').editModuleAttribute({
-          id, attrName: `diviPowersDismissible.innerContent.${device}.value.${key}`,
-          subName: key, value, caller: 'user',
+        recordAccentSettingChange(data, editor, id, device, key, () => {
+          data.dispatch('divi/edit-post').editModuleAttribute({
+            id, attrName: `diviPowersDismissible.innerContent.${device}.value.${key}`,
+            subName: key, value, caller: 'user',
+          });
         });
         schedule();
       },
@@ -948,12 +1446,29 @@
     return sample;
   }
 
-  function buildInlineAccentSettings(translate, panel, accent, module) {
+  // Form inputs can clear the document Selection on Windows. Divi positions
+  // its inline toolbar from that Selection during module updates, so restore
+  // the live phrase range without taking focus away from the current input.
+  function restoreAccentSelection(editor, range, focus = false) {
+    const body = editor?.getBody?.();
+    if (editor?.removed || !body?.isConnected || !range
+        || !body.contains(range.commonAncestorContainer)
+        || !body.contains(range.startContainer) || !body.contains(range.endContainer)) return false;
+    if (focus) editor.focus();
+    editor.selection.setRng(range);
+    return true;
+  }
+
+  function buildInlineAccentSettings(translate, panel, accent, module, refresh, beforeUpdate = () => {}) {
     const domain = '5d-powers-for-divi';
     const tr = (caption) => translate(caption, domain);
     const values = module.read();
     const commits = [];
     const flush = () => commits.forEach((commit) => commit());
+    const write = (key, value) => {
+      beforeUpdate();
+      module.write(key, value);
+    };
 
     function field(label, value, update, options, range) {
       const row = document.createElement('label');
@@ -1003,7 +1518,7 @@
       const initial = gradient();
       const stops = Array.isArray(initial.stops) && initial.stops.length >= 2
         ? initial.stops : [{ color: '#a500ff', position: '0' }, { color: '#ff4c70', position: '100' }];
-      const changeGradient = (update) => module.write('gradient', {
+      const changeGradient = (update) => write('gradient', {
         type: 'linear', direction: '90deg', directionRadial: 'center', length: '100%',
         ...gradient(), stops, ...update, enabled: 'on',
       });
@@ -1050,16 +1565,36 @@
         const fallback = props.defaultValue ?? defaults[key];
         const stored = (values[key] === '' ? undefined : values[key]) ?? fallback ?? Object.keys(props.options || {})[0];
         if (component.name === 'divi/color-picker') {
-          colorField(label, stored, (value) => module.write(key, value));
+          colorField(label, stored, (value) => write(key, value));
           return;
         }
-        field(label, number ? parseFloat(stored) : stored,
-          (value) => module.write(key, number ? value + props.defaultUnit : value),
+        const control = field(label, number ? parseFloat(stored) : stored,
+          (value) => write(key, number ? value + props.defaultUnit : value),
           props.options, number ? props : undefined);
+        const device = builderPhraseDevice();
+        if (key !== 'accentUnderlineSize' || !number || device === 'desktop') return;
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'dp-inherit-thickness';
+        reset.textContent = device === 'phone' ? tr('Reset phone thickness') : tr('Reset tablet thickness');
+        reset.disabled = !module.hasThickness(device);
+        control.addEventListener('change', () => { reset.disabled = !module.hasThickness(device); });
+        reset.addEventListener('click', () => {
+          if (builderPhraseDevice() !== device) return;
+          flush();
+          beforeUpdate();
+          if (!module.clearThickness(device)) {
+            reset.textContent = tr('Unable to reset thickness');
+            return;
+          }
+          // Rebuild the slider so Done cannot write the inherited value back as an override.
+          refresh();
+        });
+        panel.append(reset);
       });
     if (accent === 'outline') {
       field(tr('Text fill'), values.accentOutlineTransparent || 'off',
-        (value) => module.write('accentOutlineTransparent', value), {
+        (value) => write('accentOutlineTransparent', value), {
           off: { label: tr('Filled') }, on: { label: tr('Transparent') },
         });
     }
@@ -1170,7 +1705,13 @@
       ['circle', translate('Hand-drawn Circle', domain)],
       ['keep-together', translate('Keep Phrase Together', domain)],
     ];
-    registerPhraseEditButton(translate, domain, effects);
+    registerPhraseEditButton(translate, domain, effects, (editor) => {
+      if (binding?.editor !== editor || !binding.button.isConnected ||
+          !binding.row.closest(toolbarSelector)) return false;
+      // The pencil leaves focus in TinyMCE. Move it inside the dialog so Escape reaches the picker.
+      binding.openPicker(true);
+      return true;
+    });
     const formatters = new WeakSet();
     const toolbarSelector = '.et_vb_toolbar--editing';
     const wrapperSelector = '.et_pb_text';
@@ -1215,6 +1756,55 @@
     let frame = 0;
     let binding;
     let openPopup;
+    // Undo dismisses the picker. During a Divi redraw the key can land
+    // on the canvas body instead of the inline editor. Route Save only at
+    // the verified endpoints of the pending replacement, never over typing.
+    // Divi consumes the first inline Save to leave TinyMCE. Finish the
+    // focused Text editor before invoking the existing draft Save action.
+    window.addEventListener('divi-powers:before-accent-save', request => {
+      if (openPopup || request.defaultPrevented) return;
+      const target = request.detail?.keyEvent?.target;
+      const body = target?.closest?.('.mce-content-body');
+      if (!body || !body.isConnected || !body.contains(document.activeElement)) return;
+      const editor = inlineHistoryEditor(target);
+      if (!editor?.inline || editor.removed || editor.getBody() !== body || !inlineAccentModule(editor)) return;
+      requestPickerSave(request, () => {
+        editor.fire('change');
+        if (body.isConnected && body.contains(document.activeElement)) document.activeElement.blur();
+        return true;
+      }, translate);
+    }, true);
+    let replacementHistory;
+    window.addEventListener('divi-powers:before-accent-save', request => {
+      const edit = replacementHistory;
+      if (!edit || openPopup || request.defaultPrevented) return;
+      const target = request.detail?.keyEvent?.target;
+      const root = target?.closest?.('.et_pb_text_' + CSS.escape(edit.id));
+      if (!root && target !== document.body && target !== document.documentElement) return;
+      const data = window.vendor?.wp?.data;
+      const pos = data && historyPosition(data);
+      if (!pos || pos.args.canvasId !== edit.canvasId) return;
+      const after = accentHistory.get(pos.current) === edit;
+      if (!after && accentHistory.get(pos.next) !== edit) return;
+      const html = data.select('divi/edit-post')?.getModuleAttrs(edit.id)?.content?.innerContent?.[edit.source]?.value;
+      if (html !== (after ? edit.after : edit.before)) return;
+      const editor = window.tinymce?.activeEditor;
+      if (editor?.inline && !editor.removed && root?.contains(editor.getBody()) && editor.getContent() !== html) return;
+      requestPickerSave(request, () => true, translate);
+    }, true);
+    const forgetReplacement = () => { replacementHistory = undefined; };
+    document.addEventListener('pointerdown', forgetReplacement, true);
+    document.addEventListener('beforeinput', event => {
+      if (!['historyUndo', 'historyRedo'].includes(event.inputType)) forgetReplacement();
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (!openPopup) handleAccentHistory(event);
+    }, true);
+    document.addEventListener('beforeinput', event => {
+      if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') return;
+      const editor = inlineHistoryEditor(event.target);
+      if (editor?.inline && editor.getBody()?.contains(event.target)) clearAccentTypingRedo(editor);
+    }, true);
     let popupFrame = 0;
     const followToolbar = () => {
       popupFrame = 0;
@@ -1230,14 +1820,17 @@
       if (!path.includes(openPopup.menu) && !path.includes(openPopup.button) && !path.includes(openPopup.toolbarHandle)) openPopup.close();
     }, true);
 
-    document.addEventListener('keydown', (event) => {
-      if (!openPopup || event.key !== 'Escape' || event.defaultPrevented) return;
-      const { button, close } = openPopup;
+    function dismissAccentPicker(event) {
+      if (!openPopup || event?.key !== 'Escape' || event.defaultPrevented || event.isComposing
+          || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const { menu, button, closeAndReturn } = openPopup;
+      // Leave unrelated dialogs and other builder controls alone.
+      if (!menu.contains(document.activeElement) && !menu.contains(event.target)
+          && event.target !== button && event.target !== document.body) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      close();
-      if (button.isConnected) button.focus({ preventScroll: true });
-    }, true);
+      closeAndReturn();
+    }
 
     function syncToolbar() {
       frame = 0;
@@ -1273,7 +1866,8 @@
 
       if (!formatters.has(editor)) {
         effects.forEach(([name]) => {
-          editor.formatter.register(`dp-accent-${name}`, { inline: 'span', classes: `dp-${name}` });
+          // Preserve nested phrase metadata when removing only an accent class.
+          editor.formatter.register(`dp-accent-${name}`, { inline: 'span', classes: `dp-${name}`, remove: 'none' });
         });
         registerPhraseStyling(editor);
         formatters.add(editor);
@@ -1390,8 +1984,12 @@
         menu.style.top = Math.max(edge, openAbove ? anchor.top - menu.offsetHeight - edge : anchor.bottom + edge) + 'px';
       };
 
+      let outsideListeners;
       const close = () => {
+        outsideListeners?.abort();
+        outsideListeners = undefined;
         stopPreview();
+        restoreAccentSelection(editor, phraseSelection);
         phraseSettings.flush();
         flushAccentSettings();
         if (topLayer && menu.matches(':popover-open')) menu.hidePopover();
@@ -1405,6 +2003,49 @@
         bookmark = undefined;
         phraseSelection = undefined;
         button.setAttribute('aria-expanded', 'false');
+        commitAccentEdit(editor);
+      };
+      const closeAndReturn = () => {
+        // Committing can remove both TinyMCE and the original toolbar button.
+        const rootId = editor.getBody()?.closest('[data-et-vb-popover-tinymce]')?.id;
+        close();
+        if (button.isConnected) button.focus({ preventScroll: true });
+        if (!rootId) return;
+        const guard = new AbortController();
+        const cancel = () => guard.abort();
+        const options = { capture: true, signal: guard.signal };
+        window.addEventListener('pointerdown', cancel, options);
+        window.addEventListener('keydown', cancel, options);
+        window.addEventListener('blur', event => { if (event.target === window) cancel(); }, options);
+        // A settings redraw may first focus TinyMCE, then disable its
+        // contenteditable and discard the toolbar. Keep watching this root
+        // briefly, but never move focus away from an unrelated control.
+        let frames = 0;
+        const checkFocus = () => {
+          if (guard.signal.aborted) return;
+          const current = document.activeElement;
+          const root = document.getElementById(rootId);
+          const editable = root?.querySelector('.mce-content-body[contenteditable="true"]');
+          if (openPopup || !document.hasFocus() ||
+              (current && current !== document.body && current !== button &&
+               current !== root && current !== editable)) return cancel();
+          if (current === document.body && root?.matches('[data-et-vb-popover-tinymce]')) {
+            const target = editable || root;
+            const temporary = !target.isContentEditable && !target.hasAttribute('tabindex');
+            if (temporary) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+            if (temporary) {
+              const cleanup = () => {
+                if (target.getAttribute('tabindex') === '-1') target.removeAttribute('tabindex');
+              };
+              if (document.activeElement === target) target.addEventListener('blur', cleanup, { once: true });
+              else cleanup();
+            }
+          }
+          if (++frames < 36) window.requestAnimationFrame(checkFocus);
+          else cancel();
+        };
+        window.requestAnimationFrame(checkFocus);
       };
       const remember = () => {
         if (!editor.selection.isCollapsed()) bookmark = editor.selection.getBookmark(2, true);
@@ -1440,9 +2081,9 @@
         editor.selection.moveToBookmark(bookmark);
         if (editor.selection.isCollapsed()) return false;
         const format = `dp-accent-${name}`;
-        // Divi commits inline formatting from TinyMCE's ExecCommand event.
         if (remove === Boolean(editor.formatter.match(format))) {
           editor.execCommand('mceToggleFormat', false, format);
+          notifyAccentEdit(editor);
           editor.nodeChanged();
           bookmark = editor.selection.getBookmark(2, true);
           phraseSelection = editor.selection.getRng().cloneRange();
@@ -1463,7 +2104,25 @@
         scope.textContent = translate('Module settings', domain) + ' · ' + translate(
           phraseDevices.find(([device]) => device === accentDevice)[1], domain);
         accentPanel.append(title, scope);
-        flushAccentSettings = buildInlineAccentSettings(translate, accentPanel, name, module);
+        flushAccentSettings = buildInlineAccentSettings(translate, accentPanel, name, module, () => {
+          showAccentSettings(name, caption, module);
+          accentPanel.querySelector('input[type="range"]')?.focus({ preventScroll: true });
+        }, () => {
+          const control = document.activeElement;
+          const inPanel = control && accentPanel.contains(control);
+          restoreAccentSelection(editor, phraseSelection);
+          if (!inPanel) return;
+          // setRng can move DOM focus into the editable on Chromium. Return
+          // it only when focus moved to this editor, never another dialog.
+          const restoreControl = () => {
+            if (!menu.hidden && !accentPanel.hidden && control.isConnected &&
+                editor.getBody()?.contains(document.activeElement)) {
+              control.focus({ preventScroll: true });
+            }
+          };
+          restoreControl();
+          queueMicrotask(restoreControl);
+        });
         setActions([
           ['back', 'Back', () => { showList(); grid.querySelector(`[data-accent="${name}"]`)?.focus(); }],
           ['remove', 'Remove accent', () => {
@@ -1472,7 +2131,10 @@
             showList();
             grid.querySelector(`[data-accent="${name}"]`)?.focus();
           }],
-          ['done', 'Done', () => { close(); button.focus({ preventScroll: true }); }],
+          ['done', 'Done', () => {
+            restoreAccentSelection(editor, phraseSelection, true);
+            closeAndReturn();
+          }],
         ]);
         list.hidden = true;
         accentPanel.hidden = false;
@@ -1503,6 +2165,7 @@
             editor.selection.moveToBookmark(bookmark);
             if (editor.selection.isCollapsed()) return;
             editor.execCommand('mceToggleFormat', false, `dp-accent-${name}`);
+            notifyAccentEdit(editor);
             editor.nodeChanged();
             schedule();
             close();
@@ -1555,6 +2218,29 @@
         editor.execCommand(phraseCommand, false, request, { skip_focus: true });
         if (request.applied) phraseSelection = request.selection;
         schedule();
+        return request.applied;
+      };
+      // Save must apply the visible draft before Divi snapshots the module.
+      // Ignore untouched forms. Escape, Back and outside clicks still dismiss.
+      let animationStart, writerStart;
+      const animationValues = () => JSON.stringify([preset.value, trigger.value, duration.value, delay.value]);
+      const saveAndClose = () => {
+        // Mirror the accent Done action. Divi can otherwise flush the
+        // pre-Undo text on blur when Save takes focus from a slider.
+        if (!accentPanel.hidden && activeAccent) {
+          restoreAccentSelection(editor, phraseSelection, true);
+          closeAndReturn();
+          return true;
+        }
+        if (!animationPanel.hidden && animationValues() !== animationStart) {
+          if (!applyAnimation()) return false;
+        } else if (!writerForm.panel.hidden) {
+          const value = writerForm.read();
+          if (!value || (JSON.stringify(value) !== writerStart && !saveWriter(value))) return false;
+        }
+        restoreAccentSelection(editor, phraseSelection, true);
+        closeAndReturn();
+        return true;
       };
       const animationActions = [
         ['back', 'Back', () => showList()],
@@ -1575,6 +2261,7 @@
       menu.append(animationPanel);
       animatePhrase.addEventListener('click', () => {
         loadAnimation(animationSettings(selectedPhrase()));
+        animationStart = animationValues();
         setActions(animationActions);
         list.hidden = true;
         animationPanel.hidden = false;
@@ -1599,6 +2286,7 @@
         const current = selectedPhrase();
         const settings = writerSettings(current);
         writerForm.load(current?.textContent || phraseSelection?.toString() || '', settings);
+        writerStart = JSON.stringify(writerForm.read());
         setActions([
           ['back', 'Back', () => { showList(); writerTile.focus(); }],
           ['remove', 'Remove typewriter', () => { if (!settings || saveWriter(null)) showList(); }],
@@ -1687,6 +2375,9 @@
         setActions();
         updatePicker();
         if (!menu.hidden) position(true);
+        // Returning to the grid is still part of the same editing session.
+        // A store write here can tear down the toolbar and lose tile focus.
+        // close() commits the final selection, including on keyboard Save.
       };
       const phraseStatus = document.createElement('div');
       phraseStatus.setAttribute('role', 'status');
@@ -1734,12 +2425,8 @@
         position(true);
       });
 
-      button.addEventListener('click', (event) => {
-        event.stopPropagation();
-        if (!menu.hidden) {
-          close();
-          return;
-        }
+      const openPicker = (focusFirst) => {
+        startAccentHistory(editor);
         bookmark = undefined;
         phraseSelection = undefined;
         remember();
@@ -1747,8 +2434,8 @@
         showList();
         updateDockLabel();
         menu.hidden = false;
-        if (topLayer) menu.showPopover();
-        openPopup = { menu, button, toolbarHandle, position, close, syncBreakpoint() {
+        if (topLayer && !menu.matches(':popover-open')) menu.showPopover();
+        openPopup = { menu, button, toolbarHandle, position, close, closeAndReturn, syncBreakpoint() {
           phraseSettings.syncBreakpoint();
           if (!accentPanel.hidden && activeAccent && accentDevice !== builderPhraseDevice()) {
             const { name, caption, module } = activeAccent;
@@ -1756,13 +2443,103 @@
           }
         } };
         position(true);
+        // Divi's Save controls live outside the canvas iframe.
+        outsideListeners?.abort();
+        outsideListeners = new AbortController();
+        const options = { capture: true, signal: outsideListeners.signal };
+        const requestSave = request => requestPickerSave(request, saveAndClose, translate);
+        window.addEventListener('divi-powers:before-accent-save', requestSave, options);
+        // A pending tile replacement is one edit, just as it is after Done.
+        // Leave text fields, native typing, and unrelated layout entries alone.
+        const undoTile = event => {
+          if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey
+              || !(event.metaKey || event.ctrlKey) || event.key?.toLowerCase() !== 'z'
+              || !menu.contains(event.target) || event.target.closest('input,textarea,select,[contenteditable]')
+              || !pendingAccentEdits.has(editor) || editor.removed) return;
+          const start = pickerStart.get(editor);
+          const data = window.vendor?.wp?.data;
+          if (!start || !data || editor.getContent() === start.html) return;
+          // Done writes to Divi. Wait for the corresponding TinyMCE refresh
+          // to clear its transient format steps before using layout history.
+          if (!restoreAccentSelection(editor, phraseSelection, true)) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          const after = editor.getContent();
+          const body = editor.getBody();
+          close();
+          if (editor.removed || !body.isConnected) return;
+          editor.focus();
+          const guard = new AbortController();
+          const cancel = () => guard.abort();
+          const opts = { capture: true, once: true, signal: guard.signal };
+          for (const type of ['keydown', 'pointerdown', 'beforeinput', 'blur']) {
+            window.addEventListener(type, cancel, opts);
+          }
+          const deadline = performance.now() + 1000;
+          const undo = () => {
+            if (guard.signal.aborted || performance.now() > deadline || !body.isConnected
+                || editor.removed || !body.contains(document.activeElement)
+                || editor.getContent() !== after || window.tinymce?.activeEditor !== editor) return cancel();
+            if (editor.undoManager.hasUndo()) return window.requestAnimationFrame(undo);
+            cancel();
+            const pos = historyPosition(data);
+            if (!pos || pos.previous !== start.position.current || pos.args.canvasId !== start.position.args.canvasId) return;
+            const edit = accentHistory.get(pos.current);
+            if (edit?.id !== start.id || edit.before !== start.html || edit.after !== after) return;
+            const content = data.select('divi/edit-post').getModuleAttrs(edit.id)?.content?.innerContent;
+            if (content?.[edit.source]?.value === after && pos.history.hasUndo(pos.args)) {
+              replacementHistory = edit;
+              data.dispatch('divi/history').undo(pos.args);
+            }
+          };
+          window.requestAnimationFrame(undo);
+        };
+        window.addEventListener('divi-powers:accent-undo', request => undoTile(request.detail.keyEvent), options);
+        window.addEventListener('keydown', undoTile, options);
+        const beforeSave = event => saveFromAccentPicker(event, saveAndClose);
+        const escapeRequest = request => dismissAccentPicker(request.detail?.keyEvent);
+        window.addEventListener('divi-powers:accent-escape', escapeRequest, options);
+        window.addEventListener('keydown', dismissAccentPicker, options);
+        window.addEventListener('keydown', beforeSave, options);
+        window.addEventListener('pagehide', () => outsideListeners?.abort(), options);
+        if (window.parent !== window) {
+          try {
+            const parentDoc = window.parent.document;
+            const parentAction = event => {
+              const save = pickerSaveButton(parentDoc, translate);
+              if (!save || !save.contains(event.target)) return close();
+              if (!saveAndClose()) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+              }
+            };
+            parentDoc.addEventListener('pointerdown', parentAction, options);
+            window.parent.addEventListener('divi-powers:before-accent-save', requestSave, options);
+            const escapeInParent = event => {
+              if (parentDoc.activeElement === window.frameElement && menu.contains(document.activeElement)) {
+                dismissAccentPicker(event);
+              }
+            };
+            window.parent.addEventListener('divi-powers:accent-escape', request => escapeInParent(request.detail?.keyEvent), options);
+            window.parent.addEventListener('keydown', escapeInParent, options);
+            window.parent.addEventListener('keydown', beforeSave, options);
+            parentDoc.addEventListener('click', parentAction, options);
+          } catch (_) {
+            // A cross-origin embed can only observe the local document.
+          }
+        }
         if (!popupFrame) popupFrame = window.requestAnimationFrame(followToolbar);
         button.setAttribute('aria-expanded', 'true');
-        if (!event.detail) grid.querySelector('button:enabled')?.focus({ preventScroll: true });
+        if (focusFirst) grid.querySelector('button:enabled')?.focus({ preventScroll: true });
+      };
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (!menu.hidden) close();
+        else openPicker(!event.detail);
       });
       buttonRow.prepend(toolbarHandle);
       buttonRow.append(button, menu);
-      binding = { editor, row: buttonRow, dragRow: buttonRow, toolbarHandle, button, menu, close,
+      binding = { editor, row: buttonRow, dragRow: buttonRow, toolbarHandle, button, menu, close, openPicker,
         removeTooltip: () => { sizeObserver.disconnect(); removeTooltip(); } };
     }
 
@@ -1794,6 +2571,7 @@
     window.addEventListener('resize', schedule);
     window.addEventListener('load', schedule);
     if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', schedule);
       window.matchMedia('(forced-colors: active)').addEventListener?.('change', schedule);
     }
     if (window.MutationObserver) {
@@ -1801,15 +2579,16 @@
       new MutationObserver((changes) => {
         if (changes.some(({ target, addedNodes, removedNodes, type, attributeName }) => {
           const node = target.nodeType === 1 ? target : target.parentElement;
-          if (node?.closest('.dp-typewriter-output')) return false;
+          if (node === wrappedStyle || node?.closest('.dp-typewriter-output')) return false;
           if (node?.closest(relevant)) return true;
+          if (type === 'attributes' && node?.querySelector('[data-dp-text-accents*="var(--"]')) return true;
           if (attributeName === writerAttr) return true;
           return type === 'childList' && [...addedNodes, ...removedNodes].some((child) =>
             child.nodeType === 1 && (child.matches(relevant) || child.querySelector(relevant)));
         })) schedule();
       }).observe(document.documentElement, {
         subtree: true, childList: true, characterData: true, attributes: true,
-        attributeFilter: ['class', 'data-dp-text-accents', animationAttr, writerAttr, ...phraseDevices.map(([device]) => customCssAttribute(device))],
+        attributeFilter: ['class', 'data-theme', 'data-mode', 'data-style-mode', 'data-et-style-mode', 'data-divi-mode-colors', 'data-dp-text-accents', animationAttr, writerAttr, ...phraseDevices.map(([device]) => customCssAttribute(device))],
       });
     }
   }

@@ -364,6 +364,7 @@
       .dp-power-map-header p { margin: 7px 0 0; color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.5; }
       .dp-power-map-close { flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; font-size: 22px; cursor: pointer; }
       .dp-power-map-toolbar { display: flex; gap: 8px; margin-top: 16px; }
+      .dp-power-map-panel .dp-power-map-workspace[hidden] { display:none !important; }
       .dp-power-map-workspaces { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
       .dp-power-map-workspace { flex: 1 1 auto; min-height: 35px; padding: 0 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.75); font-size: 10px; font-weight: 800; cursor: pointer; }
       .dp-power-map-workspace.is-active { border-color: #9d79ff; background: #7a48f4; color: #fff; }
@@ -729,9 +730,9 @@
           <button type="button" class="dp-power-map-close" aria-label="${escapeHtml(__('Close 5D Powers for Divi', '5d-powers-for-divi'))}">×</button>
         </div>
         <div class="dp-power-map-workspaces">
-          <button type="button" class="dp-power-map-workspace" data-builder-workspace="assistant">${escapeHtml(__('Builder AI', '5d-powers-for-divi'))}</button>
-          <button type="button" class="dp-power-map-workspace" data-builder-workspace="map">${escapeHtml(__('Power Map', '5d-powers-for-divi'))}</button>
           <button type="button" class="dp-power-map-workspace is-active" data-builder-workspace="guide">${escapeHtml(__('AI Connection', '5d-powers-for-divi'))}</button>
+          <button type="button" class="dp-power-map-workspace" data-builder-workspace="map">${escapeHtml(__('Power Map', '5d-powers-for-divi'))}</button>
+          <button type="button" class="dp-power-map-workspace" data-builder-workspace="assistant">${escapeHtml(__('Legacy Builder AI', '5d-powers-for-divi'))}</button>
         </div>
         <div class="dp-power-map-toolbar" data-power-map-toolbar hidden>
           <button type="button" class="dp-power-map-button" data-power-map-refresh>${escapeHtml(__('Scan latest saved version', '5d-powers-for-divi'))}</button>
@@ -1777,7 +1778,7 @@
     if ('guide' === state.workspace) {
       if (title) title.textContent = __('AI Connection', '5d-powers-for-divi');
       if (description) description.textContent = __('Connect an assistant to this Divi 5 site and work with native WordPress drafts.', '5d-powers-for-divi');
-      if (footer) footer.textContent = __('Review drafts in WordPress; restore a revision if a live change needs to be undone.', '5d-powers-for-divi');
+      if (footer) footer.textContent = __('Save your edits before asking an assistant to inspect the page.', '5d-powers-for-divi');
       if (!body.querySelector('.dp-chatgpt-guide')) {
         if (window.DiviPowersChatGPTGuide?.mount) window.DiviPowersChatGPTGuide.mount(body, state.config || {});
         else body.innerHTML = `<p class="dp-power-map-empty">${escapeHtml(__('Reload the Builder to load the AI connection guide.', '5d-powers-for-divi'))}</p>`;
@@ -1919,7 +1920,7 @@
         <strong>${escapeHtml(__('Tell 5D Powers for Divi what you want to build.', '5d-powers-for-divi'))}</strong>
         <p>${escapeHtml(__('Use a written prompt. 5D Powers for Divi reads the saved page and prepares editable native Divi sections, rows, columns, and modules.', '5d-powers-for-divi'))}</p>
       </div>
-      <div class="dp-builder-ai__connect"><strong>${escapeHtml(__('Building from a mockup?', '5d-powers-for-divi'))}</strong><br>${escapeHtml(__('Use the manual ChatGPT guide to plan the design and assets, then build in Divi or adapt the plan for this on-site Builder AI.', '5d-powers-for-divi'))}<br><button type="button" class="dp-power-map-button" data-chatgpt-guide-open>${escapeHtml(__('Open ChatGPT planning prompts', '5d-powers-for-divi'))}</button></div>
+      <div class="dp-builder-ai__connect"><strong>${escapeHtml(__('Building from a mockup?', '5d-powers-for-divi'))}</strong><br>${escapeHtml(__('Use the assistant guide to plan the design and assets, then build in Divi or adapt the plan for this on-site Builder AI.', '5d-powers-for-divi'))}<br><button type="button" class="dp-power-map-button" data-chatgpt-guide-open>${escapeHtml(__('Open planning prompts', '5d-powers-for-divi'))}</button></div>
       <div class="dp-builder-ai-scopes" role="group" aria-label="${escapeHtml(__('Choose what 5D Powers for Divi should build', '5d-powers-for-divi'))}">
         <button type="button" class="dp-builder-ai-scope ${'whole_page' === state.aiScope ? 'is-active' : ''}" data-builder-ai-scope="whole_page"><strong>${escapeHtml(__('Whole page', '5d-powers-for-divi'))}</strong><span>${escapeHtml(__('Create a complete new page design. This is the only mode that may replace the saved layout.', '5d-powers-for-divi'))}</span></button>
         <button type="button" class="dp-builder-ai-scope ${'new_section' === state.aiScope ? 'is-active' : ''}" data-builder-ai-scope="new_section"><strong>${escapeHtml(__('New section', '5d-powers-for-divi'))}</strong><span>${escapeHtml(__('Add native sections to the end of this page while preserving everything already saved.', '5d-powers-for-divi'))}</span></button>
@@ -2243,82 +2244,6 @@
   const renderBadge = (label, type = '') => `<span class="dp-power-map-badge ${type ? `dp-power-map-badge--${escapeHtml(type)}` : ''}">${escapeHtml(label)}</span>`;
   const renderRow = (title, subtitle) => `<div class="dp-power-map-row"><div><strong>${escapeHtml(title)}</strong>${subtitle ? `<span>${escapeHtml(subtitle)}</span>` : ''}</div></div>`;
 
-  const pageSettingsObservers = new WeakSet();
-
-  const allBuilderWindows = () => {
-    const result = [];
-    const add = (target) => {
-      if (!target || result.includes(target)) return;
-      try {
-        if (!target.document) return;
-        result.push(target);
-        for (const frame of target.document.querySelectorAll?.('iframe') || []) {
-          try { add(frame.contentWindow); } catch (error) {}
-        }
-      } catch (error) {}
-    };
-    add(window);
-    try { add(window.parent); } catch (error) {}
-    try { add(window.top); } catch (error) {}
-    return result;
-  };
-
-  const injectPageSettingsLauncher = (targetDocument) => {
-    if (!targetDocument?.body || !state.builderAvailable) return;
-    if (!targetDocument.getElementById('divi-powers-page-settings-style')) {
-      const style = targetDocument.createElement('style');
-      style.id = 'divi-powers-page-settings-style';
-      style.textContent = `
-        .dp-page-settings-ai-launcher { margin: 10px 0; }
-        .dp-page-settings-ai-launcher button { width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #7650ee; border-radius: 6px; background: linear-gradient(135deg,#7446f5,#5d35d8); color: #fff; text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(89,52,210,.18); }
-        .dp-page-settings-ai-launcher button:hover,
-        .dp-page-settings-ai-launcher button:focus,
-        .dp-page-settings-ai-launcher button:focus-visible { border-color: #5d35d8 !important; background: linear-gradient(135deg,#6337e3,#4c28bd) !important; color: #fff !important; box-shadow: 0 8px 22px rgba(70,38,175,.28) !important; outline: 2px solid rgba(117,80,238,.28); outline-offset: 2px; }
-        .dp-page-settings-ai-launcher strong { display: block; color: #fff; font: 700 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-        .dp-page-settings-ai-launcher span { display: block; margin-top: 3px; color: rgba(255,255,255,.86); font: 500 11px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-        .dp-page-settings-ai-launcher button:hover strong,
-        .dp-page-settings-ai-launcher button:focus strong,
-        .dp-page-settings-ai-launcher button:focus-visible strong { color: #fff !important; }
-        .dp-page-settings-ai-launcher button:hover span,
-        .dp-page-settings-ai-launcher button:focus span,
-        .dp-page-settings-ai-launcher button:focus-visible span { color: rgba(255,255,255,.92) !important; }
-      `;
-      targetDocument.head?.appendChild(style);
-    }
-
-    const buttons = Array.from(targetDocument.querySelectorAll('button, [role="button"]'));
-    const nativeAiButton = buttons.find((button) => normalize(button.textContent).includes('generate content with ai'));
-    if (!nativeAiButton || nativeAiButton.parentElement?.querySelector(':scope > .dp-page-settings-ai-launcher')) return;
-
-    const wrapper = targetDocument.createElement('div');
-    wrapper.className = 'dp-page-settings-ai-launcher';
-    const button = targetDocument.createElement('button');
-    button.type = 'button';
-    button.innerHTML = `<strong>${escapeHtml(__('✦ Build with 5D Powers for Divi AI', '5d-powers-for-divi'))}</strong><span>${escapeHtml(__('Describe a page, add a section, or refine a selected element.', '5d-powers-for-divi'))}</span>`;
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      state.workspace = 'assistant';
-      render();
-      togglePanel(true);
-    });
-    wrapper.appendChild(button);
-    nativeAiButton.insertAdjacentElement('afterend', wrapper);
-  };
-
-  const observePageSettings = () => {
-    for (const targetWindow of allBuilderWindows()) {
-      let targetDocument = null;
-      try { targetDocument = targetWindow.document; } catch (error) {}
-      if (!targetDocument?.body) continue;
-      injectPageSettingsLauncher(targetDocument);
-      if (pageSettingsObservers.has(targetDocument)) continue;
-      const observer = new MutationObserver(() => injectPageSettingsLauncher(targetDocument));
-      observer.observe(targetDocument.body, { childList: true, subtree: true });
-      pageSettingsObservers.add(targetDocument);
-    }
-  };
-
   const initialize = () => {
     state.config = getConfig();
     const builderConfig = windows().some((targetWindow) => {
@@ -2326,14 +2251,13 @@
     });
     if (!state.config?.enabled && !builderConfig) return false;
 
-    state.builderAvailable = builderConfig && Boolean(state.config?.aiEnabled);
+    state.builderAvailable = builderConfig && Boolean(state.config?.aiEnabled && state.config?.aiConfigured);
     state.powerMapAvailable = Boolean(state.config?.enabled);
     state.postId = findPostId(state.config);
     state.workspace = 'guide';
     createUi();
     render();
-    observePageSettings();
-    window.setInterval(observePageSettings, 1500);
+
     return true;
   };
 

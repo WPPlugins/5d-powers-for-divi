@@ -85,9 +85,15 @@ final class Divi_Powers_Password_Screen {
 			'button_text' => __( 'Button text', '5d-powers-for-divi' ),
 		);
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'Password Screen', '5d-powers-for-divi' ); ?></h1>
-			<p><?php esc_html_e( 'Style the form visitors see on password-protected pages and posts. WordPress still checks the page password.', '5d-powers-for-divi' ); ?></p>
+		<div class="wrap divi-powers-admin dp-settings-page">
+			<header class="divi-powers-hero">
+				<div>
+					<span class="divi-powers-eyebrow">Divi Powers</span>
+					<h1><?php esc_html_e( 'Password Screen', '5d-powers-for-divi' ); ?></h1>
+					<p><?php esc_html_e( 'Style the form visitors see on password-protected pages and posts. WordPress still checks the page password.', '5d-powers-for-divi' ); ?></p>
+				</div>
+				<span class="divi-powers-version"><?php echo esc_html( Divi_Powers_Plugin::version_label() ); ?></span>
+			</header>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::OPTION ); ?>
 				<table class="form-table">

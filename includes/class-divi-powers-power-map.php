@@ -52,10 +52,66 @@ final class Divi_Powers_Power_Map {
 	 * @return void
 	 */
 	public function register() {
+		add_action( 'wp_ajax_divi_powers_assistant_status', array( $this, 'ajax_assistant_status' ) );
 		add_action( 'wp_ajax_divi_powers_power_map_scan', array( $this, 'ajax_scan' ) );
 		add_action( 'wp_ajax_divi_powers_power_map_rename', array( $this, 'ajax_rename' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'print_builder_config' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'print_builder_config' ), 5 );
+	}
+
+	/** Report only the signed-in administrator's grant state, never token or client details. */
+	public function ajax_assistant_status() {
+		check_ajax_referer( self::NONCE_ACTION, 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) || ! $this->plugin->is_power_enabled( 'builder_bridge' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		wp_send_json_success( $this->assistant_status() );
+	}
+
+	private function assistant_status() {
+		global $wpdb;
+		if ( ! defined( 'DIVI_POWERS_CONNECTION_NATIVE' ) || ! class_exists( 'FiveD_Site_Bridge_Settings', false ) ) {
+			return array( 'state' => 'unknown' );
+		}
+		$options = get_option( 'fived_site_bridge_settings', array() );
+		if ( empty( $options['customer_connection_enabled'] ) ) {
+			return array( 'state' => 'off' );
+		}
+		$now = current_time( 'mysql', true );
+		$seen = 0;
+		$grant = false;
+		$refresh = false;
+		$found = false;
+		foreach ( array( 'fived_mcp_oauth_tokens', 'mwai_mcp_oauth_tokens' ) as $suffix ) {
+			$table = $wpdb->prefix . $suffix;
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
+				continue;
+			}
+			$found = true;
+			$row = $wpdb->get_row( $wpdb->prepare(
+				'SELECT MAX(access_expires) AS expiry, MAX(refresh_expires) AS renewal, MAX(last_used) AS seen FROM %i WHERE user_id = %d AND revoked = 0 AND (access_expires > %s OR refresh_expires > %s)',
+				$table, get_current_user_id(), $now, $now
+			) );
+			if ( ! $row ) {
+				return array( 'state' => 'unknown' );
+			}
+			$grant = $grant || $row->expiry > $now;
+			$refresh = $refresh || $row->renewal > $now;
+			if ( $row->seen ) {
+				$seen = max( $seen, (int) strtotime( $row->seen . ' UTC' ) );
+			}
+		}
+		if ( ! $found ) {
+			return array( 'state' => 'unknown' );
+		}
+		$state = $refresh ? 'refresh' : 'ready';
+		if ( $grant ) {
+			$state = $seen && $seen <= time() && time() - $seen < 300 ? 'recent' : 'authorized';
+		}
+		return array(
+			'state' => $state,
+			'access' => 'readwrite' === ( $options['customer_mcp_role'] ?? '' ) ? 'readwrite' : 'readonly',
+		);
 	}
 
 	/**
@@ -98,7 +154,9 @@ final class Divi_Powers_Power_Map {
 			'aiModel'       => isset( $ai_status['model'] ) ? sanitize_text_field( $ai_status['model'] ) : 'gpt-5.6-sol',
 			'aiModelLabel'  => class_exists( 'Divi_Powers_OpenAI' ) ? Divi_Powers_OpenAI::get_builder_model_label() : 'GPT-5.6 Sol',
 			'aiSettingsUrl' => admin_url( 'admin.php?page=divi-powers-connection' ),
-			'aiConnectionUrl' => admin_url( 'admin.php?page=divi-powers-ai-connector' ),
+			'aiConnectionUrl' => current_user_can( 'manage_options' ) ? admin_url( method_exists( 'FiveD_Site_Bridge_Settings', 'render_admin_page' ) ? 'admin.php?page=divi-powers-connection' : 'admin.php?page=divi-powers-ai-connector' ) : '',
+			'mcpEndpoint' => rest_url( 'mcp/v1/http' ),
+			'canCheckAssistant' => current_user_can( 'manage_options' ),
 			'aiEnabled' => $this->plugin->is_power_enabled( 'ai_connection' ),
 			'chatgptUrl'    => (string) apply_filters( 'divi_powers_chatgpt_plugin_url', 'https://chatgpt.com/' ),
 			'drawerFallbackEnabled' => $this->plugin->is_power_enabled( 'builder_drawer_fallback' ),
