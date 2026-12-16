@@ -125,6 +125,65 @@ final class Divi_Powers_Layout_Tools {
 		);
 	}
 
+	/** Version-aware, source-backed native Power authoring guidance; no writes. */
+	private function creative_authoring_contract() {
+		$out = array(
+			'plugin_version' => DIVI_POWERS_VERSION,
+			'attribute_path' => 'diviPowersDismissible.innerContent.desktop.value',
+			'guidance' => array(
+				'Merge intended settings into the native block; preserve other Power, responsive and preset values.',
+				'Use native editable text and attributes, not generated SVG, runtime wrappers or custom code. Inspect actual module support, validate and test Visual Builder round-trip before publication.',
+				'Examples describe installed source behavior, not proof of successful save or rendering. If uncertain, inspect a verified saved native example.',
+			),
+		);
+		if ( $this->plugin->is_power_enabled( 'text_accents' ) ) {
+			$out['text_accents'] = array(
+				'module' => 'divi/text',
+				'inline_classes' => array( 'dp-gradient', 'dp-underline', 'dp-marker', 'dp-outline', 'dp-hollow', 'dp-circle', 'dp-keep-together' ),
+				'inline_example' => '<span class="dp-underline">important phrase</span>',
+				'underline_styles' => array( 'brush', 'swoosh', 'double', 'wave', 'zigzag', 'dashed', 'block' ),
+				'marker_styles' => array( 'brush', 'clean', 'dry-brush', 'double-pass' ),
+				'underline_example' => array( 'accentUnderlineStyle'=>'brush', 'accentUnderlineColor'=>'#a500ff', 'accentUnderlineSize'=>'4', 'accentUnderlineOffset'=>'0' ),
+				'marker_example' => array( 'accentMarkerStyle'=>'clean', 'accentMarkerColor'=>'#ffd54a', 'accentMarkerOpacity'=>'55', 'accentMarkerHeight'=>'65', 'accentMarkerOffset'=>'10' ),
+				'circle_example' => array( 'accentCircleColor'=>'#ff4c70', 'accentCircleWidth'=>'2', 'accentCirclePadding'=>'4', 'accentCircleScale'=>'150' ),
+				'circle_scale_range' => array( 65, 200 ),
+				'phrase_animation' => array( 'attribute'=>'data-dp-phrase-animation', 'phrase_identifier_attribute'=>'data-dp-phrase', 'presets'=>array('fade','wipe','draw','bounce','tada'), 'example'=>array('preset'=>'fade','duration'=>650,'delay'=>0), 'duration_ms_range'=>array(100,5000), 'delay_ms_range'=>array(0,5000) ),
+				'typewriter' => array( 'attribute'=>'data-dp-typewriter', 'phrase_identifier_attribute'=>'data-dp-phrase', 'example'=>array('phrases'=>array('create engaging designs','build sales funnels'),'speed'=>70,'pause'=>1400,'loop'=>false,'shuffle'=>false), 'speed_ms_range'=>array(20,200), 'pause_ms_range'=>array(200,5000), 'guidance'=>'Keep the initial phrase as actual span text; phrases contains additional plain phrases. Use unique phrase identifiers and HTML-escaped JSON. Never wrap interactive elements or links. Preserve reduced motion and avoid looping without accessible pause. Do not save runtime output spans.' ),
+				'limitations' => 'Gradient and responsive Custom Style declarations require verified native examples; do not fabricate gradient structures or arbitrary CSS. Preserve rich text and links. Verify all effects in builder and frontend.',
+			);
+		}
+		if ( $this->plugin->is_power_enabled( 'custom_dividers' ) ) {
+			$file = DIVI_POWERS_PATH . 'assets/custom-divider-shapes.json';
+			$shapes = is_readable($file) ? json_decode(file_get_contents($file),true) : array();
+			$shapes = is_array($shapes) ? array_values(array_filter($shapes,static function($s){return is_string($s) && preg_match('/^[a-z0-9-]+$/D',$s);})) : array();
+			$out['custom_dividers'] = array(
+				'allowed_shapes'=>array_merge(array('none'),$shapes),
+				'fields_by_edge'=>array(
+					'top'=>array('dividerTopShape','dividerTopColor','dividerTopWidth','dividerTopHeight','dividerTopOffset','dividerTopFlip'),
+					'bottom'=>array('dividerBottomShape','dividerBottomColor','dividerBottomWidth','dividerBottomHeight','dividerBottomOffset','dividerBottomFlip'),
+				),
+				'example'=>in_array('arrow-bottom',$shapes,true)?array('dividerBottomShape'=>'arrow-bottom','dividerBottomColor'=>'#ffffff','dividerBottomWidth'=>'100%','dividerBottomHeight'=>'30px','dividerBottomOffset'=>'0px','dividerBottomFlip'=>'none'):null,
+				'flip_values'=>array('none','x','y','xy'),'length_units'=>array('px','%','em','rem','vw','vh','dvh'),
+				'guidance'=>'Choose installed shape and compatible native element. Nonnegative width and height; offset may be negative. Verify alignment, clipping and responsive rendering; never save runtime divider spans.',
+			);
+		}
+		if ( $this->plugin->is_power_enabled( 'dismissible' ) ) {
+			$out['shared_dismissal'] = array(
+				'example'=>array('enabled'=>'on','persistence'=>'days','sharedDismissalId'=>'newsletter-promo','days'=>'7','position'=>'top-right','label'=>'Dismiss this promotion'),
+				'persistence_values'=>array('page','session','days','forever'),
+				'guidance'=>'Match sharedDismissalId and duration on intended copies. Letters, numbers, hyphens or underscores, up to 80 characters, normalized to lowercase. Page persistence does not share across pages. Avoid collisions with other notices.',
+			);
+		}
+		if ( $this->plugin->is_power_enabled( 'trigger_target' ) ) {
+			$out['automatic_popup_dismissal'] = array(
+				'example'=>array('autoRuleRemember'=>'on','autoRuleScope'=>'site','autoRuleDuration'=>'days','autoRuleDays'=>'7','autoRuleManual'=>'yes'),
+				'scope_values'=>array('page','site'),'duration_values'=>array('session','days','forever'),
+				'guidance'=>'Complement a verified automatic trigger and native presentation. Same Power ID across equivalent copies on separate pages for site scope; never duplicate target IDs in one layout. Maintain accessible closing and test reopening.',
+			);
+		}
+		return $out;
+	}
+
 	/** Return the stable native-layout contract used by approved AI clients. */
 	private function layout_contract() {
 		if ( ! current_user_can( 'edit_posts' ) ) {
@@ -133,6 +192,7 @@ final class Divi_Powers_Layout_Tools {
 
 		return array(
 			'contract'        => 'divi5-native-layouts/2026-10-27',
+			'creative_power_authoring' => $this->creative_authoring_contract(),
 			'builder_version' => '5.11.0',
 			'hierarchy'       => array( 'placeholder', 'section', 'row', 'column', 'native module or confirmed nested container' ),
 			'parent_rules'    => Divi_Powers_Native_Layouts::ai_parent_rules(),

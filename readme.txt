@@ -4,7 +4,7 @@ Tags: divi, layout builder, modal, content switcher, woocommerce, funnel, login
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.23.18
+Stable tag: 0.23.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,12 @@ Plugin PHP, JavaScript, CSS, and JSON sources are included. The bundled html2can
 6. **Turn ordinary Divi elements into interactions.** Create modals, drawers, bottom sheets, tooltips, popovers, switches, and dismissible content.
 
 == Changelog ==
+
+= 0.23.19 =
+
+* Let compatible AI assistants inspect and edit supported Text Accents and Custom Dividers in native Divi 5 layouts. Use a draft or working copy to review changes.
+* Expand the layout contract with supported settings for shared dismissal, triggers, drawers, and timed popups.
+* Add prompt starters for editing accents and dividers and for planning WooCommerce funnels with the connected site's available tools.
 
 = 0.23.18 =
 

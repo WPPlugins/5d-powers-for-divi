@@ -70,6 +70,11 @@
         prompt: sprintf(__( 'On %2$s, redesign only section_name to help visitors primary_action. Create a before-and-after explanation and an image of the proposed section. Keep the surrounding typography and color palette. Wait for approval before making a draft. If you cannot inspect the page, ask for a screenshot.', '5d-powers-for-divi' ), site, page)
       },
       {
+        title: __( 'Add an editable accent or divider', '5d-powers-for-divi' ),
+        instruction: __( 'Choose one section and describe the visual effect.', '5d-powers-for-divi' ),
+        prompt: sprintf(__( 'Verify that you are connected to %1$s and inspect the saved layout of %2$s. Read its native layout contract. Add an editable Text Accent or Custom Divider to section_name for page_goal if the contract supports it. Preserve the surrounding content, links, and responsive settings. Validate the proposed layout and save a draft or working copy. Check what renders at desktop and phone sizes. Tell me which Visual Builder settings still need a manual check.', '5d-powers-for-divi' ), site, page)
+      },
+      {
         title: __( 'Create separate image assets', '5d-powers-for-divi' ),
         instruction: __( 'Use the approved mockup to plan production artwork.', '5d-powers-for-divi' ),
         prompt: __( 'Review my approved mockup and list each image needed for section_name with its aspect ratio, crop and focal point. Create the individual images in visual_style or give me a prompt for each. Keep text, buttons and icons separate for Divi. Include suggested alt text and mark decorative images.', '5d-powers-for-divi' )
@@ -82,7 +87,7 @@
       {
         title: __( 'Plan a WooCommerce funnel', '5d-powers-for-divi' ),
         instruction: __( 'Map the path from an offer to an order.', '5d-powers-for-divi' ),
-        prompt: sprintf(__( 'Plan a Divi and WooCommerce funnel for product_name at offer_price. Map the landing page, checkout and confirmation. Suggest where Divi Powers can simplify the journey using only features available on %1$s. List missing requirements and test cases. Do not change store settings or place orders.', '5d-powers-for-divi' ), site, page)
+        prompt: sprintf(__( 'Plan a Divi and WooCommerce funnel for product_name at offer_price. Map the landing page, checkout and confirmation. Check which Divi Powers tools and reviewed draft actions are available on %1$s. Show the proposed configuration and test cases. If I ask you to queue a supported draft, give me the WordPress review link and wait for approval there. Keep the funnel inactive and use test products and test payments for QA.', '5d-powers-for-divi' ), site, page)
       },
       {
         title: __( 'Check mobile and accessibility', '5d-powers-for-divi' ),
